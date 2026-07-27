@@ -7,17 +7,17 @@
 - [x] 1.5 Add core validation and tests for exact approved colors, RGB/RGBA formats, required role completeness, nested immutability, single-theme cardinality, and absence of VS Code identifiers or style directives.
 - [x] 1.6 Add the project MIT license and provenance notices for Atom One Dark and Binaryify One Dark Pro, explicitly documenting independent branding and the old repository's color-reference-only role.
 - [x] 1.7 Run every phase 1 automated check and create `verification/phase-1.md` with scope, changed files, command results, complete palette and package-boundary review instructions, an engineering-quality review for duplication, complexity, responsibilities, and dependency direction, risks, and status `Awaiting human approval`.
-- [ ] 1.8 **USER-ONLY GATE:** Stop all implementation. The user must review phase 1 and explicitly approve it in conversation. Only after that approval may the implementer record the approval text and date in `verification/phase-1.md`, mark this task complete, and begin any phase 2 task. The implementer MUST NOT self-approve or infer approval.
+- [x] 1.8 **USER-ONLY GATE:** Stop all implementation. The user must review phase 1 and explicitly approve it in conversation. Only after that approval may the implementer record the approval text and date in `verification/phase-1.md`, mark this task complete, and begin any phase 2 task. The implementer MUST NOT self-approve or infer approval.
 
 ## 2. Phase 2 - VS Code Workbench And Local Package
 
-- [ ] 2.1 Select and record the minimum supported VS Code version and intended local extension identifier, then establish a version-compatible source for validating emitted workbench color IDs.
-- [ ] 2.2 Create the VS Code extension manifest and package metadata for exactly one static `vs-dark` theme with no activation code, commands, runtime settings, variants, or Markdown preview contribution.
-- [ ] 2.3 Author workbench, interaction, diagnostic, version-control, and integrated-terminal mappings from core roles, including `#3e4452` generic focus, initial `#b4b4b4` active-tab border, `#528bff` cursor, and `#67769660` editor selection.
-- [ ] 2.4 Implement deterministic TypeScript theme rendering, write and track the native VS Code JSON artifact, and ensure adapters contain no parallel raw-color palette.
-- [ ] 2.5 Add validation for manifest invariants, supported workbench IDs, complete color resolution, theme document shape, deterministic rendering, and active-tab border distinction.
-- [ ] 2.6 Add local VSIX packaging with `@vscode/vsce`, install the package locally for review, and confirm the extension loads without runtime dependencies or activation.
-- [ ] 2.7 Run every phase 2 automated check and create `verification/phase-2.md` with command results, an engineering-quality review for duplicated mappings, unnecessary indirection, mixed responsibilities, and dependency direction, and a manual checklist for primary surfaces, active and inactive tabs, focus, selection, menus, command palette, widgets, diagnostics, version-control decorations, and integrated terminal.
+- [x] 2.1 Select and record the minimum supported VS Code version and intended local extension identifier, then establish a version-compatible source for validating emitted workbench color IDs.
+- [x] 2.2 Create the VS Code extension manifest and package metadata for exactly one static `vs-dark` theme with no activation code, commands, runtime settings, variants, or Markdown preview contribution.
+- [x] 2.3 Author workbench, interaction, diagnostic, version-control, and integrated-terminal mappings from core roles, including `#3e4452` generic focus, initial `#b4b4b4` active-tab border, `#528bff` cursor, and `#67769660` editor selection.
+- [x] 2.4 Implement deterministic TypeScript theme rendering, write and track the native VS Code JSON artifact, and ensure adapters contain no parallel raw-color palette.
+- [x] 2.5 Add validation for manifest invariants, supported workbench IDs, complete color resolution, theme document shape, deterministic rendering, and active-tab border distinction.
+- [x] 2.6 Add local VSIX packaging with `@vscode/vsce`, install the package locally for review, and confirm the extension loads without runtime dependencies or activation.
+- [x] 2.7 Run every phase 2 automated check and create `verification/phase-2.md` with command results, an engineering-quality review for duplicated mappings, unnecessary indirection, mixed responsibilities, and dependency direction, and a manual checklist for primary surfaces, active and inactive tabs, focus, selection, menus, command palette, widgets, diagnostics, version-control decorations, and integrated terminal.
 - [ ] 2.8 **USER-ONLY GATE:** Stop all implementation. The user must install and visually validate phase 2, including deciding whether the initial `#b4b4b4` active-tab border is acceptable, and explicitly approve in conversation. Only after approval may the implementer record the approval text, accepted color adjustments, and date in `verification/phase-2.md`, mark this task complete, and begin any phase 3 task.
 
 ## 3. Phase 3 - Independently Authored Syntax Behavior

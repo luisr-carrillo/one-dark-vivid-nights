@@ -3,7 +3,9 @@ import { palette } from './palette.js'
 
 /** Interactive states: cursors, selections, highlights, and controls in motion. */
 export const interaction = deepFreeze({
-  activeTabBorder: palette.tabMarker,
+  accent: palette.blue,
+  indicator: palette.indicator,
+  primaryAction: palette.action,
   cursor: palette.signal,
   selection: palette.selection,
   selectionHighlight: palette.selectionHighlight,

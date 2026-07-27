@@ -10,7 +10,7 @@ export const palette = deepFreeze({
   chrome: '#080909',
   canvas: '#0e1013',
   active: '#16191d',
-  elevated: '#1e2227',
+  elevated: '#1d1f23',
   selected: '#23272e',
 
   // Vivid Nights boundaries
@@ -21,6 +21,7 @@ export const palette = deepFreeze({
   // Neutral content ink
   ink: '#abb2bf',
   inkBright: '#d7dae0',
+  inkOnAccent: '#f8fafd',
   inkMuted: '#7f848e',
 
   // Vivid syntax hues
@@ -36,7 +37,8 @@ export const palette = deepFreeze({
   invalid: '#f44747',
   errorStrong: '#c24038',
   signal: '#528bff',
-  tabMarker: '#b4b4b4',
+  indicator: '#4d78cc',
+  action: '#30333d',
   bracketMatch: '#515a6b',
 
   // Version-control states

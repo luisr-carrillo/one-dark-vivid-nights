@@ -86,7 +86,7 @@ The approved key colors include:
 | Surface | Canvas | `#0e1013` |
 | Surface | Active | `#16191d` |
 | Boundary | Subtle | `#181b20` |
-| Surface | Elevated | `#1e2227` |
+| Surface | Elevated | `#1d1f23` |
 | Surface | Selected | `#23272e` |
 | Boundary | Strong | `#30363f` |
 | Boundary | Focus | `#3e4452` |
@@ -163,11 +163,15 @@ Alternative considered: import or adapt One Dark Pro's complete ordered rule lis
 The first implementation follows One Dark Pro's general interaction strategy rather than using syntax accents throughout the interface:
 
 - Generic focus boundary: `#3e4452`.
-- Initial active-tab border: `#b4b4b4`.
+- Active-tab background: `#16191d`; the top border matches that background and the
+  bottom border uses the shared white active indicator `#d7dae0`.
 - Editor cursor: `#528bff`.
 - Editor selection: `#67769660`.
 
-The active-tab border must remain distinct from its background. The human workbench gate determines whether `#b4b4b4` is too strong against the Vivid Nights surfaces; adjustments are allowed within phase 2 before approval.
+The active tab uses the approved active surface with only a thin bottom indicator. The
+human workbench gate confirms that the tonal distinction and bottom indicator remain
+clear against the Vivid Nights canvas; adjustments are allowed within phase 2 before
+approval.
 
 ### 9. Validate deterministic output and the exact package
 

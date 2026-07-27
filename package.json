@@ -1,5 +1,5 @@
 {
-  "name": "onedark-vivid-nights",
+  "name": "onedark-vivid-nights-monorepo",
   "version": "1.0.0",
   "private": true,
   "description": "OneDark Vivid Nights: one static dark theme with a platform-neutral core and VS Code adapter.",
@@ -7,15 +7,18 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r --if-present run build",
-    "typecheck": "pnpm -r --if-present run typecheck",
-    "test": "pnpm -r --if-present run test",
+    "generate": "pnpm run build && pnpm -r --if-present run generate",
+    "typecheck": "pnpm run build && pnpm -r --if-present run typecheck",
+    "test": "pnpm run build && pnpm -r --if-present run test",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "validate": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test"
+    "validate": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
+    "package:vscode": "pnpm run generate && pnpm --filter onedark-vivid-nights run package"
   },
   "devDependencies": {
     "@types/node": "26.1.2",
+    "@vscode/vsce": "3.9.2",
     "oxfmt": "0.61.0",
     "oxlint": "1.76.0",
     "typescript": "6.0.3",

@@ -1,0 +1,7 @@
+# Ship only what identifies, documents, licenses, and renders the static theme.
+**
+!package.json
+!themes/**
+!LICENSE
+!NOTICE.md
+!README.md

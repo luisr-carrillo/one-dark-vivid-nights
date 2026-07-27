@@ -5,5 +5,7 @@ import { palette } from './palette.js'
 export const content = deepFreeze({
   foreground: palette.ink,
   foregroundBright: palette.inkBright,
+  foregroundOnAccent: palette.inkOnAccent,
+  foregroundMuted: palette.inkMuted,
   foregroundFaint: palette.inkFaint,
 })

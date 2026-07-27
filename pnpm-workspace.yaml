@@ -1,5 +1,9 @@
 packages:
   - 'packages/*'
+# Packaging is local-only: signing and credential-store builds are never needed.
+allowBuilds:
+  '@vscode/vsce-sign': false
+  keytar: false
 minimumReleaseAgeExclude:
   - '@types/node@26.1.2'
   - '@oxfmt/binding-android-arm-eabi@0.61.0'

@@ -1,8 +1,44 @@
 {
-  "name": "@onedark-vivid-nights/vscode",
-  "version": "0.0.0",
+  "name": "onedark-vivid-nights",
+  "displayName": "OneDark Vivid Nights",
+  "version": "0.1.0",
   "private": true,
-  "description": "Static OneDark Vivid Nights theme for VS Code, generated from the shared core.",
+  "description": "A static dark theme with vivid syntax colors on near-black Vivid Nights surfaces.",
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "nights",
+    "theme",
+    "vivid"
+  ],
+  "bugs": {
+    "url": "https://github.com/luisr-carrillo/onedark-vivid-nights/issues"
+  },
   "license": "MIT",
-  "type": "module"
+  "repository": "https://github.com/luisr-carrillo/onedark-vivid-nights",
+  "publisher": "luisr-carrillo",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@onedark-vivid-nights/core": "workspace:*"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "OneDark Vivid Nights",
+        "uiTheme": "vs-dark",
+        "path": "./themes/onedark-vivid-nights-color-theme.json"
+      }
+    ]
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  }
 }

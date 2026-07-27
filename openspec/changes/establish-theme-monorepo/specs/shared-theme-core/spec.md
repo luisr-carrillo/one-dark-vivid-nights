@@ -17,7 +17,7 @@ The workspace SHALL provide a private TypeScript package named `@onedark-vivid-n
 
 ### Requirement: Canonical Vivid Nights surface system
 
-The core SHALL define one dark surface system with chrome `#080909`, canvas `#0e1013`, active `#16191d`, subtle boundary `#181b20`, elevated `#1e2227`, selected `#23272e`, strong boundary `#30363f`, and focus boundary `#3e4452`. Semantic roles SHALL reference these canonical values rather than duplicate platform-specific literals.
+The core SHALL define one dark surface system with chrome `#080909`, canvas `#0e1013`, active `#16191d`, subtle boundary `#181b20`, elevated `#1d1f23`, selected `#23272e`, strong boundary `#30363f`, and focus boundary `#3e4452`. Semantic roles SHALL reference these canonical values rather than duplicate platform-specific literals.
 
 #### Scenario: Surface contract is validated
 

@@ -6,7 +6,7 @@ const EXPECTED_COLORS: Readonly<Record<string, string>> = {
   'surfaces.chrome': '#080909',
   'surfaces.canvas': '#0e1013',
   'surfaces.active': '#16191d',
-  'surfaces.elevated': '#1e2227',
+  'surfaces.elevated': '#1d1f23',
   'surfaces.selected': '#23272e',
   'boundaries.subtle': '#181b20',
   'boundaries.strong': '#30363f',
@@ -15,6 +15,8 @@ const EXPECTED_COLORS: Readonly<Record<string, string>> = {
   // Neutral content
   'content.foreground': '#abb2bf',
   'content.foregroundBright': '#d7dae0',
+  'content.foregroundOnAccent': '#f8fafd',
+  'content.foregroundMuted': '#7f848e',
   'content.foregroundFaint': '#abb2bf26',
 
   // Canonical syntax roles
@@ -35,7 +37,9 @@ const EXPECTED_COLORS: Readonly<Record<string, string>> = {
   'syntax.invalid': '#f44747',
 
   // Interaction states
-  'interaction.activeTabBorder': '#b4b4b4',
+  'interaction.accent': '#61afef',
+  'interaction.indicator': '#4d78cc',
+  'interaction.primaryAction': '#30333d',
   'interaction.cursor': '#528bff',
   'interaction.selection': '#67769660',
   'interaction.selectionHighlight': '#ffd33d44',

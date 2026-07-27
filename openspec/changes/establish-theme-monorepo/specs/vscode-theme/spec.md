@@ -22,13 +22,13 @@ The VS Code source SHALL map values imported from `@onedark-vivid-nights/core` t
 
 ### Requirement: Vivid Nights workbench behavior
 
-The generated theme SHALL apply the approved Vivid Nights surface hierarchy across the editor, activity bar, side bar, tabs, panels, menus, inputs, widgets, status bar, title bar, and integrated terminal. Generic focus SHALL use `#3e4452`, the initial active-tab border SHALL use `#b4b4b4`, the editor cursor SHALL use `#528bff`, and editor selection SHALL use `#67769660`.
+The generated theme SHALL apply the approved Vivid Nights surface hierarchy across the editor, activity bar, side bar, tabs, panels, menus, inputs, widgets, status bar, title bar, and integrated terminal. Generic focus SHALL use `#3e4452`, the active-tab background SHALL use `#16191d` with an invisible top border and `#d7dae0` bottom indicator, the editor cursor SHALL use `#528bff`, and editor selection SHALL use `#67769660`.
 
 #### Scenario: Workbench theme is loaded
 
 - **WHEN** the generated theme is selected in VS Code
 - **THEN** primary workbench surfaces and interaction states use the approved core roles
-- **AND** the active tab has a border distinct from its background
+- **AND** the active tab is distinct from inactive tabs through the approved active surface and bottom indicator
 
 ### Requirement: Independently authored syntax behavior
 
