@@ -1,0 +1,6 @@
+# YAML_COMMENT
+name: OneDark Vivid Nights
+enabled: true
+retries: 3
+items:
+  - primary

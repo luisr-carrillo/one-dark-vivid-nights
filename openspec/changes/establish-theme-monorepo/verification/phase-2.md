@@ -223,6 +223,16 @@ border and `#16191d` active surface. A regression test verifies every participat
 indicator resolves to the same core content role. The revised VSIX was rebuilt and
 reinstalled locally with `--force`.
 
+## Review Iteration 13 — Single-Channel Diagnostic Squiggles
+
+Post-approval syntax review exposed a double diagnostic underline: the desired wavy
+foreground squiggle plus an unwanted flat line from explicit diagnostic border keys.
+OneDark-Pro Night Flat maps `editorError` and `editorWarning` foregrounds without these
+borders. The adapter now removes error, warning, info, and hint border keys while
+retaining their approved foreground roles. A regression test verifies this one-channel
+diagnostic behavior. The corrected VSIX was rebuilt and installed locally for the Phase
+3 review.
+
 ## Engineering-quality review
 
 - **Duplicated mappings:** none found. Every value in `workbench.ts` references a core
@@ -293,6 +303,7 @@ Theme picker and review:
 
 ## Approval
 
-_Awaiting explicit user approval. Approval text, any accepted color adjustments, and the
-approval date will be recorded here by the implementer only after the user approves in
-conversation._
+**Approval text:** "I think everything is in sync and looks well for this phase 2. It's
+now approved. I just commited the changes. Procees to next step."
+
+**Approval date:** 2026-07-27

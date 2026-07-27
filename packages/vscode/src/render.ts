@@ -6,6 +6,13 @@ function sortRecord<T>(record: Readonly<Record<string, T>>): Record<string, T> {
   )
 }
 
+function renderTextMateRules(rules: ThemeDocument['tokenColors']) {
+  return rules.map((rule) => ({
+    ...rule,
+    scope: Array.isArray(rule.scope) ? rule.scope.join(', ') : rule.scope,
+  }))
+}
+
 /**
  * Serializes the theme document deterministically: fixed top-level key order,
  * code-unit-sorted color keys, authored TextMate rule order, two-space JSON,
@@ -17,7 +24,7 @@ export function renderThemeDocument(document: ThemeDocument): string {
     type: document.type,
     semanticHighlighting: document.semanticHighlighting,
     colors: sortRecord(document.colors),
-    tokenColors: document.tokenColors,
+    tokenColors: renderTextMateRules(document.tokenColors),
     semanticTokenColors: sortRecord(document.semanticTokenColors),
   }
   return `${JSON.stringify(ordered, null, 2)}\n`

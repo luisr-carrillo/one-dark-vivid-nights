@@ -7,8 +7,12 @@ OneDark Vivid Nights needs a clean, maintainable source of visual truth that can
 - Establish a private pnpm and TypeScript monorepo with explicit package boundaries.
 - Introduce a private shared theme core containing the canonical OneDark Vivid Nights palette and platform-neutral visual roles.
 - Introduce one static VS Code dark theme that consumes the core at build time and produces a deterministic, tracked theme artifact and locally installable VSIX.
-- Independently reconstruct One Dark Pro's conceptual syntax relationships, prioritizing TypeScript and TSX while providing a generic TextMate baseline and focused JSON, JSONC, HTML, CSS, and Markdown coverage.
-- Align VS Code TextMate and semantic-token behavior without copying One Dark Pro's complete historical selector set.
+- Reproduce the reviewed OneDark-Pro Night Flat / legacy Vivid Nights syntax behavior
+  through a tracked symbolic compatibility matrix, resolving every foreground through
+  the shared core palette and retaining the project's single-comment and plain-style
+  constraints.
+- Add fixture-backed primary support for JavaScript, SCSS, TOML, Vue, XML, and YAML;
+  defer Go and Lua beyond this change.
 - Preserve the project's Atom One Dark and One Dark Pro provenance through MIT licensing and attribution.
 - Require implementation code to remain DRY, follow KISS, and apply SOLID principles where relevant, especially single-responsibility modules and functions, without introducing speculative abstraction.
 - Require automated evidence and explicit human approval after each implementation phase; no later phase may begin before its gate is approved and recorded.

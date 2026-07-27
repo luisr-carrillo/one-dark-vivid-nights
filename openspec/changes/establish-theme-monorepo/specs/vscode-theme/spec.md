@@ -30,19 +30,22 @@ The generated theme SHALL apply the approved Vivid Nights surface hierarchy acro
 - **THEN** primary workbench surfaces and interaction states use the approved core roles
 - **AND** the active tab is distinct from inactive tabs through the approved active surface and bottom indicator
 
-### Requirement: Independently authored syntax behavior
+### Requirement: Reviewed syntax compatibility behavior
 
-The VS Code package SHALL independently implement One Dark Pro's conceptual syntax relationships instead of importing or mechanically copying its complete historical selector set. It SHALL provide a generic TextMate baseline, comprehensive TypeScript and TSX behavior, and focused JSON, JSONC, HTML, CSS, and Markdown behavior.
+The VS Code package SHALL reproduce the reviewed Night Flat / legacy Vivid Nights syntax
+behavior through a tracked ordered symbolic selector matrix. Every foreground SHALL
+resolve through core, the legacy second comment shade SHALL normalize to `#7f848e`, and
+external theme JSON MUST NOT be consumed during build or generation.
 
 #### Scenario: Supported fixture is rendered
 
 - **WHEN** a supported language fixture is opened with semantic highlighting unavailable
-- **THEN** TextMate rules render its representative concepts using the approved syntax relationships
+- **THEN** TextMate rules render its representative concepts using the reviewed syntax compatibility relationships
 
 #### Scenario: Unlisted language uses common scopes
 
 - **WHEN** a language grammar emits common TextMate scopes covered by the generic baseline
-- **THEN** those scopes receive the corresponding Vivid Nights syntax roles without requiring a language-specific copy of upstream rules
+- **THEN** those scopes receive the corresponding reviewed Vivid Nights syntax roles
 
 ### Requirement: TextMate and semantic-token alignment
 
@@ -53,6 +56,19 @@ Semantic highlighting SHALL be enabled. Semantic-token selectors SHALL preserve 
 - **WHEN** a TypeScript or TSX fixture transitions from TextMate-only rendering to semantic-token rendering
 - **THEN** representative symbols retain their intended Vivid Nights semantic relationship
 - **AND** no symbol changes to an unrelated palette role solely because semantic tokens became available
+
+### Requirement: Primary language syntax coverage
+
+The VS Code package SHALL provide fixture-backed TextMate coverage for JavaScript, SCSS,
+TOML, Vue, XML, and YAML in addition to TypeScript, TSX, JSON, JSONC, HTML, CSS, and
+Markdown. Go and Lua MAY use generic compatibility behavior but are not required to have
+dedicated coverage in this change.
+
+#### Scenario: Primary language fixture is inspected
+
+- **WHEN** a primary language fixture is opened with semantic highlighting unavailable
+- **THEN** its comments, strings, constants, properties, tags or selectors, and language
+  directives receive the expected reviewed core roles
 
 ### Requirement: Single comment color and plain font styling
 

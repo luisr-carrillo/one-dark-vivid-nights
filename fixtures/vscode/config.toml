@@ -1,0 +1,7 @@
+# TOML_COMMENT
+title = "OneDark Vivid Nights"
+enabled = true
+retries = 3
+
+[database]
+host = "localhost"

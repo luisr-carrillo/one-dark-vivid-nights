@@ -22,11 +22,14 @@ historical rule list.
 
 ## The previous repository
 
-The earlier `onedark-vivid-nights-OLD` project served this repository as a documented
-color reference and source of visual evidence only. Its architecture, source structure,
-tooling, generated mappings, and implementation were not carried over. Where its
-human-approved color documentation and this repository's approved palette overlap, the
-values match deliberately; everything else here is rebuilt from scratch.
+The earlier `onedark-vivid-nights-OLD` project initially served this repository as a
+documented color reference and source of visual evidence. Phase 3 installed review found
+that an independently reconstructed compact selector set did not preserve the expected
+syntax across file types. By explicit user direction, the old generated syntax behavior
+was then used to create a tracked symbolic compatibility matrix. Its selector order is
+retained, but raw colors are replaced by new core role references, the retired second
+comment shade is normalized to `#7f848e`, and no old architecture, tooling, runtime code,
+or build dependency is carried over.
 
 ## Independence and branding
 

@@ -1,0 +1,71 @@
+import type { Theme } from '@onedark-vivid-nights/core'
+
+export type SyntaxRole = keyof Theme['syntax']
+
+export interface SyntaxConcept {
+  readonly fixture: string
+  readonly marker: string
+  readonly role: SyntaxRole
+}
+
+/** Canonical fixture-to-role matrix used by syntax tests and the phase report. */
+export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
+  { fixture: 'typescript.ts', marker: 'LINE_COMMENT', role: 'comment' },
+  { fixture: 'typescript.ts', marker: 'BLOCK_COMMENT', role: 'comment' },
+  { fixture: 'typescript.ts', marker: "'member'", role: 'string' },
+  { fixture: 'typescript.ts', marker: '42', role: 'number' },
+  { fixture: 'typescript.ts', marker: 'READONLY_CONSTANT', role: 'type' },
+  { fixture: 'typescript.ts', marker: 'mutableVariable', role: 'variable' },
+  { fixture: 'typescript.ts', marker: 'constructorParameter', role: 'foreground' },
+  { fixture: 'typescript.ts', marker: 'propertyName', role: 'property' },
+  { fixture: 'typescript.ts', marker: 'declaredFunction', role: 'function' },
+  { fixture: 'typescript.ts', marker: 'methodName', role: 'function' },
+  { fixture: 'typescript.ts', marker: 'UserService', role: 'type' },
+  { fixture: 'typescript.ts', marker: 'UserShape', role: 'type' },
+  { fixture: 'typescript.ts', marker: 'UserAlias', role: 'type' },
+  { fixture: 'typescript.ts', marker: 'TValue', role: 'type' },
+  { fixture: 'typescript.ts', marker: 'UserKind', role: 'type' },
+  { fixture: 'typescript.ts', marker: 'Member', role: 'enumMember' },
+  { fixture: 'typescript.ts', marker: 'Decorator', role: 'function' },
+  { fixture: 'typescript.ts', marker: 'import', role: 'function' },
+  { fixture: 'typescript.ts', marker: 'export', role: 'keyword' },
+  { fixture: 'typescript.ts', marker: 'OPERATOR_TOKEN', role: 'operator' },
+  { fixture: 'typescript.ts', marker: 'INTERPOLATION_TOKEN', role: 'operator' },
+  { fixture: 'typescript.ts', marker: 'INVALID_TOKEN', role: 'invalid' },
+  { fixture: 'component.tsx', marker: 'GreetingCard', role: 'function' },
+  { fixture: 'component.tsx', marker: 'GreetingProps', role: 'type' },
+  { fixture: 'component.tsx', marker: 'onActivate', role: 'property' },
+  { fixture: 'component.tsx', marker: 'data-testid', role: 'constant' },
+  { fixture: 'component.tsx', marker: 'jsxMessage', role: 'variable' },
+  { fixture: 'settings.json', marker: 'editor.tabSize', role: 'property' },
+  { fixture: 'settings.json', marker: 'true', role: 'constant' },
+  { fixture: 'settings.jsonc', marker: 'JSONC_COMMENT', role: 'comment' },
+  { fixture: 'index.html', marker: 'main', role: 'variable' },
+  { fixture: 'index.html', marker: 'aria-label', role: 'constant' },
+  { fixture: 'index.html', marker: '&amp;', role: 'constant' },
+  { fixture: 'styles.css', marker: '.card', role: 'constant' },
+  { fixture: 'styles.css', marker: '--accent', role: 'operator' },
+  { fixture: 'styles.css', marker: '@media', role: 'keyword' },
+  { fixture: 'README.md', marker: 'Fixture Heading', role: 'variable' },
+  { fixture: 'README.md', marker: 'Fixture Link', role: 'keyword' },
+  { fixture: 'README.md', marker: 'inline code', role: 'string' },
+  { fixture: 'README.md', marker: 'MARKUP_PUNCTUATION', role: 'foreground' },
+  { fixture: 'javascript.js', marker: 'JAVASCRIPT_COMMENT', role: 'comment' },
+  { fixture: 'javascript.js', marker: 'formatUser', role: 'function' },
+  { fixture: 'javascript.js', marker: 'userName', role: 'variable' },
+  { fixture: 'javascript.js', marker: 'JAVASCRIPT_NUMBER', role: 'constant' },
+  { fixture: 'styles.scss', marker: '.card', role: 'constant' },
+  { fixture: 'styles.scss', marker: '$accent', role: 'variable' },
+  { fixture: 'styles.scss', marker: '@media', role: 'keyword' },
+  { fixture: 'config.toml', marker: 'TOML_COMMENT', role: 'comment' },
+  { fixture: 'config.toml', marker: 'title', role: 'property' },
+  { fixture: 'config.toml', marker: 'enabled', role: 'constant' },
+  { fixture: 'component.vue', marker: 'VUE_MESSAGE', role: 'variable' },
+  { fixture: 'component.vue', marker: 'aria-label', role: 'constant' },
+  { fixture: 'document.xml', marker: 'XML_COMMENT', role: 'comment' },
+  { fixture: 'document.xml', marker: 'catalog', role: 'variable' },
+  { fixture: 'document.xml', marker: 'aria-label', role: 'constant' },
+  { fixture: 'config.yaml', marker: 'YAML_COMMENT', role: 'comment' },
+  { fixture: 'config.yaml', marker: 'name', role: 'property' },
+  { fixture: 'config.yaml', marker: 'enabled', role: 'constant' },
+])

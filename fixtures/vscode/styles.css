@@ -1,0 +1,14 @@
+:root {
+  --accent: #61afef;
+}
+
+.card {
+  color: var(--accent);
+  margin: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .card {
+    display: grid;
+  }
+}

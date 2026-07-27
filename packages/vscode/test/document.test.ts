@@ -61,6 +61,28 @@ describe('theme document shape', () => {
     }
   })
 
+  it('uses diagnostic foregrounds without secondary diagnostic borders', () => {
+    const colors = document.colors as Record<string, string>
+    expect(colors['editorError.foreground']).toBe(theme.diagnostics.errorStrong)
+    expect(colors['editorWarning.foreground']).toBe(theme.diagnostics.warning)
+    expect(colors['editorInfo.foreground']).toBe(theme.diagnostics.info)
+    expect(colors['editorHint.foreground']).toBe(theme.diagnostics.hint)
+    expect(colors['editorError.border']).toBeUndefined()
+    expect(colors['editorWarning.border']).toBeUndefined()
+    expect(colors['editorInfo.border']).toBeUndefined()
+    expect(colors['editorHint.border']).toBeUndefined()
+  })
+
+  it('uses the active surface for TypeScript inlay hints', () => {
+    const colors = document.colors as Record<string, string>
+    expect(colors['editorInlayHint.background']).toBe(theme.surfaces.active)
+    expect(colors['editorInlayHint.parameterBackground']).toBe(theme.surfaces.active)
+    expect(colors['editorInlayHint.typeBackground']).toBe(theme.surfaces.active)
+    expect(colors['editorInlayHint.foreground']).toBe(theme.content.foreground)
+    expect(colors['editorInlayHint.parameterForeground']).toBe(theme.content.foreground)
+    expect(colors['editorInlayHint.typeForeground']).toBe(theme.content.foreground)
+  })
+
   it('uses the editor canvas for persistent workbench chrome', () => {
     const colors = document.colors as Record<string, string>
     const canvas = colors['editor.background']

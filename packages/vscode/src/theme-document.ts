@@ -1,4 +1,8 @@
 import { oneDarkVividNights as theme } from '@onedark-vivid-nights/core'
+import { semanticTokenColors } from './semantic.ts'
+import { nightFlatTextMateRules } from './textmate-night-flat.ts'
+import { primaryLanguageTextMateRules } from './textmate-primary.ts'
+import type { TextMateRule } from './textmate.ts'
 import { workbenchColors } from './workbench.ts'
 
 /** The complete native VS Code theme document produced by this adapter. */
@@ -7,22 +11,21 @@ export interface ThemeDocument {
   type: 'dark'
   semanticHighlighting: boolean
   colors: Readonly<Record<string, string>>
-  tokenColors: readonly unknown[]
-  semanticTokenColors: Readonly<Record<string, unknown>>
+  tokenColors: readonly TextMateRule[]
+  semanticTokenColors: Readonly<Record<string, string>>
 }
 
 /**
- * Composes the theme document from authored mappings. TextMate and
- * semantic-token structures arrive with the syntax phase; their containers
- * keep the document shape stable from the start.
+ * Composes the theme document from independently authored workbench,
+ * TextMate, and semantic-token mappings.
  */
 export function createThemeDocument(): ThemeDocument {
   return {
     name: theme.name,
     type: 'dark',
-    semanticHighlighting: false,
+    semanticHighlighting: true,
     colors: workbenchColors,
-    tokenColors: [],
-    semanticTokenColors: {},
+    tokenColors: [...nightFlatTextMateRules, ...primaryLanguageTextMateRules],
+    semanticTokenColors,
   }
 }

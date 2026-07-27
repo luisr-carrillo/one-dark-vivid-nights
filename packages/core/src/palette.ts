@@ -22,6 +22,7 @@ export const palette = deepFreeze({
   ink: '#abb2bf',
   inkBright: '#d7dae0',
   inkOnAccent: '#f8fafd',
+  pureWhite: '#ffffff',
   inkMuted: '#7f848e',
 
   // Vivid syntax hues
@@ -35,6 +36,7 @@ export const palette = deepFreeze({
 
   // Signals and state accents
   invalid: '#f44747',
+  embeddedBoundary: '#be5046',
   errorStrong: '#c24038',
   signal: '#528bff',
   indicator: '#4d78cc',

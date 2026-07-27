@@ -2,7 +2,7 @@
 
 The repository currently contains only an ESM root package placeholder, pnpm 11 selection, and OpenSpec configuration. The goal is a long-lived monorepo for one personal dark theme that can eventually target editors, terminals, browsers, and other tools. Only the VS Code target is part of this change.
 
-The visual direction is established: near-black Vivid Nights surfaces, the vivid One Dark Pro syntax palette, one comment color, and no bold or italic overlays. Atom One Dark and Binaryify One Dark Pro are references and provenance sources, not runtime or build dependencies. The previous project at `onedark-vivid-nights-OLD` may be consulted only for documented colors and visual evidence; its architecture, source structure, tooling, generated mappings, and implementation are not migration inputs.
+The visual direction is established: near-black Vivid Nights surfaces, the vivid One Dark Pro syntax palette, one comment color, and no bold or italic overlays. Atom One Dark and Binaryify One Dark Pro are references and provenance sources, not runtime or build dependencies. The previous project at `onedark-vivid-nights-OLD` is not an architecture, tooling, or runtime input. By explicit phase 3 user direction, its reviewed generated syntax behavior is the one exception: selector order is vendored symbolically to preserve installed visual compatibility while all colors continue to resolve through the new core.
 
 The first implementation must remain private and locally installable while being structurally ready for later publication. Every implementation phase requires automated evidence plus explicit human approval before later work is allowed.
 
@@ -13,7 +13,8 @@ The first implementation must remain private and locally installable while being
 - Establish a minimal pnpm and TypeScript workspace with clear one-way package dependencies.
 - Make core the canonical source of platform-neutral visual intent.
 - Generate one static, deterministic VS Code theme from authored TypeScript source.
-- Reconstruct One Dark Pro's conceptual syntax behavior independently, with comprehensive TypeScript and TSX treatment.
+- Reproduce the reviewed Night Flat / legacy Vivid syntax behavior across supported
+  grammars through a symbolic compatibility matrix.
 - Make TextMate fallback and semantic-token rendering visually coherent.
 - Support local VSIX installation and prolonged private use.
 - Validate source, generated output, package contents, and representative visual behavior.
@@ -26,7 +27,7 @@ The first implementation must remain private and locally installable while being
 - Publishing core to npm or publishing the extension to a marketplace.
 - Implementing Zed, JetBrains, Ghostty, WezTerm, Windows Terminal, browser, or other adapters.
 - Providing theme variants, runtime commands, runtime settings, activation code, or Markdown preview CSS.
-- Reproducing all One Dark Pro historical selectors or guaranteeing exact behavior in every language it supports.
+- Guaranteeing behavior for grammars unavailable in the selected VS Code version.
 - Adding bold or italic presentation modes.
 - Reusing the previous repository's implementation or treating generated platform JSON as source.
 
@@ -135,28 +136,40 @@ A deterministic generator combines these structures into one formatted JSON docu
 
 Alternative considered: omit generated JSON from version control and create it only during packaging. Rejected because tracked output supports direct extension development, visible reviews, and stale-output detection.
 
-### 7. Reconstruct syntax behavior from concepts and observed results
+### 7. Preserve reviewed Night Flat / Vivid syntax behavior symbolically
 
-One Dark Pro is a behavior reference, not a selector source. Syntax work proceeds from a documented role matrix and representative fixtures:
+Phase 3 visual review demonstrated that a compact concept-only selector set did not
+match the expected syntax across file types. By explicit user direction, the reviewed
+legacy Vivid generated artifact supplies the ordered selector behavior, and OneDark-Pro
+Night Flat supplies the reference relationship. The adapter vendors this as a symbolic
+matrix whose foregrounds resolve through core roles; it does not consume external theme
+JSON at build time.
 
 ```text
-generic TextMate baseline
+reviewed ordered selector matrix
           |
           v
-TypeScript/TSX refinements
-          |
-          v
-semantic-token alignment
+narrow reviewed semantic overrides
           |
           v
 manual token/scope inspection
 ```
 
-Rules are written and named for their current purpose. Broad common scopes come first; narrow overrides follow only when fixtures and token inspection demonstrate a need. Comprehensive TypeScript and TSX behavior is required. JSON, JSONC, HTML, CSS, and Markdown receive focused coverage. Other languages benefit from the generic baseline but do not receive speculative copied exceptions.
+Selector order is retained because TextMate precedence is behavioral. Raw legacy colors
+are replaced with core role references. The old secondary comment shade is normalized
+to `#7f848e`; bold and italic remain prohibited; the one semantic markup underline is
+retained. A stable fingerprint protects exact rule order and role assignment.
+
+The primary support list additionally includes JavaScript, SCSS, TOML, Vue, XML, and
+YAML. Focused refinements append after the reviewed matrix and are backed by fixtures.
+YAML selectors are verified against the installed Red Hat grammar; Vue and XML selectors
+use the standard VS Code extension grammar names and require scope inspection at review.
+Go and Lua remain deferred.
 
 All comments resolve to `#7f848e`. No rule adds bold or italic. Underline is allowed only for semantically underlined markup or links. Semantic mappings must preserve conceptual relationships when the TypeScript language service begins supplying tokens.
 
-Alternative considered: import or adapt One Dark Pro's complete ordered rule list. Rejected because it would carry historical language baggage, undermine independent authorship, and make future cross-platform semantics subordinate to VS Code scopes.
+Alternative considered: retain the compact independently authored selector set. Rejected
+after installed visual review showed broad mismatches across supported file types.
 
 ### 8. Keep workbench focus neutral and distinct
 
