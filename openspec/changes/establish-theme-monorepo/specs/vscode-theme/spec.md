@@ -1,0 +1,94 @@
+## ADDED Requirements
+
+### Requirement: Single static VS Code theme extension
+
+The VS Code package SHALL contribute exactly one dark color theme named `OneDark Vivid Nights`. The extension MUST NOT declare activation code, commands, runtime settings, variant selection, Markdown preview styling, or compatibility settings for another theme.
+
+#### Scenario: Extension manifest is inspected
+
+- **WHEN** the VS Code extension manifest is validated
+- **THEN** it contributes exactly one `vs-dark` theme
+- **AND** it has no runtime entry point, activation event, command, or theme configuration setting
+
+### Requirement: Build-time use of shared core
+
+The VS Code source SHALL map values imported from `@onedark-vivid-nights/core` to VS Code-specific workbench IDs, terminal IDs, TextMate scopes, and semantic-token selectors. It MUST NOT consume generated JSON as source and MUST NOT maintain a parallel palette.
+
+#### Scenario: VS Code theme is generated
+
+- **WHEN** the VS Code generation command runs
+- **THEN** it resolves every emitted color through the shared core contract
+- **AND** it writes a complete native VS Code theme document
+
+### Requirement: Vivid Nights workbench behavior
+
+The generated theme SHALL apply the approved Vivid Nights surface hierarchy across the editor, activity bar, side bar, tabs, panels, menus, inputs, widgets, status bar, title bar, and integrated terminal. Generic focus SHALL use `#3e4452`, the initial active-tab border SHALL use `#b4b4b4`, the editor cursor SHALL use `#528bff`, and editor selection SHALL use `#67769660`.
+
+#### Scenario: Workbench theme is loaded
+
+- **WHEN** the generated theme is selected in VS Code
+- **THEN** primary workbench surfaces and interaction states use the approved core roles
+- **AND** the active tab has a border distinct from its background
+
+### Requirement: Independently authored syntax behavior
+
+The VS Code package SHALL independently implement One Dark Pro's conceptual syntax relationships instead of importing or mechanically copying its complete historical selector set. It SHALL provide a generic TextMate baseline, comprehensive TypeScript and TSX behavior, and focused JSON, JSONC, HTML, CSS, and Markdown behavior.
+
+#### Scenario: Supported fixture is rendered
+
+- **WHEN** a supported language fixture is opened with semantic highlighting unavailable
+- **THEN** TextMate rules render its representative concepts using the approved syntax relationships
+
+#### Scenario: Unlisted language uses common scopes
+
+- **WHEN** a language grammar emits common TextMate scopes covered by the generic baseline
+- **THEN** those scopes receive the corresponding Vivid Nights syntax roles without requiring a language-specific copy of upstream rules
+
+### Requirement: TextMate and semantic-token alignment
+
+Semantic highlighting SHALL be enabled. Semantic-token selectors SHALL preserve the same conceptual color relationships as TextMate rules for TypeScript and TSX, including variables, readonly declarations, properties, parameters, functions, methods, classes, interfaces, types, enum members, and decorators.
+
+#### Scenario: TypeScript language service becomes ready
+
+- **WHEN** a TypeScript or TSX fixture transitions from TextMate-only rendering to semantic-token rendering
+- **THEN** representative symbols retain their intended Vivid Nights semantic relationship
+- **AND** no symbol changes to an unrelated palette role solely because semantic tokens became available
+
+### Requirement: Single comment color and plain font styling
+
+All VS Code comment mappings SHALL use `#7f848e`. The generated theme MUST NOT add bold or italic styling. Underline SHALL be permitted only where the source language semantically represents a link or underlined markup, not as decorative code styling.
+
+#### Scenario: Theme styling is inspected
+
+- **WHEN** TextMate and semantic-token rules are validated
+- **THEN** every comment foreground is `#7f848e`
+- **AND** no rule adds bold or italic styling
+
+### Requirement: Deterministic tracked theme artifact
+
+The VS Code theme JSON SHALL be generated deterministically from TypeScript source and tracked in the repository. Repeated generation from unchanged source SHALL produce byte-identical output, and manual edits to generated output SHALL be detectable.
+
+#### Scenario: Theme is generated twice
+
+- **WHEN** generation runs twice without source changes
+- **THEN** the generated theme JSON is byte-identical across runs
+
+### Requirement: Locally installable package
+
+The workspace SHALL package the extension as a VSIX suitable for local installation without publishing it. The VSIX SHALL contain only files required to identify, document, license, and render the static theme.
+
+#### Scenario: VSIX is packaged
+
+- **WHEN** the local packaging command completes
+- **THEN** the resulting VSIX can be installed and selected in VS Code
+- **AND** it contains no core source, generator source, tests, fixtures, or runtime dependencies
+
+### Requirement: Provenance and independent branding
+
+The VS Code package SHALL identify the product as `OneDark Vivid Nights`, use the project MIT license, and preserve appropriate Atom One Dark and Binaryify One Dark Pro attribution. Shipped product metadata MUST NOT imply endorsement or co-publication by the referenced projects.
+
+#### Scenario: Package documentation is reviewed
+
+- **WHEN** the manifest, license, readme, and notices are inspected
+- **THEN** the product uses independent branding
+- **AND** upstream inspiration and required notices are present
