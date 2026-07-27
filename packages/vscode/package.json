@@ -1,0 +1,8 @@
+{
+  "name": "@onedark-vivid-nights/vscode",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Static OneDark Vivid Nights theme for VS Code, generated from the shared core.",
+  "license": "MIT",
+  "type": "module"
+}

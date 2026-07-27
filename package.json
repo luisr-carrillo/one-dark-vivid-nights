@@ -1,20 +1,36 @@
 {
   "name": "onedark-vivid-nights",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "OneDark Vivid Nights: one static dark theme with a platform-neutral core and VS Code adapter.",
+  "license": "MIT",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "test": "pnpm -r --if-present run test",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "validate": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "oxfmt": "0.61.0",
+    "oxlint": "1.76.0",
+    "typescript": "6.0.3",
+    "vite": "8.1.5",
+    "vitest": "4.1.10"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.17.0",
+      "version": "11.17.0",
       "onFail": "download"
     }
   },
-  "type": "module"
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "packageManager": "pnpm@11.17.0"
 }

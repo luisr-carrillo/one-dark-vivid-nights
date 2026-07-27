@@ -1,0 +1,12 @@
+# Notice
+
+OneDark Vivid Nights derives its vivid syntax color data from One Dark Pro 3.19.0.
+
+Copyright (c) 2013-2022 Binaryify. Licensed under MIT.
+
+The One Dark concept originates with Atom One Dark by GitHub, also MIT licensed.
+OneDark Vivid Nights draws inspiration from that lineage without copying Atom
+source material.
+
+This is an independent theme by luisr-carrillo. Binaryify and GitHub are not
+publishers, co-publishers, or endorsers of this project.

@@ -1,0 +1,22 @@
+{
+  "name": "@onedark-vivid-nights/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Canonical platform-neutral palette and visual roles for OneDark Vivid Nights.",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  }
+}
