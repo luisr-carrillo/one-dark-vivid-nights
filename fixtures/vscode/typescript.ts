@@ -1,5 +1,6 @@
 /* BLOCK_COMMENT */
 // LINE_COMMENT
+import { UserAlias, Decorator } from 'package'
 import type { ReadonlyRecord } from 'package'
 
 export type ImportedRecord = ReadonlyRecord<string, UserKind>
@@ -11,11 +12,12 @@ export type ImportedRecord = ReadonlyRecord<string, UserKind>
   array: [1, 2, 3],
   object: { key: 'value' },
 })
-export class UserService<TValue> implements UserShape<TValue> {
+export class UserService<TValue> extends UserAlias implements UserShape<TValue> {
   static readonly READONLY_CONSTANT = 42
   propertyName: TValue
 
   constructor(public readonly constructorParameter: TValue) {
+    super()
     this.propertyName = constructorParameter
   }
 
@@ -46,6 +48,11 @@ export const CONSTANT_VARIABLE = UserKind.Member
 
 export let mutableVariable = UserKind.Member
 
+export const arrowFunc = () => {
+  const arr = [1, 2, 3]
+  return arr[4]!
+}
+
 // Better Comments Test
 
 export class TestClass {
@@ -67,6 +74,10 @@ export class TestClass {
 
     // ? This is a query
     let x = 1
+
+    if (x < 0) {
+      throw new Error() // TODO: this is a todo
+    }
 
     console.log({ param, x })
 

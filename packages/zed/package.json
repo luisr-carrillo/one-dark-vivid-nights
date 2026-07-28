@@ -1,0 +1,28 @@
+{
+  "name": "one-dark-vivid-nights-zed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static dark theme for Zed: One Dark Vivid Nights.",
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "dark",
+    "nights",
+    "theme",
+    "vivid",
+    "zed"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "check-generated": "node src/check-generated.ts",
+    "verify:zed": "node src/verify-zed.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@one-dark-vivid-nights/core": "workspace:*"
+  }
+}

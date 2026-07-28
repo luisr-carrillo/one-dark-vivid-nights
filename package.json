@@ -14,10 +14,11 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "validate": "pnpm run build && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm -r --if-present run test && pnpm -r --if-present run check-generated",
+    "validate": "pnpm run build && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm -r --if-present run test && pnpm -r --if-present run check-generated && pnpm run verify:zed",
     "package": "pnpm run generate && pnpm --filter one-dark-vivid-nights run check-generated && pnpm --filter one-dark-vivid-nights run package",
     "inspect:vsix": "pnpm --filter one-dark-vivid-nights run inspect:vsix",
     "verify:vsix": "pnpm run generate && pnpm --filter one-dark-vivid-nights run verify:vsix",
+    "verify:zed": "pnpm run generate && pnpm --filter one-dark-vivid-nights-zed run verify:zed",
     "package:vscode": "pnpm run package"
   },
   "devDependencies": {

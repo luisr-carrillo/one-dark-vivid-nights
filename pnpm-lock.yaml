@@ -240,6 +240,12 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/zed:
+    devDependencies:
+      '@one-dark-vivid-nights/core':
+        specifier: workspace:*
+        version: link:../core
+
 packages:
 
   '@azu/format-text@1.0.2':
