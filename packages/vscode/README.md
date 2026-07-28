@@ -5,7 +5,7 @@ surfaces. No variants, no settings, no activation code — one carefully tuned t
 
 ## Local installation
 
-1. Build the VSIX from the repository root: `pnpm package:vscode`
+1. Build the VSIX from the repository root: `pnpm package`
 2. Install it: `code --install-extension packages/vscode/onedark-vivid-nights-0.1.0.vsix`
 3. Select **OneDark Vivid Nights** from the Color Theme picker.
 

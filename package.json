@@ -8,17 +8,22 @@
   "scripts": {
     "build": "pnpm -r --if-present run build",
     "generate": "pnpm run build && pnpm -r --if-present run generate",
+    "check-generated": "pnpm run build && pnpm -r --if-present run check-generated",
     "typecheck": "pnpm run build && pnpm -r --if-present run typecheck",
     "test": "pnpm run build && pnpm -r --if-present run test",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "validate": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
-    "package:vscode": "pnpm run generate && pnpm --filter onedark-vivid-nights run package"
+    "validate": "pnpm run build && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm -r --if-present run test && pnpm -r --if-present run check-generated",
+    "package": "pnpm run generate && pnpm --filter onedark-vivid-nights run check-generated && pnpm --filter onedark-vivid-nights run package",
+    "inspect:vsix": "pnpm --filter onedark-vivid-nights run inspect:vsix",
+    "verify:vsix": "pnpm run generate && pnpm --filter onedark-vivid-nights run verify:vsix",
+    "package:vscode": "pnpm run package"
   },
   "devDependencies": {
     "@types/node": "26.1.2",
     "@vscode/vsce": "3.9.2",
+    "fflate": "0.8.3",
     "oxfmt": "0.61.0",
     "oxlint": "1.76.0",
     "typescript": "6.0.3",

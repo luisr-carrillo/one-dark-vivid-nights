@@ -1,6 +1,6 @@
 # Phase 3 Verification — Independently Authored Syntax Behavior
 
-**Status:** Awaiting human approval
+**Status:** Approved
 
 ## Scope
 
@@ -10,8 +10,8 @@
 - 296 ordered TextMate rules covering 478 concrete scopes: the reviewed 272-rule Night
   Flat / legacy Vivid behavior matrix plus 24 primary-language refinements.
 - 10 narrow reviewed semantic-token overrides with semantic highlighting enabled.
-- Plain styling only: all comments resolve to `#7f848e`; no bold or italic rules; no
-  underline rules are emitted.
+- Plain styling only: all comments resolve to `#7f848e`; no bold or italic rules; the
+  sole underline rule is limited to semantic `markup.underline` content.
 - Diagnostic squiggles use only `editorError`, `editorWarning`, `editorInfo`, and
   `editorHint` foregrounds; their border keys are deliberately absent to prevent a
   second flat underline.
@@ -175,8 +175,8 @@ The review VSIX is already installed. After **Developer: Reload Window**:
   before/after check is required before approval.
 - The `INVALID_TOKEN` fixture is deliberately malformed and may receive grammar-specific
   invalid scope behavior; inspect it manually rather than assuming every parser agrees.
-- Markdown links are purple but no underline styling is emitted. This preserves the
-  project-wide no-decorative-style policy.
+- Markdown links are purple without decorative underline styling. The sole underline
+  rule remains limited to semantic `markup.underline` content.
 - Screenshots remain user-collected review evidence because token/scope inspection is an
   interactive VS Code capability.
 
@@ -191,6 +191,9 @@ reinstalled locally.
 
 ## Approval
 
-_Awaiting explicit user approval. Approval text, accepted limitations, and the approval
-date will be recorded here by the implementer only after the user approves in
-conversation._
+**Approval text:** "all that i have seen looks well and liked it. Approved and
+committed. Continue to phase 4."
+
+**Accepted limitations:** Go and Lua remain deferred without dedicated fixture support.
+
+**Approval date:** 2026-07-27

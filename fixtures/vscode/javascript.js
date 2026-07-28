@@ -1,18 +1,18 @@
 // JAVASCRIPT_COMMENT
-import { readFile } from "node:fs/promises";
+import { readFile } from 'node:fs/promises'
 
-export const JAVASCRIPT_READ_FILE = readFile;
+export const JAVASCRIPT_READ_FILE = readFile
 
 export function formatUser(userName) {
-  let useNameLowerCase = userName?.trim();
+  let userNameLowerCase = userName?.trim()
 
-  if (!useNameLowerCase) {
-    useNameLowerCase = "guest";
+  if (!userNameLowerCase) {
+    userNameLowerCase = 'guest'
   }
 
-  const greeting = `Hello, ${useNameLowerCase}! Welcome to our application.`;
+  const greeting = `Hello, ${userNameLowerCase}! Welcome to our application.`
 
-  return greeting.toUpperCase();
+  return greeting.toUpperCase()
 }
 
-export const JAVASCRIPT_NUMBER = 123;
+export const JAVASCRIPT_NUMBER = 123
