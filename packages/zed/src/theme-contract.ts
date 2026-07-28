@@ -29,6 +29,7 @@ export type ZedColor = string
 
 /** The mutable shape of the style object before freezing. */
 export interface Style {
+  accents?: readonly ZedColor[]
   background?: ZedColor
   'background.appearance'?: 'opaque' | 'transparent' | 'blurred'
   border?: ZedColor
@@ -69,6 +70,9 @@ export interface Style {
   'tab.active_background'?: ZedColor
   'panel.background'?: ZedColor
   'panel.focused_border'?: ZedColor | null
+  'panel.indent_guide'?: ZedColor
+  'panel.indent_guide_active'?: ZedColor
+  'panel.indent_guide_hover'?: ZedColor
   'pane.focused_border'?: ZedColor | null
   'pane_group.border'?: ZedColor
   'scrollbar.thumb.background'?: ZedColor
@@ -84,6 +88,7 @@ export interface Style {
   'editor.highlighted_line.background'?: ZedColor
   'editor.line_number'?: ZedColor
   'editor.active_line_number'?: ZedColor
+  'editor.hover_line_number'?: ZedColor
   'editor.invisible'?: ZedColor
   'editor.indent_guide'?: ZedColor
   'editor.indent_guide_active'?: ZedColor
@@ -91,9 +96,13 @@ export interface Style {
   'editor.active_wrap_guide'?: ZedColor
   'editor.document_highlight.read_background'?: ZedColor
   'editor.document_highlight.write_background'?: ZedColor
+  'editor.document_highlight.bracket_background'?: ZedColor
   'search.match_background'?: ZedColor
-  link_text?: ZedColor
+  'search.active_match_background'?: ZedColor
   'link_text.hover'?: ZedColor
+  'version_control.added'?: ZedColor
+  'version_control.modified'?: ZedColor
+  'version_control.deleted'?: ZedColor
   conflict?: ZedColor
   'conflict.background'?: ZedColor
   'conflict.border'?: ZedColor
@@ -138,6 +147,7 @@ export interface Style {
   'warning.border'?: ZedColor
   'terminal.foreground'?: ZedColor
   'terminal.background'?: ZedColor
+  'terminal.ansi.background'?: ZedColor
   'terminal.bright_foreground'?: ZedColor
   'terminal.dim_foreground'?: ZedColor
   'terminal.ansi.black'?: ZedColor

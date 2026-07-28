@@ -13,7 +13,7 @@ or VS Code identifiers. It owns canonical colors and semantic domains.
 TextMate, and semantic-token selectors, and renders one deterministic JSON theme file.
 The generated JSON is tracked for review but is never source input.
 
-`fixtures/vscode` and the concept matrix provide syntax evidence. Fixture support is
+`fixtures/syntax` and the concept matrix provide syntax evidence. Fixture support is
 primary for TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML,
 Vue, XML, and YAML. Go and Lua remain deferred without dedicated fixture coverage.
 

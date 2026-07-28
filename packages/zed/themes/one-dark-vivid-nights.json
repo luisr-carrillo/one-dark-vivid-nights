@@ -7,6 +7,7 @@
       "name": "One Dark Vivid Nights",
       "appearance": "dark",
       "style": {
+        "accents": ["#d55fdeff", "#89ca78ff", "#ef596fff", "#2bbac5ff", "#e5c07bff"],
         "background": "#080909ff",
         "background.appearance": "opaque",
         "surface.background": "#0e1013ff",
@@ -16,7 +17,7 @@
         "element.active": "#16191dff",
         "element.selected": "#23272eff",
         "element.disabled": "#0e1013ff",
-        "ghost_element.background": "transparent",
+        "ghost_element.background": "#00000000",
         "ghost_element.hover": "#23272eff",
         "ghost_element.active": "#16191dff",
         "ghost_element.selected": "#23272eff",
@@ -36,7 +37,7 @@
         "border.variant": "#181b20ff",
         "border.focused": "#3e4452ff",
         "border.selected": "#61afefff",
-        "border.transparent": "transparent",
+        "border.transparent": "#00000000",
         "border.disabled": "#181b20ff",
         "title_bar.background": "#080909ff",
         "title_bar.inactive_background": "#0e1013ff",
@@ -47,12 +48,15 @@
         "tab.active_background": "#16191dff",
         "panel.background": "#0e1013ff",
         "panel.focused_border": null,
+        "panel.indent_guide": "#181b20ff",
+        "panel.indent_guide_active": "#30363fff",
+        "panel.indent_guide_hover": "#3e4452ff",
         "pane.focused_border": null,
         "pane_group.border": "#181b20ff",
         "scrollbar.thumb.background": "#4e566660",
         "scrollbar.thumb.hover_background": "#5a637580",
         "scrollbar.thumb.border": "#181b20ff",
-        "scrollbar.track.background": "transparent",
+        "scrollbar.track.background": "#00000000",
         "scrollbar.track.border": "#181b20ff",
         "editor.foreground": "#abb2bfff",
         "editor.background": "#0e1013ff",
@@ -62,6 +66,7 @@
         "editor.highlighted_line.background": "#23272eff",
         "editor.line_number": "#7f848eff",
         "editor.active_line_number": "#d7dae0ff",
+        "editor.hover_line_number": "#abb2bfff",
         "editor.invisible": "#abb2bf26",
         "editor.indent_guide": "#181b20ff",
         "editor.indent_guide_active": "#30363fff",
@@ -69,7 +74,9 @@
         "editor.active_wrap_guide": "#30363fff",
         "editor.document_highlight.read_background": "#67769660",
         "editor.document_highlight.write_background": "#ffd33d44",
+        "editor.document_highlight.bracket_background": "#515a6bff",
         "search.match_background": "#d19a6644",
+        "search.active_match_background": "#ffd33d44",
         "link_text.hover": "#61afefff",
         "error": "#f44747ff",
         "error.background": "#1d1f23ff",
@@ -95,6 +102,9 @@
         "renamed": "#528bffff",
         "renamed.background": "#1d1f23ff",
         "renamed.border": "#528bffff",
+        "version_control.added": "#109868ff",
+        "version_control.modified": "#948b60ff",
+        "version_control.deleted": "#9a353dff",
         "conflict": "#d19a66ff",
         "conflict.background": "#1d1f23ff",
         "conflict.border": "#d19a66ff",
@@ -115,6 +125,7 @@
         "success.border": "#109868ff",
         "terminal.foreground": "#abb2bfff",
         "terminal.background": "#0e1013ff",
+        "terminal.ansi.background": "#0e1013ff",
         "terminal.bright_foreground": "#d7dae0ff",
         "terminal.dim_foreground": "#7f848eff",
         "terminal.ansi.black": "#3f4451ff",
@@ -160,7 +171,13 @@
           "property": {
             "color": "#ef596fff"
           },
+          "property.json_key": {
+            "color": "#ef596fff"
+          },
           "type": {
+            "color": "#e5c07bff"
+          },
+          "type.builtin": {
             "color": "#e5c07bff"
           },
           "enum": {
@@ -176,6 +193,9 @@
             "color": "#2bbac5ff"
           },
           "constant": {
+            "color": "#e5c07bff"
+          },
+          "constant.builtin": {
             "color": "#d19a66ff"
           },
           "boolean": {
@@ -202,6 +222,9 @@
           "text.literal": {
             "color": "#89ca78ff"
           },
+          "text": {
+            "color": "#abb2bfff"
+          },
           "keyword": {
             "color": "#d55fdeff"
           },
@@ -214,7 +237,13 @@
           "tag": {
             "color": "#ef596fff"
           },
+          "tag.doctype": {
+            "color": "#ef596fff"
+          },
           "title": {
+            "color": "#ef596fff"
+          },
+          "title.markup": {
             "color": "#ef596fff"
           },
           "attribute": {
@@ -224,7 +253,7 @@
             "color": "#d19a66ff"
           },
           "selector.pseudo": {
-            "color": "#d19a66ff"
+            "color": "#2bbac5ff"
           },
           "namespace": {
             "color": "#abb2bfff"
@@ -245,13 +274,16 @@
             "color": "#abb2bfff"
           },
           "punctuation.list_marker": {
-            "color": "#abb2bfff"
+            "color": "#e5c07bff"
+          },
+          "punctuation.list_marker.markup": {
+            "color": "#e5c07bff"
           },
           "punctuation.markup": {
-            "color": "#abb2bfff"
+            "color": "#7f848eff"
           },
           "punctuation.special": {
-            "color": "#abb2bfff"
+            "color": "#d55fdeff"
           },
           "diff.plus": {
             "color": "#89ca78ff"
@@ -269,16 +301,109 @@
             "color": "#d19a66ff"
           },
           "link_text": {
-            "color": "#d55fdeff"
+            "color": "#61afefff"
+          },
+          "link_text.markup": {
+            "color": "#61afefff"
           },
           "link_uri": {
-            "color": "#abb2bfff"
+            "color": "#d55fdeff"
+          },
+          "link_uri.markup": {
+            "color": "#d55fdeff"
+          },
+          "text.literal.markup": {
+            "color": "#89ca78ff"
           },
           "label": {
             "color": "#abb2bfff"
           },
           "predictive": {
             "color": "#7f848eff"
+          },
+          "class": {
+            "color": "#e5c07bff"
+          },
+          "interface": {
+            "color": "#e5c07bff"
+          },
+          "module": {
+            "color": "#abb2bfff"
+          },
+          "struct": {
+            "color": "#e5c07bff"
+          },
+          "type.class": {
+            "color": "#e5c07bff"
+          },
+          "type.class.definition": {
+            "color": "#e5c07bff"
+          },
+          "type.definition": {
+            "color": "#e5c07bff"
+          },
+          "type.enum": {
+            "color": "#e5c07bff"
+          },
+          "type.enum.definition": {
+            "color": "#e5c07bff"
+          },
+          "type.enum.member": {
+            "color": "#2bbac5ff"
+          },
+          "type.event": {
+            "color": "#e5c07bff"
+          },
+          "type.interface": {
+            "color": "#e5c07bff"
+          },
+          "type.interface.definition": {
+            "color": "#e5c07bff"
+          },
+          "type.parameter": {
+            "color": "#e5c07bff"
+          },
+          "type.parameter.definition": {
+            "color": "#e5c07bff"
+          },
+          "type.struct": {
+            "color": "#e5c07bff"
+          },
+          "type.struct.definition": {
+            "color": "#e5c07bff"
+          },
+          "variable.builtin": {
+            "color": "#e5c07bff"
+          },
+          "function.annotation": {
+            "color": "#d19a66ff"
+          },
+          "function.builtin": {
+            "color": "#61afefff"
+          },
+          "function.decorator": {
+            "color": "#d19a66ff"
+          },
+          "function.macro": {
+            "color": "#61afefff"
+          },
+          "function.method": {
+            "color": "#61afefff"
+          },
+          "comment.documentation": {
+            "color": "#7f848eff"
+          },
+          "string.doc": {
+            "color": "#89ca78ff"
+          },
+          "string.regexp": {
+            "color": "#d19a66ff"
+          },
+          "keyword.modifier": {
+            "color": "#d55fdeff"
+          },
+          "keyword.operator": {
+            "color": "#abb2bfff"
           }
         }
       }

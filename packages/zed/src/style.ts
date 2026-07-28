@@ -1,7 +1,7 @@
 import type { HexColor } from '@one-dark-vivid-nights/core'
 import { oneDarkVividNights as theme, palette } from '@one-dark-vivid-nights/core'
 import type { MutableStyle } from './theme-contract.ts'
-import { toZedColor } from './serialize-color.ts'
+import { toZedColor, transparentZedColor } from './serialize-color.ts'
 
 const content = theme.content
 const interaction = theme.interaction
@@ -17,6 +17,15 @@ const terminal = theme.terminal
  * omitted rather than assigned an arbitrary color.
  */
 export function applyWorkbenchStyle(style: MutableStyle): void {
+  // Zed cycles these five accents for each nested bracket-pair depth.
+  style.accents = [
+    toZedColor(theme.syntax.keyword),
+    toZedColor(theme.syntax.string),
+    toZedColor(theme.syntax.variable),
+    toZedColor(theme.syntax.operator),
+    toZedColor(theme.syntax.type),
+  ]
+
   // App chrome and grounded surfaces
   style.background = toZedColor(surfaces.chrome)
   style['background.appearance'] = 'opaque'
@@ -30,7 +39,7 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
   style['element.selected'] = toZedColor(surfaces.selected)
   style['element.disabled'] = toZedColor(surfaces.canvas)
 
-  style['ghost_element.background'] = 'transparent'
+  style['ghost_element.background'] = transparentZedColor
   style['ghost_element.hover'] = toZedColor(surfaces.selected)
   style['ghost_element.active'] = toZedColor(surfaces.active)
   style['ghost_element.selected'] = toZedColor(surfaces.selected)
@@ -56,7 +65,7 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
   style['border.variant'] = toZedColor(boundaries.subtle)
   style['border.focused'] = toZedColor(boundaries.focus)
   style['border.selected'] = toZedColor(interaction.accent)
-  style['border.transparent'] = 'transparent'
+  style['border.transparent'] = transparentZedColor
   style['border.disabled'] = toZedColor(boundaries.subtle)
 
   // Title, status, toolbar, tabs, panels
@@ -71,6 +80,9 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
 
   style['panel.background'] = toZedColor(surfaces.canvas)
   style['panel.focused_border'] = null
+  style['panel.indent_guide'] = toZedColor(boundaries.subtle)
+  style['panel.indent_guide_active'] = toZedColor(boundaries.strong)
+  style['panel.indent_guide_hover'] = toZedColor(boundaries.focus)
   style['pane.focused_border'] = null
   style['pane_group.border'] = toZedColor(boundaries.subtle)
 
@@ -78,7 +90,7 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
   style['scrollbar.thumb.background'] = toZedColor(interaction.scrollbar)
   style['scrollbar.thumb.hover_background'] = toZedColor(interaction.scrollbarHover)
   style['scrollbar.thumb.border'] = toZedColor(boundaries.subtle)
-  style['scrollbar.track.background'] = 'transparent'
+  style['scrollbar.track.background'] = transparentZedColor
   style['scrollbar.track.border'] = toZedColor(boundaries.subtle)
 
   // Editor surfaces
@@ -90,6 +102,7 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
   style['editor.highlighted_line.background'] = toZedColor(surfaces.selected)
   style['editor.line_number'] = toZedColor(content.foregroundMuted)
   style['editor.active_line_number'] = toZedColor(content.foregroundBright)
+  style['editor.hover_line_number'] = toZedColor(content.foreground)
   style['editor.invisible'] = toZedColor(palette.inkFaint)
   style['editor.indent_guide'] = toZedColor(boundaries.subtle)
   style['editor.indent_guide_active'] = toZedColor(boundaries.strong)
@@ -98,8 +111,10 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
 
   style['editor.document_highlight.read_background'] = toZedColor(interaction.selection)
   style['editor.document_highlight.write_background'] = toZedColor(interaction.selectionHighlight)
+  style['editor.document_highlight.bracket_background'] = toZedColor(interaction.bracketMatch)
 
   style['search.match_background'] = toZedColor(interaction.findMatch)
+  style['search.active_match_background'] = toZedColor(interaction.selectionHighlight)
 
   style['link_text.hover'] = toZedColor(interaction.link)
 }
@@ -134,6 +149,10 @@ export function applyStatusAndTerminalStyle(style: MutableStyle): void {
   style['renamed.background'] = toZedColor(surfaces.elevated)
   style['renamed.border'] = toZedColor(versionControl.renamed)
 
+  style['version_control.added'] = toZedColor(versionControl.added)
+  style['version_control.modified'] = toZedColor(versionControl.modified)
+  style['version_control.deleted'] = toZedColor(versionControl.deleted)
+
   style.conflict = toZedColor(diagnostics.warning)
   style['conflict.background'] = toZedColor(surfaces.elevated)
   style['conflict.border'] = toZedColor(diagnostics.warning)
@@ -162,6 +181,7 @@ export function applyStatusAndTerminalStyle(style: MutableStyle): void {
   // Terminal
   style['terminal.foreground'] = toZedColor(terminal.foreground)
   style['terminal.background'] = toZedColor(terminal.background)
+  style['terminal.ansi.background'] = toZedColor(terminal.background)
   style['terminal.bright_foreground'] = toZedColor(content.foregroundBright)
   style['terminal.dim_foreground'] = toZedColor(content.foregroundMuted)
 
@@ -208,16 +228,21 @@ export function applySyntaxStyle(style: MutableStyle): void {
   add('variable.special', syntax.type)
   add('variable.parameter', syntax.variable)
 
+  // Zed shares this capture across TypeScript, CSS/SCSS, TOML, and YAML; the
+  // user accepts red properties in CSS/SCSS to keep TypeScript/JSON parity.
   add('property', syntax.property)
+  add('property.json_key', syntax.property)
 
   add('type', syntax.type)
+  add('type.builtin', syntax.type)
   add('enum', syntax.type)
 
   add('function', syntax.function)
   add('constructor', syntax.keyword)
   add('variant', syntax.enumMember)
 
-  add('constant', syntax.constant)
+  add('constant', syntax.type)
+  add('constant.builtin', syntax.constant)
   add('boolean', syntax.constant)
   add('number', syntax.number)
 
@@ -227,6 +252,7 @@ export function applySyntaxStyle(style: MutableStyle): void {
   add('string.special', syntax.constant)
   add('string.special.symbol', syntax.constant)
   add('text.literal', syntax.string)
+  add('text', syntax.foreground)
 
   add('keyword', syntax.keyword)
   add('preproc', syntax.keyword)
@@ -234,11 +260,13 @@ export function applySyntaxStyle(style: MutableStyle): void {
   add('operator', syntax.foreground)
 
   add('tag', syntax.variable)
+  add('tag.doctype', syntax.variable)
   add('title', syntax.variable)
+  add('title.markup', syntax.variable)
 
   add('attribute', syntax.constant)
   add('selector', syntax.constant)
-  add('selector.pseudo', syntax.constant)
+  add('selector.pseudo', syntax.operator)
 
   add('namespace', syntax.foreground)
   add('embedded', syntax.foreground)
@@ -247,9 +275,10 @@ export function applySyntaxStyle(style: MutableStyle): void {
   add('punctuation', syntax.foreground)
   add('punctuation.bracket', syntax.foreground)
   add('punctuation.delimiter', syntax.foreground)
-  add('punctuation.list_marker', syntax.foreground)
-  add('punctuation.markup', syntax.foreground)
-  add('punctuation.special', syntax.foreground)
+  add('punctuation.list_marker', syntax.type)
+  add('punctuation.list_marker.markup', syntax.type)
+  add('punctuation.markup', syntax.comment)
+  add('punctuation.special', syntax.keyword)
 
   add('diff.plus', syntax.string)
   add('diff.minus', syntax.variable)
@@ -257,8 +286,42 @@ export function applySyntaxStyle(style: MutableStyle): void {
   add('hint', syntax.comment)
   add('emphasis', syntax.foreground)
   add('emphasis.strong', syntax.constant)
-  add('link_text', syntax.keyword)
-  add('link_uri', syntax.foreground)
+  add('link_text', syntax.function)
+  add('link_text.markup', syntax.function)
+  add('link_uri', syntax.keyword)
+  add('link_uri.markup', syntax.keyword)
+  add('text.literal.markup', syntax.string)
   add('label', syntax.foreground)
   add('predictive', syntax.comment)
+
+  // Style names referenced by Zed's default semantic-token rules. Defining
+  // them keeps LSP semantic-token overlays on the same palette as Tree-sitter.
+  add('class', syntax.type)
+  add('interface', syntax.type)
+  add('module', syntax.foreground)
+  add('struct', syntax.type)
+  add('type.class', syntax.type)
+  add('type.class.definition', syntax.type)
+  add('type.definition', syntax.type)
+  add('type.enum', syntax.type)
+  add('type.enum.definition', syntax.type)
+  add('type.enum.member', syntax.enumMember)
+  add('type.event', syntax.type)
+  add('type.interface', syntax.type)
+  add('type.interface.definition', syntax.type)
+  add('type.parameter', syntax.type)
+  add('type.parameter.definition', syntax.type)
+  add('type.struct', syntax.type)
+  add('type.struct.definition', syntax.type)
+  add('variable.builtin', syntax.type)
+  add('function.annotation', syntax.constant)
+  add('function.builtin', syntax.function)
+  add('function.decorator', syntax.constant)
+  add('function.macro', syntax.function)
+  add('function.method', syntax.function)
+  add('comment.documentation', syntax.comment)
+  add('string.doc', syntax.string)
+  add('string.regexp', syntax.constant)
+  add('keyword.modifier', syntax.keyword)
+  add('keyword.operator', syntax.foreground)
 }

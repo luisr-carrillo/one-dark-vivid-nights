@@ -1,6 +1,10 @@
 # Phase 1 Verification: Zed Package and Native Interface
 
-**Status:** Awaiting human approval
+**Status:** Approved
+
+**Approval text:** "Phase 1 Approved and Commited."
+
+**Approval date:** 2026-07-28
 
 **Scope:** Create the private `packages/zed` workspace adapter, implement the native Zed UI/status/terminal mapping, wire it into root workspace validation, and verify it can be opened as a Zed dev extension.
 
@@ -62,11 +66,9 @@
 
 ## Manual Checklist
 
-Please complete this checklist in Zed 1.12.0 with the dev extension installed from a native Windows path.
+Completed in Zed 1.12.0 with the dev extension installed from a native Windows path.
 
-Zed cannot install a dev extension directly from a WSL UNC path because it creates a Windows junction, and junctions cannot target `\\wsl.localhost\...`. Stage the extension on a native Windows path first.
-
-The extension has been staged at:
+Zed cannot install a dev extension directly from a WSL UNC path because it creates a Windows junction, and junctions cannot target `\\wsl.localhost\...`. The extension was staged at:
 
 ```text
 C:\Users\Luis R. Carrillo\dev\one-dark-vivid-nights-zed
@@ -78,22 +80,30 @@ Installation steps:
 2. Select the staged Windows folder shown above.
 3. Open the theme selector and choose **One Dark Vivid Nights**.
 
-If you change the theme source later, rerun `pnpm generate` and recopy the `packages/zed` folder to the Windows staging path, then reload Zed.
+If the theme source changes later, rerun `pnpm generate` and recopy the `packages/zed` folder to the Windows staging path, then reload Zed.
 
-Review:
+Reviewed and accepted surfaces:
 
-- [ ] Primary surfaces (side bars, panels, editor) use the near-black Vivid Nights hierarchy.
-- [ ] Active and inactive tabs are distinguishable; active tab uses the active surface.
-- [ ] Focused elements show a visible focus boundary.
-- [ ] Selected items are distinct from hovered items.
-- [ ] Menus and command palette use elevated surfaces and readable text.
-- [ ] Status bar, title bar, and toolbar are consistent with the chrome surface.
-- [ ] Editor gutter, line numbers, and active line are readable.
-- [ ] Scrollbars are visible and respond to hover.
-- [ ] Diagnostic error/warning/info/hint colors are distinguishable.
-- [ ] Version-control added/modified/deleted/renamed decorations render.
-- [ ] Integrated terminal background and ANSI colors render correctly.
-- [ ] No runtime code, commands, or settings are exposed by the extension.
+- [x] Primary surfaces (side bars, panels, editor) use the near-black Vivid Nights hierarchy.
+- [x] Active and inactive tabs are distinguishable; active tab uses the active surface.
+- [x] Focused elements show a visible focus boundary.
+- [x] Selected items are distinct from hovered items.
+- [x] Menus and command palette use elevated surfaces and readable text.
+- [x] Status bar, title bar, and toolbar are consistent with the chrome surface.
+- [x] Editor gutter, line numbers, and active line are readable.
+- [x] Scrollbars are visible and respond to hover.
+- [x] Diagnostic error/warning/info/hint colors are distinguishable.
+- [x] Version-control added/modified/deleted/renamed decorations render.
+- [x] Integrated terminal background and ANSI colors render correctly.
+- [x] No runtime code, commands, or settings are exposed by the extension.
+
+## Adjustments Accepted During Review
+
+- `variable.parameter` is mapped to `variable` (red), matching the approved TypeScript/TSX visual review.
+- `editor.invisible` was mapped to `inkFaint` (`#abb2bf26`) so whitespace/indent dots are subtle like VS Code whitespace rendering.
+- `enum` was mapped to `type` (yellow) for names like `UserKind`, `variant` to `enumMember` (cyan) for `Member`, and `constructor` to `keyword` (purple) for class constructor keywords.
+- `variable.special` was mapped to `type` (yellow) so language variables like `this` match VS Code's `variable.language`.
+- Operators were mapped to neutral foreground (`#abb2bf`) as the sole intentional Zed syntax divergence. Punctuation now uses the closest VS Code relationship available to each shared Zed capture, while `attribute` remains orange (`constant`) for HTML attributes and decorators.
 
 ## Risks
 
@@ -104,4 +114,4 @@ Review:
 
 ## Approval
 
-Awaiting explicit final approval. Approval text and date will be recorded here by the implementer only after the user completes the checklist in conversation. This approval will not publish anything.
+Phase 1 approved by the user in conversation. This approval does not publish anything.

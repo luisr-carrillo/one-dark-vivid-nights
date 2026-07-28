@@ -103,5 +103,3 @@ export class TestClass {
      @param param The parameter for this method
   */
 }
-
-// INVALID_TOKEN @

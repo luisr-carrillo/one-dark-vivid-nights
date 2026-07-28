@@ -1,7 +1,13 @@
 {
   "singleQuote": true,
-  "semi": false,
+  "semi": true,
   "trailingComma": "all",
   "printWidth": 100,
-  "ignorePatterns": ["pnpm-lock.yaml", "openspec/", ".opencode/", ".codex/"]
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "openspec/",
+    ".opencode/",
+    ".codex/",
+    "fixtures/"
+  ]
 }

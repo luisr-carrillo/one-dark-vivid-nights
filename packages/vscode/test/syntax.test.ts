@@ -21,7 +21,7 @@ const FIXTURES_DIR = join(
   '..',
   '..',
   'fixtures',
-  'vscode',
+  'syntax',
 )
 const MATRIX_FINGERPRINT = 'ef97acf4d2bd6bd0d64d71574d5928107d7261e8b2497f1a7ae4ded4826b63ef'
 

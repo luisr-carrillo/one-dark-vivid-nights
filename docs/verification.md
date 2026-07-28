@@ -17,7 +17,7 @@ Run **Developer: Reload Window**, select **One Dark Vivid Nights**, and check:
 - Inspect representative fixture tokens with **Developer: Inspect Editor Tokens and
   Scopes** before and after enabling semantic highlighting.
 - Check TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML, Vue,
-  XML, and YAML fixtures under `fixtures/vscode`.
+  XML, and YAML fixtures under `fixtures/syntax`.
 
 ## Rollback
 

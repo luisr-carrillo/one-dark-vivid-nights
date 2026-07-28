@@ -62,6 +62,32 @@ describe('createThemeFamily', () => {
     expect(style['terminal.ansi.bright_magenta']).toBe(`${ansi.brightMagenta}ff`)
     expect(style['terminal.ansi.bright_cyan']).toBe(`${ansi.brightCyan}ff`)
     expect(style['terminal.ansi.bright_white']).toBe(`${ansi.brightWhite}ff`)
+    expect(style['terminal.ansi.background']).toBe(`${theme.terminal.background}ff`)
+  })
+
+  it('emits Zed-native version-control and editor state keys', () => {
+    const style = createThemeFamily().themes[0]!.style
+
+    expect(style['version_control.added']).toBe(`${theme.versionControl.added}ff`)
+    expect(style['version_control.modified']).toBe(`${theme.versionControl.modified}ff`)
+    expect(style['version_control.deleted']).toBe(`${theme.versionControl.deleted}ff`)
+    expect(style['search.active_match_background']).toBe(theme.interaction.selectionHighlight)
+    expect(style['editor.document_highlight.bracket_background']).toBe(
+      `${theme.interaction.bracketMatch}ff`,
+    )
+    expect(style['panel.indent_guide']).toBe(`${theme.boundaries.subtle}ff`)
+  })
+
+  it('emits the approved five-level bracket colorization cycle', () => {
+    const style = createThemeFamily().themes[0]!.style
+
+    expect(style.accents).toEqual([
+      `${theme.syntax.keyword}ff`,
+      `${theme.syntax.string}ff`,
+      `${theme.syntax.variable}ff`,
+      `${theme.syntax.operator}ff`,
+      `${theme.syntax.type}ff`,
+    ])
   })
 
   it('uses every color from a core role or palette value', () => {
@@ -73,6 +99,7 @@ describe('createThemeFamily', () => {
     for (const color of colors) {
       expect(color).toMatch(/^#[0-9a-f]{8}$/)
     }
+    expect(rendered).not.toContain('"transparent"')
   })
 })
 

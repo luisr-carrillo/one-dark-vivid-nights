@@ -1,0 +1,25 @@
+:root {
+  --accent: #61afef;
+}
+
+.card {
+  color: var(--accent);
+  margin: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .card {
+    display: grid;
+  }
+}
+
+body {
+  max-width: 100lvw;
+  padding: calc(100% - 16px);
+}
+
+.container > div > span::before {
+  position: relative;
+  z-index: 200;
+  content: 'Hello';
+}

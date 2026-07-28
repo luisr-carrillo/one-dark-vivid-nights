@@ -128,6 +128,14 @@ export const workbenchColors: Readonly<Record<string, string>> = Object.freeze({
   'editorRuler.foreground': boundaries.subtle,
   'editorBracketMatch.background': interaction.bracketMatch,
   'editorBracketMatch.border': interaction.bracketMatch,
+  // Five-level bracket-pair cycle. VS Code exposes six slots, so level six
+  // repeats level one to match Zed's five-accent modulo behavior.
+  'editorBracketHighlight.foreground1': syntax.keyword,
+  'editorBracketHighlight.foreground2': syntax.string,
+  'editorBracketHighlight.foreground3': syntax.variable,
+  'editorBracketHighlight.foreground4': syntax.operator,
+  'editorBracketHighlight.foreground5': syntax.type,
+  'editorBracketHighlight.foreground6': syntax.keyword,
   'editorLink.activeForeground': interaction.link,
   'editorStickyScroll.background': surfaces.canvas,
   'editorStickyScrollHover.background': surfaces.active,

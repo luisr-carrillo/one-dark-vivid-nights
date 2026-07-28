@@ -9,12 +9,14 @@
     "build": "pnpm -r --if-present run build",
     "generate": "pnpm run build && pnpm -r --if-present run generate",
     "check-generated": "pnpm run build && pnpm -r --if-present run check-generated",
-    "typecheck": "pnpm run build && pnpm -r --if-present run typecheck",
-    "test": "pnpm run build && pnpm -r --if-present run test",
+    "typecheck": "pnpm run build && pnpm run typecheck:parity && pnpm -r --if-present run typecheck",
+    "typecheck:parity": "tsc -p tsconfig.test.json --noEmit",
+    "test": "pnpm run build && pnpm run test:parity && pnpm -r --if-present run test",
+    "test:parity": "vitest run test/syntax-parity.test.ts",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "validate": "pnpm run build && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm -r --if-present run test && pnpm -r --if-present run check-generated && pnpm run verify:zed",
+    "validate": "pnpm run build && pnpm run typecheck:parity && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:parity && pnpm -r --if-present run test && pnpm -r --if-present run check-generated && pnpm run verify:zed",
     "package": "pnpm run generate && pnpm --filter one-dark-vivid-nights run check-generated && pnpm --filter one-dark-vivid-nights run package",
     "inspect:vsix": "pnpm --filter one-dark-vivid-nights run inspect:vsix",
     "verify:vsix": "pnpm run generate && pnpm --filter one-dark-vivid-nights run verify:vsix",
@@ -34,8 +36,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.17.0",
-      "onFail": "download"
+      "version": "11.17.0"
     }
   },
   "engines": {

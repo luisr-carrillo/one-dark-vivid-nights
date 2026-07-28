@@ -61,6 +61,17 @@ describe('theme document shape', () => {
     }
   })
 
+  it('emits the approved five-level bracket colorization cycle', () => {
+    const colors = document.colors as Record<string, string>
+
+    expect(colors['editorBracketHighlight.foreground1']).toBe(theme.syntax.keyword)
+    expect(colors['editorBracketHighlight.foreground2']).toBe(theme.syntax.string)
+    expect(colors['editorBracketHighlight.foreground3']).toBe(theme.syntax.variable)
+    expect(colors['editorBracketHighlight.foreground4']).toBe(theme.syntax.operator)
+    expect(colors['editorBracketHighlight.foreground5']).toBe(theme.syntax.type)
+    expect(colors['editorBracketHighlight.foreground6']).toBe(theme.syntax.keyword)
+  })
+
   it('uses diagnostic foregrounds without secondary diagnostic borders', () => {
     const colors = document.colors as Record<string, string>
     expect(colors['editorError.foreground']).toBe(theme.diagnostics.errorStrong)
