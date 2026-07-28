@@ -5,7 +5,7 @@
 ## Scope
 
 - Recorded platform decisions: minimum supported VS Code version `^1.85.0`
-  (`engines.vscode`), local extension identifier `luisr-carrillo.onedark-vivid-nights`,
+  (`engines.vscode`), local extension identifier `luisr-carrillo.one-dark-vivid-nights`,
   and a vendored, version-compatible registry of 910 documented workbench color IDs
   (`packages/vscode/src/color-id-registry.ts`, pinned to microsoft/vscode-docs commit
   `4e2994ff65a58d3a231403950b465e0a1dfca99c`, extracted 2026-07-27).
@@ -17,7 +17,7 @@
   generic focus `#3e4452`, active-tab surface `#16191d`, cursor `#528bff`, editor
   selection `#67769660`, full ANSI terminal palette.
 - Deterministic TypeScript rendering (`render.ts` + `theme-document.ts` + `generate.ts`)
-  producing the tracked artifact `packages/vscode/themes/onedark-vivid-nights-color-theme.json`
+  producing the tracked artifact `packages/vscode/themes/one-dark-vivid-nights-color-theme.json`
   (byte-identical across runs; SHA-256 verified).
 - 21 adapter tests: manifest invariants, supported workbench IDs, complete color
   resolution through core, no raw color literals in adapter source, document shape,
@@ -36,7 +36,7 @@ tests updated (98 passing).
 
 ## Changed files
 
-Root: `package.json` (renamed to `onedark-vivid-nights-monorepo`; generate/package
+Root: `package.json` (renamed to `one-dark-vivid-nights-monorepo`; generate/package
 scripts; `@vscode/vsce` dev dependency), `pnpm-workspace.yaml` (local-only build policy
 for `vsce-sign`/`keytar`), `pnpm-lock.yaml`.
 
@@ -47,7 +47,7 @@ Core (amendment only): `src/content.ts`, `src/interaction.ts`,
 `NOTICE.md`, `README.md`, `.vscodeignore`,
 `src/{color-id-registry,workbench,theme-document,render,theme-file,generate}.ts`,
 `test/{manifest,color-ids,resolution,document}.test.ts`,
-`themes/onedark-vivid-nights-color-theme.json` (tracked, generated).
+`themes/one-dark-vivid-nights-color-theme.json` (tracked, generated).
 
 `openspec/changes/establish-theme-monorepo/`: `design.md`,
 `specs/shared-theme-core/spec.md`, `tasks.md` checkboxes, this report.
@@ -64,17 +64,17 @@ Core (amendment only): `src/content.ts`, `src/interaction.ts`,
 | `pnpm run format:check` | PASS — oxfmt, 47 files (generated JSON is byte-stable under oxfmt) |
 | `pnpm run test` | PASS — core 97/97, vscode 22/22 |
 | `pnpm run validate` | PASS — full sequence |
-| `pnpm run package:vscode` | PASS — `onedark-vivid-nights-0.1.0.vsix`, 7 files, 5.9 KB |
+| `pnpm run package:vscode` | PASS — `one-dark-vivid-nights-0.1.0.vsix`, 7 files, 5.9 KB |
 | Double generation SHA-256 | PASS — identical hashes |
 | Registry validation | Caught and fixed 2 invalid IDs (`symbolIcon.enumeratorMemberForeground`, `symbolIcon.structForeground`) |
 
 ## Local installation evidence
 
-- `code --install-extension packages/vscode/onedark-vivid-nights-0.1.0.vsix --force` →
+- `code --install-extension packages/vscode/one-dark-vivid-nights-0.1.0.vsix --force` →
   "Extension was successfully installed"; `code --list-extensions` shows
-  `luisr-carrillo.onedark-vivid-nights`.
+  `luisr-carrillo.one-dark-vivid-nights`.
 - Installed payload (WSL remote extensions dir) contains exactly: `package.json`,
-  `themes/onedark-vivid-nights-color-theme.json`, `LICENSE.txt`, `NOTICE.md`,
+  `themes/one-dark-vivid-nights-color-theme.json`, `LICENSE.txt`, `NOTICE.md`,
   `readme.md`, `.vsixmanifest`.
 - Installed manifest confirms `main: undefined`, `activationEvents: undefined`,
   `dependencies: undefined`, one theme contribution — the extension loads with no
@@ -247,13 +247,13 @@ diagnostic behavior. The corrected VSIX was rebuilt and installed locally for th
   composition (`theme-document.ts`), serialization (`render.ts`), artifact location
   (`theme-file.ts`), ID registry (`color-id-registry.ts`), and the side-effecting entry
   point (`generate.ts`). Tests import only side-effect-free modules.
-- **Dependency direction:** the adapter imports only `@onedark-vivid-nights/core`
+- **Dependency direction:** the adapter imports only `@one-dark-vivid-nights/core`
   (workspace dev dependency, build-time only); core imports nothing; the generated JSON
   is never read back as source. The packaged VSIX contains no core code.
 
 ## Manual visual checklist
 
-The theme is already installed locally. Select **OneDark Vivid Nights** in the Color
+The theme is already installed locally. Select **One Dark Vivid Nights** in the Color
 Theme picker and review:
 
 1. **Unified persistent surfaces** — editor, side bar, activity bar, panel, title bar,

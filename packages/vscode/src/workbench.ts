@@ -1,4 +1,4 @@
-import { oneDarkVividNights as theme } from '@onedark-vivid-nights/core'
+import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
 
 const {
   surfaces,

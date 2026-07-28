@@ -11,7 +11,7 @@ const manifest = JSON.parse(readFileSync(join(PACKAGE_DIR, 'package.json'), 'utf
 
 describe('extension manifest invariants', () => {
   it('uses the recorded local extension identifier', () => {
-    expect(manifest.name).toBe('onedark-vivid-nights')
+    expect(manifest.name).toBe('one-dark-vivid-nights')
     expect(manifest.publisher).toBe('luisr-carrillo')
   })
 
@@ -23,9 +23,9 @@ describe('extension manifest invariants', () => {
     const contributes = manifest.contributes as { themes: Array<Record<string, unknown>> }
     expect(contributes.themes).toHaveLength(1)
     expect(contributes.themes[0]).toEqual({
-      label: 'OneDark Vivid Nights',
+      label: 'One Dark Vivid Nights',
       uiTheme: 'vs-dark',
-      path: './themes/onedark-vivid-nights-color-theme.json',
+      path: './themes/one-dark-vivid-nights-color-theme.json',
     })
   })
 

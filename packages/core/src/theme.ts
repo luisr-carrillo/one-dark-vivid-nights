@@ -8,11 +8,11 @@ import { terminal } from './terminal.js'
 import { versionControl } from './version-control.js'
 
 /**
- * The single OneDark Vivid Nights theme. There are no variants, overrides,
+ * The single One Dark Vivid Nights theme. There are no variants, overrides,
  * or configuration inputs; this is the complete visual contract.
  */
 export const oneDarkVividNights = deepFreeze({
-  name: 'OneDark Vivid Nights',
+  name: 'One Dark Vivid Nights',
   appearance: 'dark',
   surfaces,
   boundaries,

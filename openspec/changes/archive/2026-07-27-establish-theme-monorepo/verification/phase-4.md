@@ -37,10 +37,10 @@ and this report.
 | `pnpm generate` twice | PASS — identical SHA-256 `e186acfa7d4978a1418a32e018fa26cb7ca01b2c391db7ca00325efac3452ba6` |
 | `pnpm check-generated` | PASS — exactly one current generated theme artifact |
 | `pnpm validate` | PASS — build, typecheck, oxlint, Oxfmt, 97 core + 38 VS Code tests, generated check |
-| `pnpm package` | PASS — fresh `onedark-vivid-nights-0.1.0.vsix`, 7 files, 12.11 KB |
+| `pnpm package` | PASS — fresh `one-dark-vivid-nights-0.1.0.vsix`, 7 files, 12.11 KB |
 | `pnpm inspect:vsix` | PASS — exact root archive allowlist verified with `fflate` |
 | `pnpm verify:vsix` | PASS — unique temporary archive allowlist verified with `fflate` |
-| `code --install-extension … --force` | PASS — exact root VSIX installed; extension listed as `luisr-carrillo.onedark-vivid-nights` |
+| `code --install-extension … --force` | PASS — exact root VSIX installed; extension listed as `luisr-carrillo.one-dark-vivid-nights` |
 | `openspec validate establish-theme-monorepo` | PASS |
 
 The final findings pass added direct rejection tests for missing, stale, and unexpected
@@ -59,7 +59,7 @@ extension/LICENSE.txt
 extension/NOTICE.md
 extension/package.json
 extension/readme.md
-extension/themes/onedark-vivid-nights-color-theme.json
+extension/themes/one-dark-vivid-nights-color-theme.json
 ```
 
 No core source, adapter source, test, fixture, dependency, lockfile, or generated
@@ -100,7 +100,7 @@ After **Developer: Reload Window**:
 4. Use **Developer: Inspect Editor Tokens and Scopes** for TypeScript semantic before/
    after comparison, plus Vue/XML grammar scopes.
 5. Confirm the extension can be removed by selecting another theme and running
-   `code --uninstall-extension luisr-carrillo.onedark-vivid-nights`.
+   `code --uninstall-extension luisr-carrillo.one-dark-vivid-nights`.
 
 ## Residual Risks
 

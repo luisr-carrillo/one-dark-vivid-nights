@@ -12,7 +12,7 @@
   Oxfmt 0.61.0 for formatting, @types/node 26.1.2.
 - Engineering rules documented in `docs/engineering.md` (DRY, KISS, single
   responsibility, dependency direction, toolchain policy).
-- Private `@onedark-vivid-nights/core` package: typed exports, zero runtime
+- Private `@one-dark-vivid-nights/core` package: typed exports, zero runtime
   dependencies, zero platform dependencies.
 - Deeply immutable platform-neutral contract: surfaces, boundaries, content, syntax,
   interaction, diagnostics, version control, and terminal (foreground, background,

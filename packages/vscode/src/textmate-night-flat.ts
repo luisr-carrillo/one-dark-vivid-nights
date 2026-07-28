@@ -1,4 +1,4 @@
-import { oneDarkVividNights as theme, palette } from '@onedark-vivid-nights/core'
+import { oneDarkVividNights as theme, palette } from '@one-dark-vivid-nights/core'
 import type { TextMateRule } from './textmate.ts'
 
 /**

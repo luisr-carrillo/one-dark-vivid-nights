@@ -6,7 +6,7 @@ The repository has one dependency direction:
 packages/core -> packages/vscode source -> generated theme JSON -> VSIX
 ```
 
-`@onedark-vivid-nights/core` is private, immutable, platform-neutral, and has no adapter
+`@one-dark-vivid-nights/core` is private, immutable, platform-neutral, and has no adapter
 or VS Code identifiers. It owns canonical colors and semantic domains.
 
 `packages/vscode` is the only adapter. It consumes core roles, maps them to workbench,

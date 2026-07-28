@@ -1,11 +1,11 @@
 ## Why
 
-OneDark Vivid Nights needs a clean, maintainable source of visual truth that can eventually serve many tools without coupling the theme to any one platform. Establishing the shared contract and first VS Code package now allows the theme to be used and refined privately before any publication or additional adapters are attempted.
+One Dark Vivid Nights needs a clean, maintainable source of visual truth that can eventually serve many tools without coupling the theme to any one platform. Establishing the shared contract and first VS Code package now allows the theme to be used and refined privately before any publication or additional adapters are attempted.
 
 ## What Changes
 
 - Establish a private pnpm and TypeScript monorepo with explicit package boundaries.
-- Introduce a private shared theme core containing the canonical OneDark Vivid Nights palette and platform-neutral visual roles.
+- Introduce a private shared theme core containing the canonical One Dark Vivid Nights palette and platform-neutral visual roles.
 - Introduce one static VS Code dark theme that consumes the core at build time and produces a deterministic, tracked theme artifact and locally installable VSIX.
 - Reproduce the reviewed OneDark-Pro Night Flat / legacy Vivid Nights syntax behavior
   through a tracked symbolic compatibility matrix, resolving every foreground through

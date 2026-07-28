@@ -7,7 +7,7 @@ import {
   isHexColor,
   oneDarkVividNights as theme,
   palette,
-} from '@onedark-vivid-nights/core'
+} from '@one-dark-vivid-nights/core'
 import { describe, expect, it } from 'vitest'
 import { syntaxConcepts } from '../src/concepts.ts'
 import { semanticTokenColors } from '../src/semantic.ts'

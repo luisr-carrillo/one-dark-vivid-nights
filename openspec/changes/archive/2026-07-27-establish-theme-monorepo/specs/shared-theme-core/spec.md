@@ -2,7 +2,7 @@
 
 ### Requirement: Private shared theme package
 
-The workspace SHALL provide a private TypeScript package named `@onedark-vivid-nights/core` as the canonical source of theme colors and visual roles. The package SHALL be consumable by workspace adapters without being published to npm or included as a runtime dependency of generated platform artifacts.
+The workspace SHALL provide a private TypeScript package named `@one-dark-vivid-nights/core` as the canonical source of theme colors and visual roles. The package SHALL be consumable by workspace adapters without being published to npm or included as a runtime dependency of generated platform artifacts.
 
 #### Scenario: Workspace adapter consumes core
 
@@ -65,7 +65,7 @@ Every canonical color SHALL use normalized hexadecimal RGB or RGBA notation and 
 
 ### Requirement: Single color-only theme
 
-The core SHALL represent exactly one dark theme named `OneDark Vivid Nights`. It MUST NOT define theme variants, bold directives, italic directives, runtime configuration, or platform behavior.
+The core SHALL represent exactly one dark theme named `One Dark Vivid Nights`. It MUST NOT define theme variants, bold directives, italic directives, runtime configuration, or platform behavior.
 
 #### Scenario: Core exports are enumerated
 

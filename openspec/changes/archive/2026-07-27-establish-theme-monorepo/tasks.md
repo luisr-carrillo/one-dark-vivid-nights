@@ -2,7 +2,7 @@
 
 - [x] 1.1 Convert the root into a private pnpm workspace, add the core and VS Code package directories, establish shared TypeScript configuration, and add root scripts without introducing a task orchestrator.
 - [x] 1.2 Select, pin, and configure the minimal TypeScript, test, formatting, and linting toolchain; document the DRY, KISS, and single-responsibility rules; and ensure all project scripts invoke workspace-local tools through pnpm.
-- [x] 1.3 Create the private `@onedark-vivid-nights/core` package with typed exports and no platform dependencies.
+- [x] 1.3 Create the private `@one-dark-vivid-nights/core` package with typed exports and no platform dependencies.
 - [x] 1.4 Implement deeply immutable platform-neutral contracts for the approved surfaces, syntax roles, interactions, diagnostics, version-control states, and complete terminal ANSI palette, using `#7f848e` as the only comment color.
 - [x] 1.5 Add core validation and tests for exact approved colors, RGB/RGBA formats, required role completeness, nested immutability, single-theme cardinality, and absence of VS Code identifiers or style directives.
 - [x] 1.6 Add the project MIT license and provenance notices for Atom One Dark and Binaryify One Dark Pro, explicitly documenting independent branding and the old repository's color-reference-only role.

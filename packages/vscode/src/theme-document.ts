@@ -1,4 +1,4 @@
-import { oneDarkVividNights as theme } from '@onedark-vivid-nights/core'
+import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
 import { semanticTokenColors } from './semantic.ts'
 import { nightFlatTextMateRules } from './textmate-night-flat.ts'
 import { primaryLanguageTextMateRules } from './textmate-primary.ts'

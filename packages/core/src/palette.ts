@@ -1,7 +1,7 @@
 import { deepFreeze } from './freeze.js'
 
 /**
- * Canonical OneDark Vivid Nights colors. Every approved value is defined here
+ * Canonical One Dark Vivid Nights colors. Every approved value is defined here
  * exactly once; semantic domains reference these entries instead of repeating
  * color literals.
  */

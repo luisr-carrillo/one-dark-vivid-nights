@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { oneDarkVividNights as theme } from '@onedark-vivid-nights/core'
+import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
 import { describe, expect, it } from 'vitest'
 import { themeFilePath } from '../src/theme-file.ts'
 import { renderThemeDocument } from '../src/render.ts'
@@ -17,7 +17,7 @@ describe('theme document shape', () => {
       'tokenColors',
       'semanticTokenColors',
     ])
-    expect(document.name).toBe('OneDark Vivid Nights')
+    expect(document.name).toBe('One Dark Vivid Nights')
     expect(document.type).toBe('dark')
     expect(typeof document.semanticHighlighting).toBe('boolean')
     expect(Array.isArray(document.tokenColors)).toBe(true)

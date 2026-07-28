@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { assertValidTheme, oneDarkVividNights as theme } from '@onedark-vivid-nights/core'
+import { assertValidTheme, oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
 import { renderThemeDocument } from './render.ts'
 import { createThemeDocument } from './theme-document.ts'
 import { THEME_FILE_NAME, themeFilePath } from './theme-file.ts'

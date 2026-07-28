@@ -1,8 +1,8 @@
 {
-  "name": "onedark-vivid-nights-monorepo",
+  "name": "one-dark-vivid-nights-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "OneDark Vivid Nights: one static dark theme with a platform-neutral core and VS Code adapter.",
+  "description": "One Dark Vivid Nights: one static dark theme with a platform-neutral core and VS Code adapter.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -15,9 +15,9 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "validate": "pnpm run build && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm -r --if-present run test && pnpm -r --if-present run check-generated",
-    "package": "pnpm run generate && pnpm --filter onedark-vivid-nights run check-generated && pnpm --filter onedark-vivid-nights run package",
-    "inspect:vsix": "pnpm --filter onedark-vivid-nights run inspect:vsix",
-    "verify:vsix": "pnpm run generate && pnpm --filter onedark-vivid-nights run verify:vsix",
+    "package": "pnpm run generate && pnpm --filter one-dark-vivid-nights run check-generated && pnpm --filter one-dark-vivid-nights run package",
+    "inspect:vsix": "pnpm --filter one-dark-vivid-nights run inspect:vsix",
+    "verify:vsix": "pnpm run generate && pnpm --filter one-dark-vivid-nights run verify:vsix",
     "package:vscode": "pnpm run package"
   },
   "devDependencies": {

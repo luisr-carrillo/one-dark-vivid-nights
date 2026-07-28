@@ -12,8 +12,8 @@ describe('single color-only theme', () => {
     expect(themes).toHaveLength(1)
   })
 
-  it('names the one theme OneDark Vivid Nights with dark appearance', () => {
-    expect(core.oneDarkVividNights.name).toBe('OneDark Vivid Nights')
+  it('names the one theme One Dark Vivid Nights with dark appearance', () => {
+    expect(core.oneDarkVividNights.name).toBe('One Dark Vivid Nights')
     expect(core.oneDarkVividNights.appearance).toBe('dark')
   })
 

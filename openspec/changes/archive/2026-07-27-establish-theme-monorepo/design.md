@@ -2,7 +2,7 @@
 
 The repository currently contains only an ESM root package placeholder, pnpm 11 selection, and OpenSpec configuration. The goal is a long-lived monorepo for one personal dark theme that can eventually target editors, terminals, browsers, and other tools. Only the VS Code target is part of this change.
 
-The visual direction is established: near-black Vivid Nights surfaces, the vivid One Dark Pro syntax palette, one comment color, and no bold or italic overlays. Atom One Dark and Binaryify One Dark Pro are references and provenance sources, not runtime or build dependencies. The previous project at `onedark-vivid-nights-OLD` is not an architecture, tooling, or runtime input. By explicit phase 3 user direction, its reviewed generated syntax behavior is the one exception: selector order is vendored symbolically to preserve installed visual compatibility while all colors continue to resolve through the new core.
+The visual direction is established: near-black Vivid Nights surfaces, the vivid One Dark Pro syntax palette, one comment color, and no bold or italic overlays. Atom One Dark and Binaryify One Dark Pro are references and provenance sources, not runtime or build dependencies. The previous project at `one-dark-vivid-nights-OLD` is not an architecture, tooling, or runtime input. By explicit phase 3 user direction, its reviewed generated syntax behavior is the one exception: selector order is vendored symbolically to preserve installed visual compatibility while all colors continue to resolve through the new core.
 
 The first implementation must remain private and locally installable while being structurally ready for later publication. Every implementation phase requires automated evidence plus explicit human approval before later work is allowed.
 
@@ -46,7 +46,7 @@ fixtures/
 docs/
 ```
 
-`@onedark-vivid-nights/core` is private. The VS Code package declares it as a workspace development dependency because core is needed only while generating the static artifact. Root scripts invoke package scripts through pnpm; no Nx or Turborepo layer is introduced.
+`@one-dark-vivid-nights/core` is private. The VS Code package declares it as a workspace development dependency because core is needed only while generating the static artifact. Root scripts invoke package scripts through pnpm; no Nx or Turborepo layer is introduced.
 
 Alternative considered: keep all source in one root package. Rejected because it would erase the adapter boundary the monorepo is intended to establish.
 
@@ -77,7 +77,7 @@ Alternative considered: model core as a comprehensive list of VS Code colors and
 
 ### 3. Keep one explicit theme definition
 
-Core exports one theme definition named `OneDark Vivid Nights` with dark appearance. It does not use variant arrays, inheritance, factories, user overrides, or configuration merging. The contract may be organized into reusable domain modules, but singularity remains explicit.
+Core exports one theme definition named `One Dark Vivid Nights` with dark appearance. It does not use variant arrays, inheritance, factories, user overrides, or configuration merging. The contract may be organized into reusable domain modules, but singularity remains explicit.
 
 The approved key colors include:
 

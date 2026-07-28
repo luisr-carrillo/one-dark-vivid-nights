@@ -6,7 +6,7 @@ export interface ValidationIssue {
   message: string
 }
 
-const THEME_NAME = 'OneDark Vivid Nights'
+const THEME_NAME = 'One Dark Vivid Nights'
 const COMMENT_COLOR = '#7f848e'
 const METADATA_KEYS = new Set(['name', 'appearance'])
 const STYLE_DIRECTIVE_PATTERN = /bold|italic/i
@@ -20,7 +20,7 @@ function isCommentPath(path: string): boolean {
  * Checks the structural invariants of a theme object: every color leaf uses
  * normalized hexadecimal RGB or RGBA notation, all comment roles resolve to
  * the single comment color, no style directives exist, and the theme is the
- * one dark OneDark Vivid Nights definition.
+ * single dark One Dark Vivid Nights definition.
  */
 export function validateTheme(theme: unknown): ValidationIssue[] {
   const issues: ValidationIssue[] = []
@@ -58,6 +58,6 @@ export function assertValidTheme(theme: unknown): void {
   const issues = validateTheme(theme)
   if (issues.length > 0) {
     const detail = issues.map((issue) => `${issue.path}: ${issue.message}`).join('\n')
-    throw new Error(`Invalid OneDark Vivid Nights theme:\n${detail}`)
+    throw new Error(`Invalid One Dark Vivid Nights theme:\n${detail}`)
   }
 }

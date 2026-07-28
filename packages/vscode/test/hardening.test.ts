@@ -10,7 +10,7 @@ import { expectedVsixEntries, inspectVsix } from '../src/vsix.ts'
 const temporaryDirectories: string[] = []
 
 function temporaryPath(fileName: string): string {
-  const directory = mkdtempSync(join(tmpdir(), 'onedark-vivid-nights-test-'))
+  const directory = mkdtempSync(join(tmpdir(), 'one-dark-vivid-nights-test-'))
   temporaryDirectories.push(directory)
   return join(directory, fileName)
 }
@@ -58,7 +58,7 @@ describe('hardening contracts', () => {
         'extension/LICENSE.txt',
         'extension/NOTICE.md',
         'extension/readme.md',
-        'extension/themes/onedark-vivid-nights-color-theme.json',
+        'extension/themes/one-dark-vivid-nights-color-theme.json',
       ]),
     )
   })

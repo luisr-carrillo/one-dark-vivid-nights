@@ -236,7 +236,7 @@ importers:
 
   packages/vscode:
     devDependencies:
-      '@onedark-vivid-nights/core':
+      '@one-dark-vivid-nights/core':
         specifier: workspace:*
         version: link:../core
 

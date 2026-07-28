@@ -1,4 +1,4 @@
-import { oneDarkVividNights as theme } from '@onedark-vivid-nights/core'
+import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
 
 /** Semantic overrides retained by the reviewed Night Flat/Vivid behavior matrix. */
 export const semanticTokenColors: Readonly<Record<string, string>> = Object.freeze({

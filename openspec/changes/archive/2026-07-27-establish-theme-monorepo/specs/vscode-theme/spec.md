@@ -2,7 +2,7 @@
 
 ### Requirement: Single static VS Code theme extension
 
-The VS Code package SHALL contribute exactly one dark color theme named `OneDark Vivid Nights`. The extension MUST NOT declare activation code, commands, runtime settings, variant selection, Markdown preview styling, or compatibility settings for another theme.
+The VS Code package SHALL contribute exactly one dark color theme named `One Dark Vivid Nights`. The extension MUST NOT declare activation code, commands, runtime settings, variant selection, Markdown preview styling, or compatibility settings for another theme.
 
 #### Scenario: Extension manifest is inspected
 
@@ -12,7 +12,7 @@ The VS Code package SHALL contribute exactly one dark color theme named `OneDark
 
 ### Requirement: Build-time use of shared core
 
-The VS Code source SHALL map values imported from `@onedark-vivid-nights/core` to VS Code-specific workbench IDs, terminal IDs, TextMate scopes, and semantic-token selectors. It MUST NOT consume generated JSON as source and MUST NOT maintain a parallel palette.
+The VS Code source SHALL map values imported from `@one-dark-vivid-nights/core` to VS Code-specific workbench IDs, terminal IDs, TextMate scopes, and semantic-token selectors. It MUST NOT consume generated JSON as source and MUST NOT maintain a parallel palette.
 
 #### Scenario: VS Code theme is generated
 
@@ -101,7 +101,7 @@ The workspace SHALL package the extension as a VSIX suitable for local installat
 
 ### Requirement: Provenance and independent branding
 
-The VS Code package SHALL identify the product as `OneDark Vivid Nights`, use the project MIT license, and preserve appropriate Atom One Dark and Binaryify One Dark Pro attribution. Shipped product metadata MUST NOT imply endorsement or co-publication by the referenced projects.
+The VS Code package SHALL identify the product as `One Dark Vivid Nights`, use the project MIT license, and preserve appropriate Atom One Dark and Binaryify One Dark Pro attribution. Shipped product metadata MUST NOT imply endorsement or co-publication by the referenced projects.
 
 #### Scenario: Package documentation is reviewed
 

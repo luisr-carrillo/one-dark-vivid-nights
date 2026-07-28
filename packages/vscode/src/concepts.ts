@@ -1,4 +1,4 @@
-import type { Theme } from '@onedark-vivid-nights/core'
+import type { Theme } from '@one-dark-vivid-nights/core'
 
 export type SyntaxRole = keyof Theme['syntax']
 

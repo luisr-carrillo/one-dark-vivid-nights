@@ -95,8 +95,8 @@ export function inspectVsix(archivePath: string): readonly string[] {
 
 /** Packages to a unique path and verifies that exact archive without shell ZIP tools. */
 export function verifyVsix(): readonly string[] {
-  const temporaryDirectory = mkdtempSync(join(tmpdir(), 'onedark-vivid-nights-'))
-  const archivePath = join(temporaryDirectory, 'onedark-vivid-nights.vsix')
+  const temporaryDirectory = mkdtempSync(join(tmpdir(), 'one-dark-vivid-nights-'))
+  const archivePath = join(temporaryDirectory, 'one-dark-vivid-nights.vsix')
 
   try {
     packageVsix(archivePath)

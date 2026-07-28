@@ -17,7 +17,7 @@
   second flat underline.
 - Deterministic generated theme updated with populated `tokenColors`,
   `semanticTokenColors`, and `semanticHighlighting: true`.
-- Review VSIX rebuilt and installed locally as `luisr-carrillo.onedark-vivid-nights`.
+- Review VSIX rebuilt and installed locally as `luisr-carrillo.one-dark-vivid-nights`.
 
 ## Changed Files
 
@@ -29,7 +29,7 @@
 `textmate-primary.ts`, `semantic.ts`; updated `theme-document.ts` and `render.ts`.
 
 `packages/vscode/test/`: `syntax.test.ts`; generated
-`themes/onedark-vivid-nights-color-theme.json`; phase task checkboxes and this report.
+`themes/one-dark-vivid-nights-color-theme.json`; phase task checkboxes and this report.
 
 ## Automated Results
 

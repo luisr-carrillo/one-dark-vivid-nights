@@ -4,10 +4,10 @@ Build and install the review artifact:
 
 ```sh
 pnpm package
-code --install-extension packages/vscode/onedark-vivid-nights-0.1.0.vsix --force
+code --install-extension packages/vscode/one-dark-vivid-nights-0.1.0.vsix --force
 ```
 
-Run **Developer: Reload Window**, select **OneDark Vivid Nights**, and check:
+Run **Developer: Reload Window**, select **One Dark Vivid Nights**, and check:
 
 - Persistent surfaces use canvas; menus, dialogs, inputs, hovers, and Chat inlay surfaces
   use the darker elevated tone.
@@ -24,7 +24,7 @@ Run **Developer: Reload Window**, select **OneDark Vivid Nights**, and check:
 Select another Color Theme, then uninstall the local extension:
 
 ```sh
-code --uninstall-extension luisr-carrillo.onedark-vivid-nights
+code --uninstall-extension luisr-carrillo.one-dark-vivid-nights
 ```
 
 ## Publication

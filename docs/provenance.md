@@ -1,6 +1,6 @@
 # Provenance
 
-OneDark Vivid Nights is an independent theme by luisr-carrillo. This document records
+One Dark Vivid Nights is an independent theme by luisr-carrillo. This document records
 where its visual decisions come from and what role each reference plays.
 
 ## Upstream inspiration
@@ -22,7 +22,7 @@ historical rule list.
 
 ## The previous repository
 
-The earlier `onedark-vivid-nights-OLD` project initially served this repository as a
+The earlier `one-dark-vivid-nights-OLD` project initially served this repository as a
 documented color reference and source of visual evidence. Phase 3 installed review found
 that an independently reconstructed compact selector set did not preserve the expected
 syntax across file types. By explicit user direction, the old generated syntax behavior
@@ -33,7 +33,7 @@ or build dependency is carried over.
 
 ## Independence and branding
 
-The product name is `OneDark Vivid Nights`. Neither Atom One Dark nor Binaryify One
+The product name is `One Dark Vivid Nights`. Neither Atom One Dark nor Binaryify One
 Dark Pro publishes, co-publishes, or endorses this project. Original One Dark Pro
 branding appears only where attribution requires it. Binaryify's MIT notice is retained
 in `LICENSE` and `NOTICE.md` because the vivid syntax color data is substantially

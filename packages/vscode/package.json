@@ -1,6 +1,6 @@
 {
-  "name": "onedark-vivid-nights",
-  "displayName": "OneDark Vivid Nights",
+  "name": "one-dark-vivid-nights",
+  "displayName": "One Dark Vivid Nights",
   "version": "0.1.0",
   "private": true,
   "description": "A static dark theme with vivid syntax colors on near-black Vivid Nights surfaces.",
@@ -14,10 +14,10 @@
     "vivid"
   ],
   "bugs": {
-    "url": "https://github.com/luisr-carrillo/onedark-vivid-nights/issues"
+    "url": "https://github.com/luisr-carrillo/one-dark-vivid-nights/issues"
   },
   "license": "MIT",
-  "repository": "https://github.com/luisr-carrillo/onedark-vivid-nights",
+  "repository": "https://github.com/luisr-carrillo/one-dark-vivid-nights",
   "publisher": "luisr-carrillo",
   "type": "module",
   "scripts": {
@@ -30,14 +30,14 @@
     "verify:vsix": "node src/verify-vsix.ts"
   },
   "devDependencies": {
-    "@onedark-vivid-nights/core": "workspace:*"
+    "@one-dark-vivid-nights/core": "workspace:*"
   },
   "contributes": {
     "themes": [
       {
-        "label": "OneDark Vivid Nights",
+        "label": "One Dark Vivid Nights",
         "uiTheme": "vs-dark",
-        "path": "./themes/onedark-vivid-nights-color-theme.json"
+        "path": "./themes/one-dark-vivid-nights-color-theme.json"
       }
     ]
   },
