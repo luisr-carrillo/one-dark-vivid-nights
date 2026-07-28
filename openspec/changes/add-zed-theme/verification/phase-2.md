@@ -1,6 +1,6 @@
 # Phase 2 Verification: Zed Syntax and Shared Fixtures
 
-**Status:** Awaiting human approval
+**Status:** Approved
 
 **Scope:** Migrate the thirteen syntax fixtures to a platform-neutral location, add a Zed-specific fixture concept matrix, verify every marker resolves through core, and inspect representative captures in Zed.
 
@@ -9,7 +9,7 @@
 - `fixtures/vscode/` → `fixtures/syntax/` — moved all thirteen fixture files; retained the later Markdown and CSS review additions
 - `packages/vscode/test/syntax.test.ts` — updated fixture directory reference from `vscode` to `syntax`
 - `packages/zed/src/style.ts` — restored red parameters and properties, yellow uppercase constants, purple links/interpolation, neutral operators, and semantic-token style names so LSP overlays resolve to the same palette
-- `packages/zed/src/style.ts` and `packages/vscode/src/workbench.ts` — added a shared five-level purple, green, red, cyan, yellow bracket-colorization cycle; VS Code level six repeats purple and Zed cycles its five native `accents`
+- `packages/zed/src/style.ts` and `packages/vscode/src/workbench.ts` — added a shared five-level purple, green, orange, cyan, yellow bracket-colorization cycle; VS Code level six repeats purple and Zed cycles its five native `accents`
 - `packages/zed/src/concepts.ts` — new Zed-specific fixture concept matrix with query-backed target spans, captures, and theme fallbacks
 - `packages/zed/test/syntax.test.ts` — new tests requiring every fixture, marker, target, role, capture mapping, and emitted role color
 - `test/syntax-parity.test.ts` — root-level cross-adapter parity guard with an evidence-backed divergence allowlist
@@ -46,7 +46,7 @@
 
 | Language | Fixture | Markers | Expected Zed captures |
 |---|---|---|---|
-| TypeScript | `typescript.ts` | comments, string, number, constant, variable, parameter, property, function, method, type, enum, enum member, decorator, keyword, operator, interpolation, invalid label | `comment`, `string`, `number`, `constant`, `variable`, `variable.parameter`, `property`, `function`, `type`, `keyword`, `operator`, `punctuation.special`; the invalid label remains a comment |
+| TypeScript | `typescript.ts` | comments, string, number, constant, variable, parameter, property, function, method, type, enum, enum member, decorator, keyword, operator, interpolation | `comment`, `string`, `number`, `constant`, `variable`, `variable.parameter`, `property`, `function`, `type`, `keyword`, `operator`, `punctuation.special` |
 | TSX | `component.tsx` | function, type, property, attribute, variable | `function`, `type`, `property`, `attribute`, `variable` |
 | JSON | `settings.json` | property, boolean | `property.json_key` → `property`, `boolean` |
 | JSONC | `settings.jsonc` | comment | `comment` |
@@ -120,7 +120,6 @@ Any new mismatch, resolved mismatch with a stale exception, missing rationale, m
    - Keywords → purple `#d55fde`
    - Operators → neutral foreground `#abb2bf` (the only approved divergence)
    - Interpolation/special punctuation → purple `#d55fde` where Zed emits `punctuation.special`
-   - The current invalid fixture label is inside a gray comment and is not invalid-syntax evidence
 5. Inspect Tree-sitter behavior with `semantic_tokens` left at its default `off` value.
 6. For TypeScript and TSX, repeat representative checks with `semantic_tokens: "combined"` and record any LSP semantic-token override that changes the approved relationship.
 
@@ -137,7 +136,7 @@ Any new mismatch, resolved mismatch with a stale exception, missing rationale, m
 - The theme now defines every style name referenced by Zed's default semantic-token rules (`type.class`, `type.enum.member`, `function.method`, `variable.builtin`, `keyword.operator`, etc.), so LSP semantic-token overlays resolve to the same palette as Tree-sitter captures instead of falling back to unrelated colors.
 - One case remains outside theme control: JS/TS language servers report `const` declarations as `variable` tokens with the `readonly` modifier, which Zed's default rules do not distinguish from plain variables. The README ships a user `semantic_token_rules` snippet that maps `variable` + `readonly` to the `constant` style; alternatively `semantic_tokens: "off"` gives exact Tree-sitter colors.
 - Direct visual regressions were corrected: `variable.parameter` is red, uppercase JavaScript constants are yellow, and properties are red in every language (the user accepts red CSS/SCSS properties in exchange for TypeScript/JSON parity). Interpolation punctuation and Markdown link URIs remain purple; Markdown link text and task-list checkboxes are blue. Neutral `operator` and blue Markdown link text are the two intentional Zed divergences.
-- Both adapters now define the same five-level bracket sequence: purple `#d55fde`, green `#89ca78`, red `#ef596f`, cyan `#2bbac5`, and yellow `#e5c07b`. VS Code repeats purple in its mandatory sixth slot; Zed repeats after its five-item `accents` array. Enabling the feature remains a user setting (`editor.bracketPairColorization.enabled` in VS Code and `colorize_brackets` in Zed).
+- Both adapters now define the same five-level bracket sequence: purple `#d55fde`, green `#89ca78`, orange `#d19a66`, cyan `#2bbac5`, and yellow `#e5c07b`. VS Code repeats purple in its mandatory sixth slot; Zed repeats after its five-item `accents` array. Enabling the feature remains a user setting (`editor.bracketPairColorization.enabled` in VS Code and `colorize_brackets` in Zed).
 - A Zed-local emitted-role assertion and typed root-level cross-adapter parity guard now prevent declaration-only evidence from masking color drift.
 
 ## Accepted Platform Limitations
@@ -147,7 +146,6 @@ Any new mismatch, resolved mismatch with a stale exception, missing rationale, m
 - Zed’s generic `property` capture is shared by TypeScript/TSX, CSS/SCSS, TOML, and YAML. The user accepts red CSS/SCSS properties so that TypeScript, JSON, TOML, and YAML properties match VS Code; VS Code's neutral standard-CSS properties cannot be reproduced separately.
 - Zed’s Markdown grammar cannot exactly match VS Code’s scope granularity: block-quote text is plain `text` rather than quote text, inline-code delimiters share `text.literal.markup` with code content, and link delimiters/URIs share `link_uri.markup`. These are platform constraints, not approved visual divergences.
 - LSP semantic tokens can reclassify Tree-sitter results after a file opens (e.g., `const` names reported as `variable` + `readonly` instead of `constant`). All style names referenced by Zed's default rules are defined, and the remaining readonly-variable gap requires the documented user settings rule.
-- The fixture text `INVALID_TOKEN @` is wholly inside a TypeScript comment, so it does not provide native invalid-token capture evidence in Zed.
 - Languages requiring external grammars cannot be inspected until the corresponding Zed extension is installed.
 
 ## Risks
@@ -159,4 +157,6 @@ Any new mismatch, resolved mismatch with a stale exception, missing rationale, m
 
 ## Approval
 
-Awaiting explicit phase-2 approval. The user approved neutral operators plus blue Markdown links/task-list checkboxes as intentional Zed differences, and explicitly accepts red CSS/SCSS properties as the shared-`property`-capture trade-off. Remaining unavoidable constraints are documented but are not approved design divergences. The corrected extension was staged and byte-checked at `C:\Users\Luis R. Carrillo\dev\one-dark-vivid-nights-zed`. Approval text and date will be recorded here only after the user completes fixture and affected-UI inspection in conversation. This approval will not publish anything.
+**Approved on 2026-07-28.** User approval: "Phase 2 approved and committed. Continue to next phase."
+
+Accepted decisions: neutral operators; blue Markdown link text and task-list checkboxes with purple URIs; red CSS/SCSS properties as the shared-`property`-capture trade-off. During phase 3, the stale `INVALID_TOKEN` concept was removed because the committed fixture has no invalid-syntax sample. Remaining documented constraints are not approved design divergences. The extension was staged and byte-checked at `C:\Users\Luis R. Carrillo\dev\one-dark-vivid-nights-zed`. This approval did not publish anything.

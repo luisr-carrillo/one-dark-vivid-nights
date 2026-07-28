@@ -1,14 +1,14 @@
-import type { Theme } from '@one-dark-vivid-nights/core'
+import type { Theme } from '@one-dark-vivid-nights/core';
 
-export type SyntaxRole = keyof Theme['syntax']
+export type SyntaxRole = keyof Theme['syntax'];
 
 export interface SyntaxConcept {
-  readonly fixture: string
-  readonly marker: string
-  readonly target?: string
-  readonly role: SyntaxRole
-  readonly capture: string
-  readonly queryCapture?: string
+  readonly fixture: string;
+  readonly marker: string;
+  readonly target?: string;
+  readonly role: SyntaxRole;
+  readonly capture: string;
+  readonly queryCapture?: string;
 }
 
 /** Captures documented by Zed as the stable theme syntax vocabulary. */
@@ -56,7 +56,7 @@ export const documentedZedCaptures = Object.freeze([
   'variable.parameter',
   'variable.special',
   'variant',
-] as const)
+] as const);
 
 /** Additional captures used by Zed's official built-in One theme. */
 export const builtInZedCaptures = Object.freeze([
@@ -66,7 +66,7 @@ export const builtInZedCaptures = Object.freeze([
   'punctuation.markup',
   'selector',
   'selector.pseudo',
-] as const)
+] as const);
 
 /** Exact captures emitted by the official JSON and Markdown grammar queries. */
 export const officialQueryZedCaptures = Object.freeze([
@@ -77,7 +77,7 @@ export const officialQueryZedCaptures = Object.freeze([
   'text',
   'text.literal.markup',
   'title.markup',
-] as const)
+] as const);
 
 /**
  * Style names referenced by Zed's default semantic-token rules. Defining them
@@ -113,7 +113,7 @@ export const semanticTokenStyleNames = Object.freeze([
   'type.struct',
   'type.struct.definition',
   'variable.builtin',
-] as const)
+] as const);
 
 /**
  * Zed-specific fixture-to-role evidence matrix. Markers must exist in the shared
@@ -125,7 +125,7 @@ export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
   // TypeScript
   { fixture: 'typescript.ts', marker: 'LINE_COMMENT', role: 'comment', capture: 'comment' },
   { fixture: 'typescript.ts', marker: 'BLOCK_COMMENT', role: 'comment', capture: 'comment' },
-  { fixture: 'typescript.ts', marker: "'member'", role: 'string', capture: 'string' },
+  { fixture: 'typescript.ts', marker: '"member"', role: 'string', capture: 'string' },
   { fixture: 'typescript.ts', marker: '42', role: 'number', capture: 'number' },
   {
     fixture: 'typescript.ts',
@@ -171,13 +171,6 @@ export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
     target: '${String(mutableVariable)}',
     role: 'keyword',
     capture: 'punctuation.special',
-  },
-  {
-    fixture: 'typescript.ts',
-    marker: 'INVALID_TOKEN',
-    target: '// INVALID_TOKEN @',
-    role: 'comment',
-    capture: 'comment',
   },
 
   // TSX
@@ -277,4 +270,4 @@ export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
   { fixture: 'config.yaml', marker: 'YAML_COMMENT', role: 'comment', capture: 'comment' },
   { fixture: 'config.yaml', marker: 'name', role: 'property', capture: 'property' },
   { fixture: 'config.yaml', marker: 'enabled', role: 'constant', capture: 'boolean' },
-])
+]);

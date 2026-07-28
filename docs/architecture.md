@@ -3,15 +3,22 @@
 The repository has one dependency direction:
 
 ```text
-packages/core -> packages/vscode source -> generated theme JSON -> VSIX
+                  +-> packages/vscode source -> generated theme JSON -> VSIX
+packages/core ---+
+                  +-> packages/zed source -> generated theme JSON -> local dev extension
 ```
 
 `@one-dark-vivid-nights/core` is private, immutable, platform-neutral, and has no adapter
 or VS Code identifiers. It owns canonical colors and semantic domains.
 
-`packages/vscode` is the only adapter. It consumes core roles, maps them to workbench,
-TextMate, and semantic-token selectors, and renders one deterministic JSON theme file.
-The generated JSON is tracked for review but is never source input.
+`packages/vscode` consumes core roles, maps them to workbench, TextMate, and semantic-token
+selectors, and renders one deterministic JSON theme file. It alone produces a local VSIX.
+
+`packages/zed` independently consumes core roles, maps them to Zed UI keys and Tree-sitter
+captures, and renders one deterministic schema `0.2.0` theme-family JSON file. It is a
+theme-only dev extension: no Rust, WASM, language support, commands, settings, or registry
+publication behavior is present. Zed never imports the VS Code adapter, and neither
+generated JSON artifact is source input.
 
 `fixtures/syntax` and the concept matrix provide syntax evidence. Fixture support is
 primary for TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML,
@@ -20,7 +27,10 @@ Vue, XML, and YAML. Go and Lua remain deferred without dedicated fixture coverag
 ## Boundaries
 
 - Core does not import adapters.
-- Adapters do not duplicate raw brand color literals.
-- Generation validates core before writing the artifact.
-- `pnpm check-generated` permits exactly one file in the generated theme directory.
+- Adapters do not import one another or duplicate raw brand color literals.
+- Generation validates core before writing each artifact.
+- `pnpm check-generated` validates both generated theme directories; Zed permits exactly
+  `themes/one-dark-vivid-nights.json`.
 - `pnpm verify:vsix` permits only manifest-derived runtime files in its temporary VSIX.
+- `pnpm verify:zed` validates Zed metadata, document shape, output inventory, and
+  deterministic rendering without network access.

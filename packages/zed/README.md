@@ -62,7 +62,7 @@ are applied to any token, run `dev: open highlights tree view` from the command 
 
 ## Bracket colorization
 
-The theme supplies a five-level rainbow bracket cycle: purple, green, red, cyan, then
+The theme supplies a five-level rainbow bracket cycle: purple, green, orange, cyan, then
 yellow. Enable it in Zed `settings.json`; Zed repeats the theme accents after level five:
 
 ```json

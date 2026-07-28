@@ -1,9 +1,9 @@
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const THEME_FILE_NAME = 'one-dark-vivid-nights.json'
+export const THEME_FILE_NAME = 'one-dark-vivid-nights.json';
 
 /** Absolute path of the tracked generated theme artifact. */
 export function themeFilePath(): string {
-  return join(dirname(fileURLToPath(import.meta.url)), '..', 'themes', THEME_FILE_NAME)
+  return join(dirname(fileURLToPath(import.meta.url)), '..', 'themes', THEME_FILE_NAME);
 }

@@ -19,15 +19,37 @@ Run **Developer: Reload Window**, select **One Dark Vivid Nights**, and check:
 - Check TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML, Vue,
   XML, and YAML fixtures under `fixtures/syntax`.
 
+## Zed
+
+1. Run `pnpm generate`.
+2. Stage `packages/zed` on the Windows filesystem at:
+   ```text
+   C:\Users\Luis R. Carrillo\dev\one-dark-vivid-nights-zed
+   ```
+   Zed's dev-extension installer cannot create a Windows junction to a direct WSL path.
+3. In Zed, run `zed: install dev extension`, choose the staged directory, and select
+   **One Dark Vivid Nights**.
+4. Open the thirteen files under `fixtures/syntax` and inspect their native captures with
+   `dev: open highlights tree view`.
+5. Enable `colorize_brackets` in Zed settings to inspect the five-level purple, green, orange,
+   cyan, yellow bracket cycle.
+
+If the dev extension does not load, regenerate the theme, confirm the staged JSON matches
+`packages/zed/themes/one-dark-vivid-nights.json`, then reinstall the staged directory.
+
 ## Rollback
 
-Select another Color Theme, then uninstall the local extension:
+Select another Color Theme, then uninstall the local VS Code extension:
 
 ```sh
 code --uninstall-extension luisr-carrillo.one-dark-vivid-nights
 ```
 
+For Zed, select another theme and uninstall the dev extension. The local staged directory
+can then be removed; no registry state or user data needs migration.
+
 ## Publication
 
-Publication is deferred. No repository command has npm or Marketplace publish behavior,
-and hosted continuous integration is intentionally deferred.
+Publication is deferred. No repository command has npm, VS Code Marketplace, or Zed
+extension-registry publish behavior, and hosted continuous integration is intentionally
+deferred.
