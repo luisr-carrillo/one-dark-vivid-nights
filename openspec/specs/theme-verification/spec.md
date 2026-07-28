@@ -6,12 +6,12 @@ Define deterministic verification, local package inspection, and approval requir
 
 ### Requirement: Automated source and artifact validation
 
-The workspace SHALL provide repeatable checks for TypeScript correctness, formatting and linting, color validity, core contract completeness, supported VS Code color IDs, theme document shape, generated-file freshness, and exact generated output inventory.
+The workspace SHALL provide repeatable checks for TypeScript correctness, formatting and linting, color validity, core contract completeness, adapter-specific platform identifiers and metadata, native theme document shape, generated-file freshness, and exact generated output inventory. Adapter generation and validation MUST NOT require network access or consume external generated themes as source.
 
 #### Scenario: Invalid source or output is introduced
 
 - **WHEN** any required automated check detects an invalid, stale, missing, or unexpected value or file
-- **THEN** verification fails with a non-zero result before packaging is approved
+- **THEN** verification fails with a non-zero result before local installation or packaging is approved
 
 ### Requirement: Exact VSIX inspection
 
@@ -24,16 +24,27 @@ Package verification SHALL create a VSIX at a unique temporary output path, insp
 
 ### Requirement: Representative token fixtures
 
-The workspace SHALL include representative TypeScript, TSX, JSON, JSONC, HTML, CSS, and Markdown fixtures. Fixtures SHALL exercise syntax concepts needed to compare TextMate and semantic-token rendering, and validation SHALL associate representative fixture concepts with expected visual roles.
+The workspace SHALL maintain platform-neutral representative TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML, Vue, XML, and YAML fixtures. Each editor adapter SHALL associate its supported fixture concepts with expected core visual roles using its native syntax vocabulary, and SHALL record grammar availability or platform limitations that prevent direct evidence.
 
 #### Scenario: Required syntax concept lacks evidence
 
-- **WHEN** a required supported-language concept has no fixture or recorded inspection evidence
+- **WHEN** a required supported-language concept has no fixture, expected role, or recorded inspection evidence
 - **THEN** the syntax verification phase cannot receive approval
+
+#### Scenario: Multiple adapters inspect one fixture
+
+- **WHEN** more than one editor adapter validates the same source-language concept
+- **THEN** they reuse the same fixture source while maintaining independent platform-specific mapping evidence
 
 ### Requirement: Mandatory phased delivery
 
-Implementation SHALL proceed through four ordered phases: workspace and core, VS Code workbench, syntax behavior, and hardening. Each phase MUST complete its automated checks, produce a verification report, stop for human review, and receive explicit user approval before the next phase begins.
+Each material adapter change SHALL define an ordered set of implementation phases appropriate to its scope. Every phase MUST complete its automated checks, produce a verification report, stop for human review, and receive explicit user approval before implementation may proceed to a later phase.
+
+#### Scenario: Adapter change defines delivery phases
+
+- **WHEN** a change introduces or materially revises a platform adapter
+- **THEN** its design and tasks identify the ordered phases and user-only approval gates
+- **AND** each phase has concrete automated and manual completion evidence
 
 #### Scenario: Phase work is complete
 
@@ -59,13 +70,13 @@ Each phase verification report SHALL identify the reviewed scope, changed files,
 
 ### Requirement: Manual visual verification
 
-Workbench review SHALL cover primary surfaces, active and inactive tabs, focus, selection, menus, command palette, widgets, diagnostics, version-control decorations, and integrated terminal. Syntax review SHALL inspect representative fixtures before and after semantic-token activation using VS Code's token and scope inspection.
+Each adapter's workbench review SHALL cover its relevant primary surfaces, active and inactive navigation, focus, selection, menus, command interfaces, widgets, diagnostics, version-control decorations, and integrated terminal. Syntax review SHALL inspect representative fixtures using the adapter's native syntax inspection facilities and SHALL record accepted differences from other platforms.
 
 #### Scenario: Human reviewer performs a phase checklist
 
 - **WHEN** a visual verification gate is reached
-- **THEN** the report provides concrete installation and inspection steps
-- **AND** records the review result and any accepted limitations
+- **THEN** the report provides concrete native installation and inspection steps
+- **AND** records the review result, platform differences, and accepted limitations
 
 ### Requirement: Engineering quality review
 
@@ -83,10 +94,10 @@ Every phase verification report SHALL assess compliance with DRY, KISS, and appl
 
 ### Requirement: Publication is prohibited during this change
 
-Automated and manual workflows SHALL support local packaging and installation but MUST NOT publish to npm, the VS Code Marketplace, or any other registry as part of this change.
+Automated and manual workflows for private-use adapter changes SHALL support local packaging or installation but MUST NOT publish to npm, the VS Code Marketplace, the Zed extension registry, or any other registry unless publication is explicitly authorized by a separate change.
 
 #### Scenario: Final verification completes
 
-- **WHEN** all four phases receive approval
-- **THEN** the project is locally usable and publication-ready in structure
+- **WHEN** all phases defined by a private-use adapter change receive approval
+- **THEN** the project is locally usable and publication-ready in structure where applicable
 - **AND** no package or extension has been published
