@@ -1,11 +1,11 @@
-export { palette } from './palette.js'
-export { oneDarkVividNights } from './theme.js'
-export type { Theme } from './theme.js'
-export type { HexColor } from './color.js'
-export { isHexColor } from './color.js'
-export type { DeepReadonly } from './freeze.js'
-export { deepFreeze } from './freeze.js'
-export { collectLeaves } from './walk.js'
-export type { Leaf } from './walk.js'
-export { assertValidTheme, validateTheme } from './validate.js'
-export type { ValidationIssue } from './validate.js'
+export { palette } from './palette.js';
+export { oneDarkVividNights } from './theme.js';
+export type { Theme } from './theme.js';
+export type { HexColor } from './color.js';
+export { isHexColor } from './color.js';
+export type { DeepReadonly } from './freeze.js';
+export { deepFreeze } from './freeze.js';
+export { collectLeaves } from './walk.js';
+export type { Leaf } from './walk.js';
+export { assertValidTheme, validateTheme } from './validate.js';
+export type { ValidationIssue } from './validate.js';

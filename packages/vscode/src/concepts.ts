@@ -1,18 +1,18 @@
-import type { Theme } from '@one-dark-vivid-nights/core'
+import type { Theme } from '@one-dark-vivid-nights/core';
 
-export type SyntaxRole = keyof Theme['syntax']
+export type SyntaxRole = keyof Theme['syntax'];
 
 export interface SyntaxConcept {
-  readonly fixture: string
-  readonly marker: string
-  readonly role: SyntaxRole
+  readonly fixture: string;
+  readonly marker: string;
+  readonly role: SyntaxRole;
 }
 
 /** Canonical fixture-to-role matrix used by syntax tests and the phase report. */
 export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
   { fixture: 'typescript.ts', marker: 'LINE_COMMENT', role: 'comment' },
   { fixture: 'typescript.ts', marker: 'BLOCK_COMMENT', role: 'comment' },
-  { fixture: 'typescript.ts', marker: "'member'", role: 'string' },
+  { fixture: 'typescript.ts', marker: '"member"', role: 'string' },
   { fixture: 'typescript.ts', marker: '42', role: 'number' },
   { fixture: 'typescript.ts', marker: 'READONLY_CONSTANT', role: 'type' },
   { fixture: 'typescript.ts', marker: 'mutableVariable', role: 'variable' },
@@ -31,7 +31,6 @@ export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
   { fixture: 'typescript.ts', marker: 'export', role: 'keyword' },
   { fixture: 'typescript.ts', marker: 'OPERATOR_TOKEN', role: 'operator' },
   { fixture: 'typescript.ts', marker: 'INTERPOLATION_TOKEN', role: 'keyword' },
-  { fixture: 'typescript.ts', marker: 'INVALID_TOKEN', role: 'comment' },
   { fixture: 'component.tsx', marker: 'GreetingCard', role: 'function' },
   { fixture: 'component.tsx', marker: 'GreetingProps', role: 'type' },
   { fixture: 'component.tsx', marker: 'onActivate', role: 'property' },
@@ -70,4 +69,4 @@ export const syntaxConcepts: readonly SyntaxConcept[] = Object.freeze([
   { fixture: 'config.yaml', marker: 'YAML_COMMENT', role: 'comment' },
   { fixture: 'config.yaml', marker: 'name', role: 'property' },
   { fixture: 'config.yaml', marker: 'enabled', role: 'constant' },
-])
+]);

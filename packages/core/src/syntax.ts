@@ -1,5 +1,5 @@
-import { deepFreeze } from './freeze.js'
-import { palette } from './palette.js'
+import { deepFreeze } from './freeze.js';
+import { palette } from './palette.js';
 
 /**
  * Platform-neutral syntax roles. Distinct concepts stay distinct even when
@@ -22,4 +22,4 @@ export const syntax = deepFreeze({
   string: palette.green,
   keyword: palette.purple,
   invalid: palette.invalid,
-})
+});

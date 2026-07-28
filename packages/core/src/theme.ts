@@ -1,11 +1,11 @@
-import { boundaries, surfaces } from './surfaces.js'
-import { content } from './content.js'
-import { diagnostics } from './diagnostics.js'
-import { deepFreeze } from './freeze.js'
-import { interaction } from './interaction.js'
-import { syntax } from './syntax.js'
-import { terminal } from './terminal.js'
-import { versionControl } from './version-control.js'
+import { boundaries, surfaces } from './surfaces.js';
+import { content } from './content.js';
+import { diagnostics } from './diagnostics.js';
+import { deepFreeze } from './freeze.js';
+import { interaction } from './interaction.js';
+import { syntax } from './syntax.js';
+import { terminal } from './terminal.js';
+import { versionControl } from './version-control.js';
 
 /**
  * The single One Dark Vivid Nights theme. There are no variants, overrides,
@@ -22,6 +22,6 @@ export const oneDarkVividNights = deepFreeze({
   diagnostics,
   versionControl,
   terminal,
-} as const)
+} as const);
 
-export type Theme = typeof oneDarkVividNights
+export type Theme = typeof oneDarkVividNights;

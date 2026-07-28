@@ -921,4 +921,4 @@ export const workbenchColorIds: readonly string[] = Object.freeze([
   'widget.shadow',
   'window.activeBorder',
   'window.inactiveBorder',
-])
+]);

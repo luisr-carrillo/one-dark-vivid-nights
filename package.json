@@ -2,7 +2,7 @@
   "name": "one-dark-vivid-nights-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "One Dark Vivid Nights: one static dark theme with a platform-neutral core and VS Code adapter.",
+  "description": "One Dark Vivid Nights: one static dark theme with a platform-neutral core and VS Code and Zed adapters.",
   "license": "MIT",
   "type": "module",
   "scripts": {

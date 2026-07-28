@@ -1,4 +1,4 @@
-import { deepFreeze } from './freeze.js'
+import { deepFreeze } from './freeze.js';
 
 /**
  * Canonical One Dark Vivid Nights colors. Every approved value is defined here
@@ -75,4 +75,4 @@ export const palette = deepFreeze({
   findMatch: '#d19a6644',
   inkFaint: '#abb2bf26',
   terminalSelection: '#abb2bf30',
-} as const)
+} as const);

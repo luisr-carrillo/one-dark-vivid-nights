@@ -1,5 +1,5 @@
-import { deepFreeze } from './freeze.js'
-import { palette } from './palette.js'
+import { deepFreeze } from './freeze.js';
+import { palette } from './palette.js';
 
 /** Severity colors for errors, warnings, information, and hints. */
 export const diagnostics = deepFreeze({
@@ -8,4 +8,4 @@ export const diagnostics = deepFreeze({
   warning: palette.orange,
   info: palette.signal,
   hint: palette.inkMuted,
-})
+});

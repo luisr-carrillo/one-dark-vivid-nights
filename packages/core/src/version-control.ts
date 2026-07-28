@@ -1,5 +1,5 @@
-import { deepFreeze } from './freeze.js'
-import { palette } from './palette.js'
+import { deepFreeze } from './freeze.js';
+import { palette } from './palette.js';
 
 /** Change states reported by version control. */
 export const versionControl = deepFreeze({
@@ -8,4 +8,4 @@ export const versionControl = deepFreeze({
   deleted: palette.deleted,
   renamed: palette.signal,
   ignored: palette.ignored,
-})
+});

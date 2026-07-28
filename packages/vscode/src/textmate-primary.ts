@@ -1,5 +1,5 @@
-import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
-import type { TextMateRule } from './textmate.ts'
+import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core';
+import type { TextMateRule } from './textmate.ts';
 
 /**
  * Primary-language refinements appended after the reviewed compatibility matrix.
@@ -144,4 +144,4 @@ export const primaryLanguageTextMateRules: readonly TextMateRule[] = Object.free
     scope: 'comment.block.xml',
     settings: { foreground: theme.syntax.comment },
   },
-])
+]);

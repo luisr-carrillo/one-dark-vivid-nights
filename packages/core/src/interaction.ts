@@ -1,5 +1,5 @@
-import { deepFreeze } from './freeze.js'
-import { palette } from './palette.js'
+import { deepFreeze } from './freeze.js';
+import { palette } from './palette.js';
 
 /** Interactive states: cursors, selections, highlights, and controls in motion. */
 export const interaction = deepFreeze({
@@ -16,4 +16,4 @@ export const interaction = deepFreeze({
   scrollbar: palette.scrollbar,
   scrollbarHover: palette.scrollbarHover,
   scrollbarActive: palette.scrollbarActive,
-})
+});

@@ -1,5 +1,5 @@
-import { oneDarkVividNights as theme, palette } from '@one-dark-vivid-nights/core'
-import type { TextMateRule } from './textmate.ts'
+import { oneDarkVividNights as theme, palette } from '@one-dark-vivid-nights/core';
+import type { TextMateRule } from './textmate.ts';
 
 /**
  * Reviewed Night Flat/Vivid compatibility matrix. Selector order is retained
@@ -1423,4 +1423,4 @@ export const nightFlatTextMateRules: readonly TextMateRule[] = Object.freeze([
     scope: ['constant.character.math.tex'],
     settings: { foreground: theme.syntax.string },
   },
-])
+]);

@@ -1,4 +1,4 @@
-import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core'
+import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core';
 
 const {
   surfaces,
@@ -9,7 +9,7 @@ const {
   diagnostics,
   versionControl,
   terminal,
-} = theme
+} = theme;
 
 /**
  * Vivid Nights workbench color mappings. Every value resolves through the
@@ -132,7 +132,7 @@ export const workbenchColors: Readonly<Record<string, string>> = Object.freeze({
   // repeats level one to match Zed's five-accent modulo behavior.
   'editorBracketHighlight.foreground1': syntax.keyword,
   'editorBracketHighlight.foreground2': syntax.string,
-  'editorBracketHighlight.foreground3': syntax.variable,
+  'editorBracketHighlight.foreground3': syntax.constant,
   'editorBracketHighlight.foreground4': syntax.operator,
   'editorBracketHighlight.foreground5': syntax.type,
   'editorBracketHighlight.foreground6': syntax.keyword,
@@ -341,4 +341,4 @@ export const workbenchColors: Readonly<Record<string, string>> = Object.freeze({
   'symbolIcon.textForeground': content.foreground,
   'symbolIcon.typeParameterForeground': syntax.type,
   'symbolIcon.variableForeground': syntax.variable,
-})
+});

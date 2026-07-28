@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { collectLeaves, oneDarkVividNights as theme } from '../src/index.js'
+import { describe, expect, it } from 'vitest';
+import { collectLeaves, oneDarkVividNights as theme } from '../src/index.js';
 
 const EXPECTED_COLORS: Readonly<Record<string, string>> = {
   // Canonical Vivid Nights surfaces
@@ -86,7 +86,7 @@ const EXPECTED_COLORS: Readonly<Record<string, string>> = {
   'terminal.ansi.brightMagenta': '#de73ff',
   'terminal.ansi.brightCyan': '#4cd1e0',
   'terminal.ansi.brightWhite': '#e6e6e6',
-}
+};
 
 function resolvePath(value: unknown, path: string): unknown {
   return path
@@ -97,20 +97,20 @@ function resolvePath(value: unknown, path: string): unknown {
           ? undefined
           : (current as Record<string, unknown>)[key],
       value,
-    )
+    );
 }
 
 describe('approved canonical colors', () => {
   it.each(Object.entries(EXPECTED_COLORS))('role %s is exactly %s', (path, expected) => {
-    expect(resolvePath(theme, path), `role ${path} must be defined`).toBeDefined()
-    expect(resolvePath(theme, path)).toBe(expected)
-  })
+    expect(resolvePath(theme, path), `role ${path} must be defined`).toBeDefined();
+    expect(resolvePath(theme, path)).toBe(expected);
+  });
 
   it('defines every required role and no unexpected roles', () => {
     const colorPaths = collectLeaves(theme)
       .map((leaf) => leaf.path)
       .filter((path) => path !== 'name' && path !== 'appearance')
-      .toSorted()
-    expect(colorPaths).toEqual(Object.keys(EXPECTED_COLORS).toSorted())
-  })
-})
+      .toSorted();
+    expect(colorPaths).toEqual(Object.keys(EXPECTED_COLORS).toSorted());
+  });
+});

@@ -1,5 +1,5 @@
-import { deepFreeze } from './freeze.js'
-import { palette } from './palette.js'
+import { deepFreeze } from './freeze.js';
+import { palette } from './palette.js';
 
 /** Terminal surface, text, and the complete sixteen-color ANSI palette. */
 export const terminal = deepFreeze({
@@ -25,4 +25,4 @@ export const terminal = deepFreeze({
     brightCyan: palette.ansiBrightCyan,
     brightWhite: palette.ansiBrightWhite,
   }),
-})
+});
