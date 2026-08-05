@@ -6,6 +6,7 @@ The repository has one dependency direction:
                   +-> packages/vscode source -> generated theme JSON -> VSIX
 packages/core ---+
                   +-> packages/zed source -> generated theme JSON -> local dev extension
+                  +-> packages/opencode source -> generated TUI theme JSON -> private file copy
 ```
 
 `@one-dark-vivid-nights/core` is private, immutable, platform-neutral, and has no adapter
@@ -20,6 +21,13 @@ theme-only dev extension: no Rust, WASM, language support, commands, settings, o
 publication behavior is present. Zed never imports the VS Code adapter, and neither
 generated JSON artifact is source input.
 
+`packages/opencode` independently consumes core roles and deterministically generates one
+fixed dark OpenCode `1.18.9` TUI JSON document. Its strict offline contract requires the
+stable 50-key public-schema/runtime intersection, core-provenance definitions, definition
+reference resolution, and exactly one generated output. It is neither a desktop/web theme
+nor a plugin, runtime integration, or publication package. It never imports VS Code or Zed
+and no generated artifact is source input.
+
 `fixtures/syntax` and the concept matrix provide syntax evidence. Fixture support is
 primary for TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML,
 Vue, XML, and YAML. Go and Lua remain deferred without dedicated fixture coverage.
@@ -29,8 +37,11 @@ Vue, XML, and YAML. Go and Lua remain deferred without dedicated fixture coverag
 - Core does not import adapters.
 - Adapters do not import one another or duplicate raw brand color literals.
 - Generation validates core before writing each artifact.
-- `pnpm check-generated` validates both generated theme directories; Zed permits exactly
-  `themes/one-dark-vivid-nights.json`.
+- `pnpm check-generated` validates all three generated theme directories; Zed and OpenCode
+  each permit exactly `themes/one-dark-vivid-nights.json`.
 - `pnpm verify:vsix` permits only manifest-derived runtime files in its temporary VSIX.
 - `pnpm verify:zed` validates Zed metadata, document shape, output inventory, and
   deterministic rendering without network access.
+- `pnpm verify:opencode` validates OpenCode metadata, complete 50-key document, core color
+  provenance, references, output inventory, freshness, and deterministic rendering without
+  network access.

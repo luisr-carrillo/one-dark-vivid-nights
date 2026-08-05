@@ -234,6 +234,12 @@ importers:
 
   packages/core: {}
 
+  packages/opencode:
+    devDependencies:
+      '@one-dark-vivid-nights/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/vscode:
     devDependencies:
       '@one-dark-vivid-nights/core':

@@ -1,8 +1,9 @@
 # One Dark Vivid Nights
 
 One Dark Vivid Nights is a single static dark theme with a platform-neutral color core
-and generated VS Code and Zed adapters. It is private-use only in this repository: no
-command publishes to npm, the VS Code Marketplace, or the Zed extension registry.
+and generated VS Code, Zed, and OpenCode TUI adapters. It is private-use only in this
+repository: no command publishes to npm, the VS Code Marketplace, the Zed extension
+registry, or an OpenCode registry.
 
 ## Commands
 
@@ -13,11 +14,14 @@ pnpm validate
 pnpm package
 pnpm verify:vsix
 pnpm verify:zed
+pnpm verify:opencode
 ```
 
 `pnpm check-generated` rejects missing, stale, malformed, or unexpected generated theme
 files. `pnpm verify:zed` validates the Zed manifest, generated document, inventory, and
-determinism without network access.
+determinism without network access. `pnpm verify:opencode` performs the corresponding
+offline metadata, 50-key document, core-provenance, artifact, and determinism checks for
+the OpenCode 1.18.9 TUI theme.
 `pnpm verify:vsix` packages a temporary VSIX and inspects that exact archive against the
 runtime allowlist.
 
@@ -55,7 +59,35 @@ the extension, confirm that the staged `themes/one-dark-vivid-nights.json` was r
 and select another theme before reinstalling. Roll back by selecting another theme and
 uninstalling the dev extension.
 
-No installation or verification command publishes either adapter.
+No installation or verification command publishes any adapter.
+
+### OpenCode TUI 1.18.9
+
+OpenCode is a third sibling adapter, not an extension or plugin. Generate and verify its
+canonical artifact before explicitly copying it for private use:
+
+```sh
+pnpm verify:opencode
+mkdir -p ~/.config/opencode/themes
+cp packages/opencode/themes/one-dark-vivid-nights.json \
+  ~/.config/opencode/themes/one-dark-vivid-nights.json
+```
+
+For one project, copy the same canonical artifact to
+`.opencode/themes/one-dark-vivid-nights.json` instead. Project-local discovery takes
+precedence over the global theme when OpenCode resolves that project. Select the global
+copy in `~/.config/opencode/tui.json` or the project copy in `.opencode/tui.json`:
+
+```json
+{ "theme": "one-dark-vivid-nights" }
+```
+
+Use OpenCode `1.18.9` in a terminal with `COLORTERM=truecolor` or `24bit`; the theme is
+intentionally fixed dark and does not adapt to terminal light mode. If it is not found,
+confirm the filename, selected `tui.json`, precedence, and byte identity with the
+canonical package artifact, then restart OpenCode. Update by regenerating and explicitly
+replacing the copied file. Roll back by selecting another theme and removing the copied
+file. These copy steps do not modify configuration automatically or publish anything.
 
 ## Documentation
 

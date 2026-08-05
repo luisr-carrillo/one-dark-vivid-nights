@@ -2,7 +2,7 @@
   "name": "one-dark-vivid-nights-monorepo",
   "version": "1.0.0",
   "private": true,
-  "description": "One Dark Vivid Nights: one static dark theme with a platform-neutral core and VS Code and Zed adapters.",
+  "description": "One Dark Vivid Nights: one static dark theme with a platform-neutral core and VS Code, Zed, and OpenCode TUI adapters.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -16,11 +16,12 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "validate": "pnpm run build && pnpm run typecheck:parity && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:parity && pnpm -r --if-present run test && pnpm -r --if-present run check-generated && pnpm run verify:zed",
+    "validate": "pnpm run build && pnpm run typecheck:parity && pnpm -r --if-present run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:parity && pnpm -r --if-present run test && pnpm -r --if-present run check-generated && pnpm run verify:zed && pnpm run verify:opencode",
     "package": "pnpm run generate && pnpm --filter one-dark-vivid-nights run check-generated && pnpm --filter one-dark-vivid-nights run package",
     "inspect:vsix": "pnpm --filter one-dark-vivid-nights run inspect:vsix",
     "verify:vsix": "pnpm run generate && pnpm --filter one-dark-vivid-nights run verify:vsix",
     "verify:zed": "pnpm run generate && pnpm --filter one-dark-vivid-nights-zed run verify:zed",
+    "verify:opencode": "pnpm run generate && pnpm --filter one-dark-vivid-nights-opencode run verify:opencode",
     "package:vscode": "pnpm run package"
   },
   "devDependencies": {
