@@ -147,26 +147,35 @@ describe('theme document shape', () => {
     expect(colors['menubar.selectionBorder']).toBeUndefined();
   });
 
-  it('matches the Night Flat Git decoration scope', () => {
+  it('uses distinct semantic colors for each Git decoration state', () => {
     const colors = document.colors as Record<string, string>;
     const gitDecorations = Object.fromEntries(
       Object.entries(colors).filter(([id]) => id.startsWith('gitDecoration.')),
     );
 
     expect(gitDecorations).toEqual({
+      'gitDecoration.addedResourceForeground': theme.syntax.string,
+      'gitDecoration.conflictingResourceForeground': theme.diagnostics.error,
+      'gitDecoration.deletedResourceForeground': theme.syntax.variable,
       'gitDecoration.ignoredResourceForeground': theme.versionControl.ignored,
+      'gitDecoration.modifiedResourceForeground': theme.syntax.type,
+      'gitDecoration.renamedResourceForeground': theme.interaction.link,
+      'gitDecoration.stageDeletedResourceForeground': theme.syntax.variable,
+      'gitDecoration.stageModifiedResourceForeground': theme.syntax.type,
+      'gitDecoration.submoduleResourceForeground': theme.syntax.operator,
+      'gitDecoration.untrackedResourceForeground': theme.syntax.string,
     });
   });
 
-  it('uses Night Flat surfaces for badges and primary buttons', () => {
+  it('uses the approved surfaces and readable labels for badges and primary buttons', () => {
     const colors = document.colors as Record<string, string>;
     expect(colors['activityBarBadge.background']).toBe(theme.interaction.indicator);
     expect(colors['activityBarBadge.foreground']).toBe(theme.content.foregroundOnAccent);
     expect(colors['badge.background']).toBe(theme.surfaces.selected);
-    expect(colors['badge.foreground']).toBeUndefined();
+    expect(colors['badge.foreground']).toBe('#ffffff');
     expect(colors['button.background']).toBe(theme.interaction.primaryAction);
-    expect(colors['button.foreground']).toBeUndefined();
-    expect(colors['button.hoverBackground']).toBeUndefined();
+    expect(colors['button.foreground']).toBe('#ffffff');
+    expect(colors['button.hoverBackground']).toBe(theme.boundaries.focus);
     expect(colors['statusBarItem.remoteBackground']).toBe(theme.interaction.indicator);
     expect(colors['statusBarItem.remoteForeground']).toBe(theme.content.foregroundOnAccent);
   });
@@ -187,8 +196,6 @@ describe('theme document shape', () => {
       'notifications.background',
       'notificationCenterHeader.background',
       'chat.requestBackground',
-      'chat.requestBubbleBackground',
-      'chat.requestBubbleHoverBackground',
       'chat.slashCommandBackground',
       'debugToolBar.background',
       'debugExceptionWidget.background',
@@ -197,6 +204,12 @@ describe('theme document shape', () => {
 
     for (const id of elevatedSurfaces) {
       expect(colors[id], `${id} must use the shared elevated surface`).toBe(
+        theme.surfaces.elevated,
+      );
+    }
+
+    for (const id of ['chat.requestBubbleBackground', 'chat.requestBubbleHoverBackground']) {
+      expect(colors[id]?.slice(0, 7), `${id} must tint with the elevated surface`).toBe(
         theme.surfaces.elevated,
       );
     }

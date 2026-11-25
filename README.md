@@ -30,7 +30,7 @@ runtime allowlist.
 ### VS Code
 
 ```sh
-code --install-extension packages/vscode/one-dark-vivid-nights-0.1.0.vsix --force
+code --install-extension packages/vscode/one-dark-vivid-nights-0.2.0.vsix --force
 ```
 
 Reload VS Code, then select **One Dark Vivid Nights** from the Color Theme picker. To

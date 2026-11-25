@@ -15,6 +15,10 @@ describe('extension manifest invariants', () => {
     expect(manifest.publisher).toBe('luisr-carrillo');
   });
 
+  it('records the current release version', () => {
+    expect(manifest.version).toBe('0.2.0');
+  });
+
   it('records the minimum supported VS Code version', () => {
     expect((manifest.engines as Record<string, string>).vscode).toBe('^1.85.0');
   });

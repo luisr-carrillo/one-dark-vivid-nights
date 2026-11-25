@@ -8,4 +8,6 @@ export const versionControl = deepFreeze({
   deleted: palette.deleted,
   renamed: palette.signal,
   ignored: palette.ignored,
+  addedOverlay: palette.addedOverlay,
+  deletedOverlay: palette.deletedOverlay,
 });

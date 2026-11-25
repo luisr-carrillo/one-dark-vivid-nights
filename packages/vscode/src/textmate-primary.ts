@@ -8,6 +8,34 @@ import type { TextMateRule } from './textmate.ts';
  */
 export const primaryLanguageTextMateRules: readonly TextMateRule[] = Object.freeze([
   {
+    name: 'cpp-wordlike-operators',
+    scope: ['keyword.operator.wordlike', 'keyword.operator.wordlike keyword.operator'],
+    settings: { foreground: theme.syntax.keyword },
+  },
+  {
+    name: 'git-commit-long-subject',
+    scope: [
+      'invalid.deprecated.line-too-long.git-commit',
+      'invalid.illegal.line-too-long.git-commit',
+    ],
+    settings: { foreground: theme.syntax.variable },
+  },
+  {
+    name: 'git-commit-changed',
+    scope: 'markup.changed.git-commit',
+    settings: { foreground: theme.syntax.type },
+  },
+  {
+    name: 'git-commit-inserted',
+    scope: 'markup.inserted.git-commit',
+    settings: { foreground: theme.syntax.string },
+  },
+  {
+    name: 'git-commit-deleted',
+    scope: 'markup.deleted.git-commit',
+    settings: { foreground: theme.syntax.variable },
+  },
+  {
     name: 'javascript-readwrite-variables',
     scope: 'variable.other.readwrite.js',
     settings: { foreground: theme.syntax.variable },

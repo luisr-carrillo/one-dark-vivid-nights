@@ -73,6 +73,21 @@ describe('reviewed Night Flat/Vivid compatibility matrix', () => {
     expect(rules.get('xml-tags')).toBe(theme.syntax.variable);
   });
 
+  it('covers recent git commit and wordlike C++ scopes', () => {
+    const scopes = new Map(
+      primaryLanguageTextMateRules.flatMap((rule) =>
+        scopesOf(rule.scope).map((scope) => [scope, rule.settings.foreground] as const),
+      ),
+    );
+    expect(scopes.get('invalid.deprecated.line-too-long.git-commit')).toBe(theme.syntax.variable);
+    expect(scopes.get('invalid.illegal.line-too-long.git-commit')).toBe(theme.syntax.variable);
+    expect(scopes.get('markup.changed.git-commit')).toBe(theme.syntax.type);
+    expect(scopes.get('markup.inserted.git-commit')).toBe(theme.syntax.string);
+    expect(scopes.get('markup.deleted.git-commit')).toBe(theme.syntax.variable);
+    expect(scopes.get('keyword.operator.wordlike')).toBe(theme.syntax.keyword);
+    expect(scopes.get('keyword.operator.wordlike keyword.operator')).toBe(theme.syntax.keyword);
+  });
+
   it('retains representative old Vivid relationships across language families', () => {
     const foregroundFor = (scope: string) =>
       document.tokenColors.find((rule) => scopesOf(rule.scope).includes(scope))?.settings
