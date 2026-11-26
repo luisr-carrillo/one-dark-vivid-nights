@@ -4,7 +4,7 @@ Build and install the review artifact:
 
 ```sh
 pnpm package
-code --install-extension packages/vscode/one-dark-vivid-nights-0.2.0.vsix --force
+code --install-extension packages/vscode/one-dark-vivid-nights-0.3.0.vsix --force
 ```
 
 Run **Developer: Reload Window**, select **One Dark Vivid Nights**, and check:
@@ -25,6 +25,31 @@ Run **Developer: Reload Window**, select **One Dark Vivid Nights**, and check:
   empty editor groups, tabs, focus, selection, Sticky Scroll, Git and diff/merge views, the
   terminal, Chat, and the Agents window. Verify that the classic theme still loads and looks
   correct in VS Code 1.85.0.
+- Select **One Dark Vivid Nights OLED** from the same VSIX and repeat these checks. Verify
+  black editor and terminal backgrounds, surface separation, syntax, selection, search,
+  diagnostics, diffs, and all ANSI colors. Switch back to the base theme without reinstalling.
+- With OLED selected, verify the sidebar and Sticky Scroll, Settings inputs and dropdowns,
+  Command Palette, IntelliSense, editor hover, menus, notifications, chat inputs, and a
+  custom workbench confirmation (`window.dialogStyle: custom` where supported). Tab through
+  controls to check focus. Native file pickers and system dialogs are outside theme control.
+- Compare hover and keyboard focus separately on action icons and tabs. Hover should use a
+  fill without a bright dashed outline. Check the active tab, panel underline, and split-button
+  separators. In the editor, select across a comment, string, and keyword, then move focus to
+  the sidebar. The selection fill should dim without forcing a single foreground. Matching
+  occurrences should be quieter than the current selection and distinct from search results.
+- With OLED, move the cursor between lines and hover the active tab in classic and Modern UI.
+  The current line should use a fill without a box, and tab hover should not replace the active
+  indicator. Compare floating frames with input borders; tab through the controls to distinguish
+  the subdued resting edge from keyboard focus.
+- Open Settings both as a modal editor and as a tab (`workbench.editor.useModal`).
+  The modal Settings surface uses `editor.background` for both its shell and settings tree,
+  so OLED intentionally keeps it black and separates it with a subtle frame (`editorWidget.border`
+  in classic UI; `editor.border` is also shared by floating editors in Modern UI). Neither token
+  changes the fill. A regular workbench confirmation instead uses
+  `editorWidget.background`, and menus, hover cards and Quick Input have their own layers.
+- OLED deliberately retains the Vivid syntax and ANSI colors. The original comments can fall
+  below 4.5:1 over search and diff overlays, and ANSI black / bright black have low contrast on
+  black. Combined decorations may also differ from the individual selection overlays tested.
 
 ## VS Code color inventory
 
@@ -45,6 +70,15 @@ whose absence preserves syntax, diagnostics, or ANSI contrast. `pnpm validate` c
 partition and the required alpha channels without accessing the network. Coverage tests do
 not replace the visual checks above.
 
+OLED deliberately leaves six optional borders and the bracket-match foreground to VS Code (see
+`packages/vscode/src/theme-document.ts`). In particular, declaring `editor.lineHighlightBorder`
+paints a 2 px box even when a fill is present, and declaring a transparent tab hover border still
+replaces the active underline. Omitting those colors keeps the native geometry and avoids the
+extra lines. The remaining indicators (selection, keyboard focus, resize hover and validation)
+use separate roles from decorative dividers and floating frames.
+With bracket-pair colorization enabled, matching brackets keep their nesting color at the
+cursor: only the match background and border are supplied, not a replacement foreground.
+
 ## Zed
 
 1. Run `pnpm generate`.
@@ -55,6 +89,7 @@ not replace the visual checks above.
    ```
 
    Zed's dev-extension installer cannot create a Windows junction to a direct WSL path.
+
 3. In Zed, run `zed: install dev extension`, choose the staged directory, and select
    **One Dark Vivid Nights**.
 4. Open the thirteen files under `fixtures/syntax` and inspect their native captures with

@@ -1,6 +1,7 @@
 export { palette } from './palette.js';
+export { oledPalette, oneDarkVividNightsOled } from './oled.js';
 export { oneDarkVividNights } from './theme.js';
-export type { Theme } from './theme.js';
+export type { Theme, ThemeRoles } from './theme.js';
 export type { HexColor } from './color.js';
 export { isHexColor } from './color.js';
 export type { DeepReadonly } from './freeze.js';

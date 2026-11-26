@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { zipSync } from 'fflate';
 import { afterEach, describe, expect, it } from 'vitest';
 import { assertGeneratedThemeCurrent, renderGeneratedTheme } from '../src/generated.ts';
-import { THEME_FILE_NAME } from '../src/theme-file.ts';
+import { OLED_THEME_FILE_NAME, THEME_FILE_NAME } from '../src/theme-file.ts';
 import { expectedVsixEntries, inspectVsix } from '../src/vsix.ts';
 
 const temporaryDirectories: string[] = [];
@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe('hardening contracts', () => {
-  it('accepts the one tracked generated theme artifact', () => {
+  it('accepts both tracked generated theme artifacts', () => {
     expect(() => assertGeneratedThemeCurrent()).not.toThrow();
   });
 
@@ -47,9 +47,17 @@ describe('hardening contracts', () => {
     expect(() => assertGeneratedThemeCurrent(unexpectedTheme)).toThrow(
       'Unexpected generated theme entries',
     );
+
+    const missingOled = temporaryPath(THEME_FILE_NAME);
+    writeFileSync(missingOled, renderGeneratedTheme());
+    expect(() => assertGeneratedThemeCurrent(missingOled)).toThrow('Missing generated theme');
+    writeFileSync(join(dirname(missingOled), OLED_THEME_FILE_NAME), '{}');
+    expect(() => assertGeneratedThemeCurrent(missingOled)).toThrow('Generated theme is stale');
+    writeFileSync(join(dirname(missingOled), OLED_THEME_FILE_NAME), renderGeneratedTheme('oled'));
+    expect(() => assertGeneratedThemeCurrent(missingOled)).not.toThrow();
   });
 
-  it('derives the runtime allowlist from the one manifest theme contribution', () => {
+  it('derives the runtime allowlist from both manifest theme contributions', () => {
     expect(expectedVsixEntries()).toEqual(
       new Set([
         '[Content_Types].xml',
@@ -59,6 +67,7 @@ describe('hardening contracts', () => {
         'extension/NOTICE.md',
         'extension/readme.md',
         'extension/themes/one-dark-vivid-nights-color-theme.json',
+        'extension/themes/one-dark-vivid-nights-oled-color-theme.json',
       ]),
     );
   });

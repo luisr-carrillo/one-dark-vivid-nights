@@ -79,43 +79,50 @@ dejarlo identificado como pendiente, no como aprobado.
 
 **Estado de cobertura:** 984 colores explícitos y 36 excepciones sobre 1.020 IDs revisados.
 Las tres claves preexistentes de burbuja y borde de código de Chat mantienen su tono y
-ahora tienen alfa, porque el registro de VS Code exige transparencia. Queda pendiente
-la revisión visual y de compatibilidad en las dos versiones indicadas.
+ahora tienen alfa, porque el registro de VS Code exige transparencia. El usuario reportó
+una experiencia visual satisfactoria en VS Code. No se confirmó la versión utilizada ni
+la prueba específica en VS Code 1.85 o 1.147; esas comprobaciones siguen pendientes.
 
 ## Fase 2 — Generar One Dark Vivid Nights OLED
 
+La variante OLED se trabaja en la versión `0.3.0` de la extensión de VS Code.
+
 ### 4. Añadir una paleta, no un segundo juego de reglas
 
-- [ ] Mantener un único conjunto de mapas de workbench, TextMate y tokens semánticos. Hacer
+- [x] Mantener un único conjunto de mapas de workbench, TextMate y tokens semánticos. Hacer
       que `packages/vscode/src/theme-document.ts` los resuelva con la paleta correspondiente, por
       rol, no por reemplazo de hexadecimales en el JSON. Así, dos roles que hoy coincidan en color
       pueden seguir separados. Definir los nuevos valores en una paleta nominada con una única
       fuente de verdad; no cambiar la paleta que consumen Zed y OpenCode.
-- [ ] Tomar los tonos de
+- [x] Revisar los tonos de
       [OLED Pair / OLED Dark](https://github.com/aamonnaig4/orca-plugins/tree/23e34c5c35a4d8f56460a1d6adae8f83e245a93d/plugins/oled-pair)
-      sin importar sus asignaciones. Punto de partida: variables y propiedades `#ff6b6b`, tipos
-      `#ffd479`, funciones `#7cc4ff`, operadores `#6fe0d0`, números `#ffb070`, cadenas `#9ee39e`,
-      palabras clave `#c7a8ff` y comentarios `#8c8c8c`.
-- [ ] Partir de `#000000` para el editor y el terminal; `#080a0d` para barras y lateral;
-      `#0f0f0f` para línea/pestaña activa; `#141414` para superficies elevadas, y `#1c2128` para la
-      selección en listas. Asignar también los fondos de Modern UI. Revisar que las capas se
-      distingan por bordes o indicadores donde la diferencia de fondo sea pequeña.
-- [ ] Verificar el contraste de comentarios, selección de texto, búsqueda, diffs, diagnósticos y
-      terminal sobre los fondos finales. Revisar las capas semitransparentes ya compuestas. No
-      copiar sin ajuste el negro ANSI de OLED Pair (`#1c1c1c` sobre `#000000`, contraste 1,23:1)
-      ni igualar estados que deban distinguirse. Registrar qué colores proceden de OLED Dark y
-      cuáles se ajustaron, con atribución MIT a Lovecast Inc. en el repositorio y el VSIX.
+      y conservar únicamente la dirección de superficies oscuras. Tras la revisión visual del
+      usuario, la sintaxis, los comentarios, los acentos, Git y los colores ANSI vuelven a los
+      valores originales de Vivid Nights.
+- [x] Adaptar la jerarquía de [shadcn/ui](https://ui.shadcn.com/docs/theming) y acercarla al
+      negro puro usando [Tailwind Zinc](https://tailwindcss.com/docs/colors) como inspiración,
+      no como paleta literal. `#000000` para editor y terminal, `#09090b` para el marco moderno,
+      `#0c0c0e` para lateral y barras, `#101013` para línea/pestaña activa, `#151518` para
+      diálogos internos y superficies elevadas, `#1c1c20` para entradas y hover de listas,
+      `#202024` para selección inactiva y `#242429` para selección activa. Mantener texto `#e5e5e5`,
+      destacado `#fafafa` y secundario `#a1a1a1`. Comprobar 4,5:1 en pares clave de texto y
+      3:1 en bordes funcionales y foco representativos.
+- [ ] Revisar visualmente selección, búsqueda, diffs, diagnósticos y terminal. Las pruebas miden
+      el texto principal sobre las capas semitransparentes ya compuestas y los roles principales
+      de sintaxis sobre selección activa, inactiva y coincidencias. Los comentarios Vivid pueden
+      bajar de 4,5:1 en búsqueda y diff, y ANSI negro/negro brillante contrastan poco contra negro
+      puro. Esas excepciones siguen pendientes de decisión para no alterar sintaxis y ANSI.
 
 ### 5. Empaquetar y verificar ambos temas
 
-- [ ] Añadir `One Dark Vivid Nights OLED` como segunda contribución `vs-dark` en
+- [x] Añadir `One Dark Vivid Nights OLED` como segunda contribución `vs-dark` en
       `packages/vscode/package.json`, con el artefacto `themes/one-dark-vivid-nights-oled-color-theme.json`.
       Actualizar la generación, el chequeo de artefactos y las pruebas de manifiesto y VSIX;
       exigir exactamente los dos temas previstos y ningún archivo inesperado.
-- [ ] Probar que ambos documentos tienen exactamente las mismas claves de interfaz y selectores
-      semánticos, y las mismas reglas TextMate en el mismo orden y con los mismos estilos. Solo
-      deben diferir sus nombres y valores de color. Probar que el artefacto del tema base sigue
-      idéntico al de la fase 1 y que la regeneración es determinista.
+- [x] Probar que ambos documentos conservan los mismos selectores semánticos y reglas TextMate.
+      Mantener las mismas claves de interfaz salvo los bordes opcionales que OLED delega a VS
+      Code. Probar que el artefacto del tema base sigue idéntico al de la fase 1 y que la
+      regeneración es determinista.
 - [ ] Repetir `pnpm validate`, `pnpm check-generated` y `pnpm verify:vsix`. Instalar un solo VSIX,
       alternar ambos temas y revisar los mismos casos de la fase 1, más selección activa/inactiva,
       contrastes sobre negro puro y ANSI normal/brillante. Actualizar el README y la guía de

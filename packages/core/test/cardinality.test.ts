@@ -3,13 +3,15 @@ import * as core from '../src/index.js';
 
 const RETIRED_COMMENT_SHADE = '#777e89';
 
-describe('single color-only theme', () => {
-  it('exports exactly one theme definition', () => {
+describe('color-only themes', () => {
+  it('exports exactly the base and OLED theme definitions', () => {
     const themes = Object.values(core).filter(
       (value) =>
         value !== null && typeof value === 'object' && 'appearance' in value && 'name' in value,
     );
-    expect(themes).toHaveLength(1);
+    expect(themes).toHaveLength(2);
+    expect(themes).toContain(core.oneDarkVividNights);
+    expect(themes).toContain(core.oneDarkVividNightsOled);
   });
 
   it('names the one theme One Dark Vivid Nights with dark appearance', () => {
