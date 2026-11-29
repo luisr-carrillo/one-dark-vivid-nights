@@ -16,26 +16,22 @@ describe('extension manifest invariants', () => {
   });
 
   it('records the current release version', () => {
-    expect(manifest.version).toBe('0.3.0');
+    expect(manifest.version).toBe('0.2.0');
   });
 
   it('records the minimum supported VS Code version', () => {
     expect((manifest.engines as Record<string, string>).vscode).toBe('^1.85.0');
   });
 
-  it('contributes exactly the base and OLED vs-dark themes', () => {
+  it('contributes only One Dark Vivid Nights as a vs-dark theme', () => {
     const contributes = manifest.contributes as { themes: Array<Record<string, unknown>> };
-    expect(contributes.themes).toHaveLength(2);
-    expect(contributes.themes[0]).toEqual({
-      label: 'One Dark Vivid Nights',
-      uiTheme: 'vs-dark',
-      path: './themes/one-dark-vivid-nights-color-theme.json',
-    });
-    expect(contributes.themes[1]).toEqual({
-      label: 'One Dark Vivid Nights OLED',
-      uiTheme: 'vs-dark',
-      path: './themes/one-dark-vivid-nights-oled-color-theme.json',
-    });
+    expect(contributes.themes).toEqual([
+      {
+        label: 'One Dark Vivid Nights',
+        uiTheme: 'vs-dark',
+        path: './themes/one-dark-vivid-nights-color-theme.json',
+      },
+    ]);
   });
 
   it('points at a tracked theme file that exists', () => {

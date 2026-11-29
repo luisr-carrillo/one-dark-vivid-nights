@@ -21,7 +21,7 @@ The workspace SHALL provide a private TypeScript package named `@one-dark-vivid-
 
 ### Requirement: Canonical Vivid Nights surface system
 
-The core SHALL define one dark surface system with chrome `#080909`, canvas `#0e1013`, active `#16191d`, subtle boundary `#181b20`, elevated `#1d1f23`, selected `#23272e`, strong boundary `#30363f`, and focus boundary `#3e4452`. Semantic roles SHALL reference these canonical values rather than duplicate platform-specific literals.
+The core SHALL keep the shared dark surface roles used by Zed and OpenCode: chrome `#080909`, canvas `#0e1013`, active `#16191d`, subtle boundary `#181b20`, elevated `#1d1f23`, selected `#23272e`, strong boundary `#30363f`, and focus boundary `#3e4452`. The core SHALL also own supplemental Zinc workbench roles used by VS Code, including a pure-black canvas and distinct shell, input, picker, and dialog surfaces. These roles SHALL NOT constitute a separate theme or change the shared syntax and ANSI colors. Adapters SHALL resolve colors from the core rather than duplicate color literals.
 
 #### Scenario: Surface contract is validated
 

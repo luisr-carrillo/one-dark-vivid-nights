@@ -25,8 +25,3 @@ export const oneDarkVividNights = deepFreeze({
 } as const);
 
 export type Theme = typeof oneDarkVividNights;
-
-/** Color roles shared by palette variants without pinning their literal values. */
-export type ThemeRoles<T = Theme> = T extends string
-  ? string
-  : { readonly [K in keyof T]: ThemeRoles<T[K]> };

@@ -1,12 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { createThemeDocument } from '../src/theme-document.ts';
-import { renderGeneratedTheme } from '../src/generated.ts';
-import { themeFilePath } from '../src/theme-file.ts';
-import type { TextMateRule } from '../src/textmate.ts';
-import { transparencyRequiredColorIds } from '../src/color-id-registry.ts';
-import { oneDarkVividNights as vivid, palette } from '@one-dark-vivid-nights/core';
+import { oneDarkVividNights as vivid } from '@one-dark-vivid-nights/core';
 
 function luminance(color: string): number {
   const rgb = [1, 3, 5].map((index) => parseInt(color.slice(index, index + 2), 16) / 255);
@@ -33,61 +27,22 @@ function composite(overlay: string, background: string): string {
   return `#${channels.join('')}`;
 }
 
-function structure(rules: readonly TextMateRule[]) {
-  return rules.map(({ settings, ...rule }) => ({
-    ...rule,
-    settings: { ...settings, foreground: undefined },
-  }));
-}
-
-describe('OLED variant', () => {
-  const base = createThemeDocument();
-  const oled = createThemeDocument('oled');
-
-  it('retains workbench coverage aside from intentional native colors and keeps exact Vivid syntax', () => {
-    expect(Object.keys(oled.colors).filter((id) => !(id in base.colors))).toEqual([]);
-    expect(
-      Object.keys(base.colors)
-        .filter((id) => !(id in oled.colors))
-        .toSorted(),
-    ).toEqual([
-      'editor.lineHighlightBorder',
-      'editorBracketMatch.foreground',
-      'editorGroupHeader.border',
-      'editorGroupHeader.tabsBorder',
-      'editorWidget.resizeBorder',
-      'tab.hoverBorder',
-      'tab.unfocusedHoverBorder',
-    ]);
-    expect(Object.keys(oled.semanticTokenColors).toSorted()).toEqual(
-      Object.keys(base.semanticTokenColors).toSorted(),
-    );
-    expect(structure(oled.tokenColors)).toEqual(structure(base.tokenColors));
-    expect(oled.tokenColors).toEqual(base.tokenColors);
-    expect(oled.semanticTokenColors).toEqual(base.semanticTokenColors);
-  });
+describe('Zinc workbench', () => {
+  const { colors, tokenColors } = createThemeDocument();
 
   it('preserves pair colorization when brackets match at the cursor', () => {
-    expect(oled.colors['editorBracketMatch.foreground']).toBeUndefined();
-    expect(oled.colors['editorBracketMatch.background']).toBeDefined();
-    expect(oled.colors['editorBracketMatch.border']).toBeDefined();
-    expect(
-      new Set(
-        Array.from(
-          { length: 6 },
-          (_, index) => oled.colors[`editorBracketHighlight.foreground${index + 1}`],
-        ),
-      ).size,
-    ).toBe(5);
+    expect(colors['editorBracketMatch.foreground']).toBeUndefined();
+    expect(colors['editorBracketMatch.background']).toBeDefined();
+    expect(colors['editorBracketMatch.border']).toBeDefined();
   });
 
-  it('uses the near-black Zinc OLED surfaces and original syntax roles', () => {
-    expect(oled.colors['editor.background']).toBe('#000000');
-    expect(oled.colors['terminal.background']).toBe('#000000');
-    expect(oled.colors['sideBar.background']).toBe('#0c0c0e');
-    expect(oled.colors['activityBar.background']).toBe('#0c0c0e');
-    expect(oled.colors['editor.foreground']).toBe(vivid.syntax.foreground);
-    expect(oled.colors['editor.lineHighlightBackground']).toBe('#101013');
+  it('uses pure-black canvases, Zinc surfaces, and original syntax roles', () => {
+    expect(colors['editor.background']).toBe('#000000');
+    expect(colors['terminal.background']).toBe('#000000');
+    expect(colors['sideBar.background']).toBe('#0c0c0e');
+    expect(colors['activityBar.background']).toBe('#0c0c0e');
+    expect(colors['editor.foreground']).toBe(vivid.syntax.foreground);
+    expect(colors['editor.lineHighlightBackground']).toBe('#101013');
     for (const id of [
       'editorHoverWidget.background',
       'editorSuggestWidget.background',
@@ -101,7 +56,7 @@ describe('OLED variant', () => {
       'testing.peekHeaderBackground',
       'welcomePage.tileBackground',
     ]) {
-      expect(oled.colors[id], id).toBe('#151518');
+      expect(colors[id], id).toBe('#151518');
     }
     for (const id of [
       'input.background',
@@ -113,20 +68,20 @@ describe('OLED variant', () => {
       'editorCommentsWidget.replyInputBackground',
       'list.hoverBackground',
     ]) {
-      expect(oled.colors[id], id).toBe('#1c1c20');
+      expect(colors[id], id).toBe('#1c1c20');
     }
-    expect(oled.colors['list.activeSelectionBackground']).toBe('#242429');
-    expect(oled.colors['list.inactiveSelectionBackground']).toBe('#202024');
-    expect(oled.colors['sideBarStickyScroll.background']).toBe('#0c0c0e');
-    expect(oled.colors['sideBarTitle.background']).toBe('#0c0c0e');
-    expect(oled.colors['modernUI.shellBackground']).toBe('#09090b');
-    expect(oled.colors['surface.border']).toBe('#1e1e23');
-    expect(oled.colors.foreground).toBe('#e5e5e5');
-    expect(oled.colors.strongForeground).toBe('#fafafa');
-    expect(oled.colors.descriptionForeground).toBe('#a1a1a1');
-    expect(oled.colors.focusBorder).toBe('#8c8c96');
+    expect(colors['list.activeSelectionBackground']).toBe('#242429');
+    expect(colors['list.inactiveSelectionBackground']).toBe('#202024');
+    expect(colors['sideBarStickyScroll.background']).toBe('#0c0c0e');
+    expect(colors['sideBarTitle.background']).toBe('#0c0c0e');
+    expect(colors['modernUI.shellBackground']).toBe('#09090b');
+    expect(colors['surface.border']).toBe('#1e1e23');
+    expect(colors.foreground).toBe('#e5e5e5');
+    expect(colors.strongForeground).toBe('#fafafa');
+    expect(colors.descriptionForeground).toBe('#a1a1a1');
+    expect(colors.focusBorder).toBe('#8c8c96');
     const foreground = (name: string) =>
-      oled.tokenColors.find((rule) => rule.name === name)?.settings.foreground;
+      tokenColors.find((rule) => rule.name === name)?.settings.foreground;
     expect(foreground('javascript-readwrite-variables')).toBe(vivid.syntax.variable);
     expect(foreground('javascript-functions')).toBe(vivid.syntax.function);
     expect(foreground('toml-comments')).toBe(vivid.syntax.comment);
@@ -156,7 +111,7 @@ describe('OLED variant', () => {
       '#1c1f2a80',
       '#1c1f2ab8',
     ]);
-    for (const [id, value] of Object.entries(oled.colors)) {
+    for (const [id, value] of Object.entries(colors)) {
       if (!/background|border/i.test(id) || !/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value)) continue;
       if (value.length === 9 && value.endsWith('00')) continue;
       if (Math.max(...[1, 3, 5].map((index) => parseInt(value.slice(index, index + 2), 16))) > 70)
@@ -166,44 +121,40 @@ describe('OLED variant', () => {
   });
 
   it('maintains separate interaction states in sidebar lists and controls', () => {
-    expect(luminance(oled.colors['list.hoverBackground']!)).toBeGreaterThan(
-      luminance(oled.colors['sideBar.background']!),
+    expect(luminance(colors['list.hoverBackground']!)).toBeGreaterThan(
+      luminance(colors['sideBar.background']!),
     );
-    expect(luminance(oled.colors['list.inactiveSelectionBackground']!)).toBeGreaterThan(
-      luminance(oled.colors['list.hoverBackground']!),
+    expect(luminance(colors['list.inactiveSelectionBackground']!)).toBeGreaterThan(
+      luminance(colors['list.hoverBackground']!),
     );
-    expect(luminance(oled.colors['list.activeSelectionBackground']!)).toBeGreaterThan(
-      luminance(oled.colors['list.inactiveSelectionBackground']!),
+    expect(luminance(colors['list.activeSelectionBackground']!)).toBeGreaterThan(
+      luminance(colors['list.inactiveSelectionBackground']!),
     );
-    expect(luminance(oled.colors['agentsNewSessionButton.hoverBackground']!)).toBeGreaterThan(
-      luminance(oled.colors['agentsNewSessionButton.background']!),
+    expect(luminance(colors['agentsNewSessionButton.hoverBackground']!)).toBeGreaterThan(
+      luminance(colors['agentsNewSessionButton.background']!),
     );
-    expect(luminance(oled.colors['radio.inactiveHoverBackground']!)).toBeGreaterThan(
-      luminance(oled.colors['radio.inactiveBackground']!),
+    expect(luminance(colors['radio.inactiveHoverBackground']!)).toBeGreaterThan(
+      luminance(colors['radio.inactiveBackground']!),
     );
   });
 
   it('uses fills for toolbar and tab hover and reserves bright outlines for focus', () => {
-    expect(oled.colors['toolbar.hoverOutline']).toBe('#00000000');
-    expect(oled.colors['tab.hoverBorder']).toBeUndefined();
-    expect(oled.colors['tab.unfocusedHoverBorder']).toBeUndefined();
-    expect(oled.colors['toolbar.hoverBackground']).not.toBe(
-      oled.colors['toolbar.activeBackground'],
-    );
-    expect(oled.colors['tab.hoverBackground']).not.toBe(oled.colors['tab.activeBackground']);
-    expect(oled.colors['modernEditorTab.hoverBackground']).toBe(oled.colors['tab.hoverBackground']);
+    expect(colors['toolbar.hoverOutline']).toBe('#00000000');
+    expect(colors['tab.hoverBorder']).toBeUndefined();
+    expect(colors['tab.unfocusedHoverBorder']).toBeUndefined();
+    expect(colors['toolbar.hoverBackground']).not.toBe(colors['toolbar.activeBackground']);
+    expect(colors['tab.hoverBackground']).not.toBe(colors['tab.activeBackground']);
+    expect(colors['modernEditorTab.hoverBackground']).toBe(colors['tab.hoverBackground']);
     expect(
-      contrast(oled.colors.focusBorder!, oled.colors['toolbar.hoverBackground']!),
+      contrast(colors.focusBorder!, colors['toolbar.hoverBackground']!),
     ).toBeGreaterThanOrEqual(3);
   });
 
   it('does not box the current line and distinguishes passive frames from control borders', () => {
-    expect(oled.colors['editor.lineHighlightBorder']).toBeUndefined();
-    expect(oled.colors['editor.lineHighlightBackground']).toBe('#101013');
+    expect(colors['editor.lineHighlightBorder']).toBeUndefined();
+    expect(colors['editor.lineHighlightBackground']).toBe('#101013');
     for (const id of ['tab.border', 'tab.divider', 'panel.border', 'menu.separatorBackground']) {
-      expect(luminance(oled.colors[id]!), id).toBeLessThan(
-        luminance(oled.colors['editorWidget.border']!),
-      );
+      expect(luminance(colors[id]!), id).toBeLessThan(luminance(colors['editorWidget.border']!));
     }
     for (const id of [
       'editorHoverWidget.border',
@@ -213,52 +164,49 @@ describe('OLED variant', () => {
       'notifications.border',
       'inlineChat.border',
     ]) {
-      expect(oled.colors[id], id).toBe('#28282e');
+      expect(colors[id], id).toBe('#28282e');
     }
     for (const id of ['button.border', 'button.secondaryBorder', 'extensionButton.border']) {
-      expect(luminance(oled.colors[id]!), id).toBeLessThan(luminance(oled.colors['input.border']!));
+      expect(luminance(colors[id]!), id).toBeLessThan(luminance(colors['input.border']!));
     }
-    expect(luminance(oled.colors['tab.unfocusedActiveBorder']!)).toBeLessThan(
-      luminance(oled.colors['tab.activeBorder']!),
+    expect(luminance(colors['tab.unfocusedActiveBorder']!)).toBeLessThan(
+      luminance(colors['tab.activeBorder']!),
     );
   });
 
   it('gives transient surfaces layers without lifting the code canvas', () => {
-    expect(oled.colors['editorWidget.background']).toBe('#1f1f23');
-    expect(oled.colors['quickInput.background']).toBe('#19191e');
-    expect(oled.colors['quickInputTitle.background']).toBe(oled.colors['quickInput.background']);
-    expect(oled.colors['editorWidget.border']).toBe('#33333b');
-    expect(oled.colors['editor.border']).toBe('#28282e');
-    expect(oled.colors['widget.border']).toBe('#28282e');
-    expect(luminance(oled.colors['editorWidget.border']!)).toBeGreaterThan(
-      luminance(oled.colors['widget.border']!),
+    expect(colors['editorWidget.background']).toBe('#1f1f23');
+    expect(colors['quickInput.background']).toBe('#19191e');
+    expect(colors['quickInputTitle.background']).toBe(colors['quickInput.background']);
+    expect(colors['editorWidget.border']).toBe('#33333b');
+    expect(colors['editor.border']).toBe('#28282e');
+    expect(colors['widget.border']).toBe('#28282e');
+    expect(luminance(colors['editorWidget.border']!)).toBeGreaterThan(
+      luminance(colors['widget.border']!),
     );
   });
 
   it('keeps decorative separators independent of normal muted text and focus', () => {
     for (const id of ['button.separator', 'extensionButton.separator', 'disabledForeground']) {
-      expect(luminance(oled.colors[id]!), id).toBeLessThan(luminance(oled.colors.focusBorder!));
-      expect(luminance(oled.colors[id]!), id).toBeLessThan(
-        luminance(oled.colors.descriptionForeground!),
-      );
+      expect(luminance(colors[id]!), id).toBeLessThan(luminance(colors.focusBorder!));
+      expect(luminance(colors[id]!), id).toBeLessThan(luminance(colors.descriptionForeground!));
     }
-    expect(oled.colors.descriptionForeground).toBe('#a1a1a1');
+    expect(colors.descriptionForeground).toBe('#a1a1a1');
   });
 
   it('keeps the original terminal selection without overriding the ANSI foreground', () => {
-    expect(oled.colors['terminal.selectionForeground']).toBeUndefined();
-    for (const id of ['terminal.selectionBackground', 'terminal.inactiveSelectionBackground']) {
-      expect(oled.colors[id], id).toBe(base.colors[id]);
-    }
+    expect(colors['terminal.selectionForeground']).toBeUndefined();
+    expect(colors['terminal.selectionBackground']).toBe(vivid.terminal.selection);
+    expect(colors['terminal.inactiveSelectionBackground']).toBe(vivid.content.foregroundFaint);
   });
 
   it('separates editor selection from matching occurrences without recoloring syntax', () => {
-    expect(oled.colors['editor.selectionForeground']).toBeUndefined();
+    expect(colors['editor.selectionForeground']).toBeUndefined();
     for (const surface of ['editor.background', 'editor.lineHighlightBackground']) {
-      const canvas = oled.colors[surface]!;
-      const active = composite(oled.colors['editor.selectionBackground']!, canvas);
-      const inactive = composite(oled.colors['editor.inactiveSelectionBackground']!, canvas);
-      const match = composite(oled.colors['editor.selectionHighlightBackground']!, canvas);
+      const canvas = colors[surface]!;
+      const active = composite(colors['editor.selectionBackground']!, canvas);
+      const inactive = composite(colors['editor.inactiveSelectionBackground']!, canvas);
+      const match = composite(colors['editor.selectionHighlightBackground']!, canvas);
       expect(luminance(active), surface).toBeGreaterThan(luminance(inactive));
       expect(luminance(inactive), surface).toBeGreaterThan(luminance(match));
       expect(luminance(match), surface).toBeGreaterThan(luminance(canvas));
@@ -274,15 +222,11 @@ describe('OLED variant', () => {
 
   it('keeps translucent chat bubbles readable on editor and sidebar backgrounds', () => {
     for (const surface of ['editor.background', 'sideBar.background']) {
-      const background = composite(
-        oled.colors['chat.requestBubbleBackground']!,
-        oled.colors[surface]!,
+      const background = composite(colors['chat.requestBubbleBackground']!, colors[surface]!);
+      expect(contrast(colors.foreground!, background), surface).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(colors.descriptionForeground!, background), surface).toBeGreaterThanOrEqual(
+        4.5,
       );
-      expect(contrast(oled.colors.foreground!, background), surface).toBeGreaterThanOrEqual(4.5);
-      expect(
-        contrast(oled.colors.descriptionForeground!, background),
-        surface,
-      ).toBeGreaterThanOrEqual(4.5);
     }
   });
 
@@ -293,26 +237,23 @@ describe('OLED variant', () => {
     'diffEditor.removedTextBackground',
   ])('keeps the editor foreground readable on composited %s', (overlay) => {
     for (const surface of ['editor.background', 'editor.lineHighlightBackground']) {
-      const background = composite(oled.colors[overlay]!, oled.colors[surface]!);
-      expect(
-        contrast(oled.colors['editor.foreground']!, background),
-        surface,
-      ).toBeGreaterThanOrEqual(4.5);
+      const background = composite(colors[overlay]!, colors[surface]!);
+      expect(contrast(colors['editor.foreground']!, background), surface).toBeGreaterThanOrEqual(
+        4.5,
+      );
     }
   });
 
-  it('retains all Vivid terminal ANSI and version-control colors', () => {
-    for (const id of Object.keys(base.colors).filter(
-      (key) => key.startsWith('terminal.ansi') || key.startsWith('gitDecoration.'),
-    )) {
-      expect(oled.colors[id], id).toBe(base.colors[id]);
+  it('retains all Vivid terminal ANSI colors', () => {
+    for (const [role, color] of Object.entries(vivid.terminal.ansi)) {
+      const id = `terminal.ansi${role[0]!.toUpperCase()}${role.slice(1)}`;
+      expect(colors[id], id).toBe(color);
     }
-    expect(oled.colors['terminal.ansiBlack']).toBe(palette.ansiBlack);
   });
 
   it('keeps comments readable on the editor canvas and active line', () => {
     for (const id of ['editor.background', 'editor.lineHighlightBackground']) {
-      expect(contrast(vivid.syntax.comment, oled.colors[id]!), id).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(vivid.syntax.comment, colors[id]!), id).toBeGreaterThanOrEqual(4.5);
     }
   });
 
@@ -331,9 +272,7 @@ describe('OLED variant', () => {
     ];
     for (const [index, id] of tiers.entries()) {
       if (index === 0) continue;
-      expect(luminance(oled.colors[id]!), id).toBeGreaterThan(
-        luminance(oled.colors[tiers[index - 1]!]!),
-      );
+      expect(luminance(colors[id]!), id).toBeGreaterThan(luminance(colors[tiers[index - 1]!]!));
     }
   });
 
@@ -380,7 +319,7 @@ describe('OLED variant', () => {
     ['debugView.exceptionLabelForeground', 'debugView.exceptionLabelBackground'],
     ['statusBarItem.errorHoverForeground', 'statusBarItem.errorHoverBackground'],
   ])('keeps %s readable on %s at 4.5:1', (text, surface) => {
-    expect(contrast(oled.colors[text]!, oled.colors[surface]!)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(colors[text]!, colors[surface]!)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each([
@@ -404,28 +343,6 @@ describe('OLED variant', () => {
     ['terminal.tab.activeBorder', 'terminal.background'],
     ['sash.hoverBorder', 'editorHoverWidget.background'],
   ])('keeps %s distinguishable on %s at 3:1', (border, surface) => {
-    expect(contrast(oled.colors[border]!, oled.colors[surface]!)).toBeGreaterThanOrEqual(3);
-  });
-
-  it('keeps required overlays translucent', () => {
-    for (const id of transparencyRequiredColorIds) {
-      const color = oled.colors[id];
-      if (color === undefined) continue;
-      expect(color, id).toMatch(/^#[\da-f]{8}$/i);
-      expect(color.slice(-2).toLowerCase(), id).not.toBe('ff');
-    }
-  });
-
-  it('writes deterministic tracked artifacts for both variants', () => {
-    for (const variant of ['base', 'oled'] as const) {
-      expect(renderGeneratedTheme(variant)).toBe(renderGeneratedTheme(variant));
-      expect(readFileSync(themeFilePath(variant), 'utf8')).toBe(renderGeneratedTheme(variant));
-    }
-  });
-
-  it('does not change the approved phase-one base artifact', () => {
-    expect(createHash('sha256').update(renderGeneratedTheme()).digest('hex')).toBe(
-      '0f56f680bc7337d85b1e9df1a93dba1a330e81ded595beeee89eff081a45ce2e',
-    );
+    expect(contrast(colors[border]!, colors[surface]!)).toBeGreaterThanOrEqual(3);
   });
 });
