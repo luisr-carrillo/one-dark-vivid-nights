@@ -29,7 +29,7 @@ afterEach(() => {
 });
 
 describe('hardening contracts', () => {
-  it('accepts the one tracked generated theme artifact', () => {
+  it('accepts the sole tracked generated theme artifact', () => {
     expect(() => assertGeneratedThemeCurrent()).not.toThrow();
   });
 
@@ -49,7 +49,7 @@ describe('hardening contracts', () => {
     );
   });
 
-  it('derives the runtime allowlist from the one manifest theme contribution', () => {
+  it('derives the runtime allowlist from the single manifest theme contribution', () => {
     expect(expectedVsixEntries()).toEqual(
       new Set([
         '[Content_Types].xml',

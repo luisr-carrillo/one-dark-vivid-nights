@@ -4,29 +4,92 @@ Build and install the review artifact:
 
 ```sh
 pnpm package
-code --install-extension packages/vscode/one-dark-vivid-nights-0.1.0.vsix --force
+code --install-extension packages/vscode/one-dark-vivid-nights-0.2.0.vsix --force
 ```
 
 Run **Developer: Reload Window**, select **One Dark Vivid Nights**, and check:
 
-- Persistent surfaces use canvas; menus, dialogs, inputs, hovers, and Chat inlay surfaces
-  use the darker elevated tone.
-- Active Explorer, Panel, and editor tabs use the shared light active indicator.
+- The editor and terminal use pure black. Check how the Zinc shell, sidebars, menus,
+  dialogs, inputs, and hover surfaces separate from that canvas.
+- Active Explorer, Panel, and editor tabs use the shared active indicator. The unfocused
+  active tab uses a quieter indicator.
 - Errors and warnings render one wavy squiggle without a secondary flat line.
 - TypeScript inlay hints use the active surface and normal foreground.
 - Inspect representative fixture tokens with **Developer: Inspect Editor Tokens and
   Scopes** before and after enabling semantic highlighting.
 - Check TypeScript, TSX, JSON, JSONC, HTML, CSS, Markdown, JavaScript, SCSS, TOML, Vue,
   XML, and YAML fixtures under `fixtures/syntax`.
+- In `fixtures/vscode/COMMIT_EDITMSG`, the long subject tail is red, and modified/renamed,
+  new, and deleted paths are yellow, green, and red respectively. In `operators.cpp`,
+  inspect `not`, `or`, `and`, and `static_cast` along with the adjacent symbolic operators.
+- In VS Code 1.147.0, repeat with Modern UI enabled and disabled in an isolated profile. Check
+  empty editor groups, tabs, focus, selection, Sticky Scroll, Git and diff/merge views, the
+  terminal, Chat, and the Agents window. Verify that the classic theme still loads and looks
+  correct in VS Code 1.85.0.
+- Verify the sidebar and Sticky Scroll, Settings inputs and dropdowns,
+  Command Palette, IntelliSense, editor hover, menus, notifications, chat inputs, and a
+  custom workbench confirmation (`window.dialogStyle: custom` where supported). Tab through
+  controls to check focus. Native file pickers and system dialogs are outside theme control.
+- Compare hover and keyboard focus separately on action icons and tabs. Hover should use a
+  fill without a bright dashed outline. Check the active tab, panel underline, and split-button
+  separators. In the editor, select across a comment, string, and keyword, then move focus to
+  the sidebar. The selection fill should dim without forcing a single foreground. Matching
+  occurrences should be quieter than the current selection and distinct from search results.
+- Move the cursor between lines and hover the active tab in classic and Modern UI.
+  The current line should use a fill without a box, and tab hover should not replace the active
+  indicator. Compare floating frames with input borders; tab through the controls to distinguish
+  the subdued resting edge from keyboard focus.
+- Open Settings both as a modal editor and as a tab (`workbench.editor.useModal`).
+  The modal Settings surface uses `editor.background` for both its shell and settings tree,
+  so the theme keeps it black and separates it with a subtle frame (`editorWidget.border`
+  in classic UI; `editor.border` is also shared by floating editors in Modern UI). Neither token
+  changes the fill. A regular workbench confirmation instead uses
+  `editorWidget.background`, and menus, hover cards and Quick Input have their own layers.
+  Modern UI's compact density suppresses the top and left edges of the Settings frame in VS Code
+  itself; set `window.density.layout` to `default` to see all four sides.
+- The theme retains the Vivid syntax and ANSI colors. The original comments can fall
+  below 4.5:1 over search and diff overlays, and ANSI black / bright black have low contrast on
+  black. Combined decorations may also differ from the individual selection overlays tested.
+
+## VS Code color inventory
+
+The offline coverage test uses the union of 971 IDs from the
+[pinned theme-color reference](https://github.com/microsoft/vscode-docs/blob/5077ff7a43118d4f7b595f4cee0ac4ee08dd570d/api/references/theme-color.md)
+and 49 additional IDs registered in
+[VS Code 1.147.0](https://github.com/microsoft/vscode/tree/8a14f0cc1b08d531eb83255ea3764ae22aa932b5).
+To refresh the inventory, extract the backticked IDs from reference list entries
+(``- `id`: …``); compare them to the literal first arguments of `registerColor` in non-test
+TypeScript under `src/vs`, to the dynamically registered ANSI colors in `terminalColorRegistry.ts`,
+and to each built-in `extensions/*/package.json` `contributes.colors[].id`. Record additional
+registered IDs, and update the transparency list from the fourth `registerColor` argument
+(`needsTransparency`). External extension contributions are not part of this inventory.
+
+Each ID has either an explicit color or a reason in `packages/vscode/src/workbench-exceptions.ts`;
+examples include deprecated aliases, reference IDs absent from the pinned runtime, and colors
+whose absence preserves syntax, diagnostics, or ANSI contrast. `pnpm validate` checks the
+partition and the required alpha channels without accessing the network. Coverage tests do
+not replace the visual checks above.
+
+The theme leaves six optional borders and the bracket-match foreground to VS Code (see
+`packages/vscode/src/workbench-exceptions.ts`). In particular, declaring `editor.lineHighlightBorder`
+paints a 2 px box even when a fill is present, and declaring a transparent tab hover border still
+replaces the active underline. Omitting those colors keeps the native geometry and avoids the
+extra lines. The remaining indicators (selection, keyboard focus, resize hover and validation)
+use separate roles from decorative dividers and floating frames.
+With bracket-pair colorization enabled, matching brackets keep their nesting color at the
+cursor: only the match background and border are supplied, not a replacement foreground.
 
 ## Zed
 
 1. Run `pnpm generate`.
 2. Stage `packages/zed` on the Windows filesystem at:
+
    ```text
    C:\Users\Luis R. Carrillo\dev\one-dark-vivid-nights-zed
    ```
+
    Zed's dev-extension installer cannot create a Windows junction to a direct WSL path.
+
 3. In Zed, run `zed: install dev extension`, choose the staged directory, and select
    **One Dark Vivid Nights**.
 4. Open the thirteen files under `fixtures/syntax` and inspect their native captures with

@@ -6,6 +6,7 @@ import {
   isHexColor,
   oneDarkVividNights as theme,
   palette,
+  zincWorkbench,
 } from '@one-dark-vivid-nights/core';
 import { describe, expect, it } from 'vitest';
 import { workbenchColors } from '../src/workbench.ts';
@@ -15,7 +16,11 @@ const HEX_LITERAL = /#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?\b/;
 
 function coreValues(): Set<string> {
   const values = new Set<string>();
-  for (const leaf of [...collectLeaves(theme), ...collectLeaves(palette)]) {
+  for (const leaf of [
+    ...collectLeaves(theme),
+    ...collectLeaves(palette),
+    ...collectLeaves(zincWorkbench),
+  ]) {
     if (typeof leaf.value === 'string' && isHexColor(leaf.value)) {
       values.add(leaf.value);
     }

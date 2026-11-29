@@ -10,3 +10,6 @@ source material.
 
 This is an independent theme by luisr-carrillo. Binaryify and GitHub are not
 publishers, co-publishers, or endorsers of this project.
+
+The VS Code workbench uses a custom Zinc palette with pure-black editor and
+terminal backgrounds.

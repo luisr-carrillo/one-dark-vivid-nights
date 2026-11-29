@@ -1,0 +1,7 @@
+Add a sample commit subject so the editor highlights characters beyond the recommended and maximum lengths
+
+# Changes to be committed:
+#	modified:   src/theme.ts
+#	renamed:    src/old.ts -> src/new.ts
+#	new file:   src/added.ts
+#	deleted:    src/removed.ts

@@ -10,10 +10,13 @@ packages/core ---+
 ```
 
 `@one-dark-vivid-nights/core` is private, immutable, platform-neutral, and has no adapter
-or VS Code identifiers. It owns canonical colors and semantic domains.
+identifiers. It owns the single theme definition and supplemental Zinc workbench roles.
+Zed and OpenCode keep the shared theme's existing surfaces; VS Code uses the Zinc roles
+for its UI and the shared syntax, diagnostics, Git, and ANSI colors.
 
 `packages/vscode` consumes core roles, maps them to workbench, TextMate, and semantic-token
-selectors, and renders one deterministic JSON theme file. It alone produces a local VSIX.
+selectors, and renders one deterministic `themes/one-dark-vivid-nights-color-theme.json`
+file. It alone produces a local VSIX.
 
 `packages/zed` independently consumes core roles, maps them to Zed UI keys and Tree-sitter
 captures, and renders one deterministic schema `0.2.0` theme-family JSON file. It is a

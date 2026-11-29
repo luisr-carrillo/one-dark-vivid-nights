@@ -1,12 +1,12 @@
 # One Dark Vivid Nights
 
-A static dark theme with vivid One Dark Pro syntax colors on near-black Vivid Nights
-surfaces. No variants, no settings, no activation code — one carefully tuned theme.
+A static dark theme with vivid syntax colors, a pure-black editor and terminal, and near-black
+Zinc workbench surfaces. No settings or activation code.
 
 ## Local installation
 
 1. Build the VSIX from the repository root: `pnpm package`
-2. Install it: `code --install-extension packages/vscode/one-dark-vivid-nights-0.1.0.vsix`
+2. Install it: `code --install-extension packages/vscode/one-dark-vivid-nights-0.2.0.vsix --force`
 3. Select **One Dark Vivid Nights** from the Color Theme picker.
 
 To roll back, pick another theme and uninstall the extension.

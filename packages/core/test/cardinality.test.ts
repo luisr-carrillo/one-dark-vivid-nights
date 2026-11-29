@@ -9,7 +9,7 @@ describe('single color-only theme', () => {
       (value) =>
         value !== null && typeof value === 'object' && 'appearance' in value && 'name' in value,
     );
-    expect(themes).toHaveLength(1);
+    expect(themes).toEqual([core.oneDarkVividNights]);
   });
 
   it('names the one theme One Dark Vivid Nights with dark appearance', () => {

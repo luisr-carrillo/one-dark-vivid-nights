@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core';
+import { oneDarkVividNights as theme, zincWorkbench } from '@one-dark-vivid-nights/core';
 import { describe, expect, it } from 'vitest';
 import { themeFilePath } from '../src/theme-file.ts';
 import { renderThemeDocument } from '../src/render.ts';
@@ -36,30 +36,24 @@ describe('theme document shape', () => {
     }
   });
 
-  it('uses the active surface with a white bottom active-tab indicator', () => {
+  it('uses the active surface with a bottom active-tab indicator', () => {
     const colors = document.colors as Record<string, string>;
-    expect(colors['tab.activeBackground']).toBe(theme.surfaces.active);
-    expect(colors['tab.activeBorder']).toBe(theme.content.foregroundBright);
+    expect(colors['tab.activeBackground']).toBe(zincWorkbench.surfaces.active);
+    expect(colors['tab.activeBorder']).toBe(zincWorkbench.boundaries.activeIndicator);
     expect(colors['tab.activeBorderTop']).toBe(colors['tab.activeBackground']);
-    expect(colors['tab.unfocusedActiveBackground']).toBe(theme.surfaces.active);
-    expect(colors['tab.unfocusedActiveBorder']).toBe(theme.content.foregroundBright);
+    expect(colors['tab.unfocusedActiveBackground']).toBe(zincWorkbench.surfaces.active);
+    expect(colors['tab.unfocusedActiveBorder']).toBe(zincWorkbench.boundaries.inactiveIndicator);
     expect(colors['tab.unfocusedActiveBorderTop']).toBe(colors['tab.unfocusedActiveBackground']);
     expect(colors['tab.activeBackground']).not.toBe(colors['tab.inactiveBackground']);
   });
 
-  it('uses one white active indicator across editor, Explorer, and Panel', () => {
+  it('uses a shared active indicator across editor, Explorer, and Panel', () => {
     const colors = document.colors as Record<string, string>;
-    const indicators = [
-      'activityBar.foreground',
-      'activityBar.activeBorder',
-      'tab.activeBorder',
-      'tab.unfocusedActiveBorder',
-      'panelTitle.activeBorder',
-    ];
+    const indicators = ['activityBar.activeBorder', 'tab.activeBorder', 'panelTitle.activeBorder'];
 
     for (const id of indicators) {
-      expect(colors[id], `${id} must use the white active indicator`).toBe(
-        theme.content.foregroundBright,
+      expect(colors[id], `${id} must use the active indicator`).toBe(
+        zincWorkbench.boundaries.activeIndicator,
       );
     }
   });
@@ -89,15 +83,17 @@ describe('theme document shape', () => {
 
   it('uses the active surface for TypeScript inlay hints', () => {
     const colors = document.colors as Record<string, string>;
-    expect(colors['editorInlayHint.background']).toBe(theme.surfaces.active);
-    expect(colors['editorInlayHint.parameterBackground']).toBe(theme.surfaces.active);
-    expect(colors['editorInlayHint.typeBackground']).toBe(theme.surfaces.active);
-    expect(colors['editorInlayHint.foreground']).toBe(theme.content.foreground);
-    expect(colors['editorInlayHint.parameterForeground']).toBe(theme.content.foreground);
-    expect(colors['editorInlayHint.typeForeground']).toBe(theme.content.foreground);
+    for (const [background, foreground] of [
+      ['editorInlayHint.background', 'editorInlayHint.foreground'],
+      ['editorInlayHint.parameterBackground', 'editorInlayHint.parameterForeground'],
+      ['editorInlayHint.typeBackground', 'editorInlayHint.typeForeground'],
+    ] as const) {
+      expect(colors[background]).toBe(zincWorkbench.surfaces.active);
+      expect(colors[foreground]).toBe(zincWorkbench.content.foreground);
+    }
   });
 
-  it('uses the editor canvas for persistent workbench chrome', () => {
+  it('separates persistent workbench chrome from the editor canvas', () => {
     const colors = document.colors as Record<string, string>;
     const canvas = colors['editor.background'];
     const persistentSurfaces = [
@@ -107,6 +103,15 @@ describe('theme document shape', () => {
       'titleBar.activeBackground',
       'titleBar.inactiveBackground',
       'statusBar.background',
+    ];
+
+    for (const id of persistentSurfaces) {
+      expect(colors[id], `${id} must use the workbench surface`).toBe(
+        zincWorkbench.surfaces.workbench,
+      );
+      expect(colors[id], `${id} must be distinct from the editor canvas`).not.toBe(canvas);
+    }
+    for (const id of [
       'editorGroupHeader.tabsBackground',
       'tab.inactiveBackground',
       'tab.unfocusedInactiveBackground',
@@ -114,9 +119,7 @@ describe('theme document shape', () => {
       'panelSectionHeader.background',
       'breadcrumb.background',
       'terminal.background',
-    ];
-
-    for (const id of persistentSurfaces) {
+    ]) {
       expect(colors[id], `${id} must use the editor canvas`).toBe(canvas);
     }
   });
@@ -130,74 +133,76 @@ describe('theme document shape', () => {
       'titleBar.border',
       'statusBar.border',
       'editorGroup.border',
-      'editorGroupHeader.border',
-      'editorGroupHeader.tabsBorder',
       'panel.border',
       'panelSection.border',
     ];
 
     for (const id of dividers) {
-      expect(colors[id], `${id} must use the subtle boundary`).toBe(theme.boundaries.subtle);
+      expect(colors[id], `${id} must use the subtle boundary`).toBe(
+        zincWorkbench.boundaries.subtle,
+      );
     }
   });
 
   it('uses a filled menu-bar hover state without an outline', () => {
     const colors = document.colors as Record<string, string>;
-    expect(colors['menubar.selectionBackground']).toBe(theme.surfaces.elevated);
+    expect(colors['menubar.selectionBackground']).toBe(zincWorkbench.surfaces.elevated);
     expect(colors['menubar.selectionBorder']).toBeUndefined();
   });
 
-  it('matches the Night Flat Git decoration scope', () => {
+  it('uses distinct semantic colors for each Git decoration state', () => {
     const colors = document.colors as Record<string, string>;
     const gitDecorations = Object.fromEntries(
       Object.entries(colors).filter(([id]) => id.startsWith('gitDecoration.')),
     );
 
     expect(gitDecorations).toEqual({
+      'gitDecoration.addedResourceForeground': theme.syntax.string,
+      'gitDecoration.conflictingResourceForeground': theme.diagnostics.error,
+      'gitDecoration.deletedResourceForeground': theme.syntax.variable,
       'gitDecoration.ignoredResourceForeground': theme.versionControl.ignored,
+      'gitDecoration.modifiedResourceForeground': theme.syntax.type,
+      'gitDecoration.renamedResourceForeground': theme.interaction.link,
+      'gitDecoration.stageDeletedResourceForeground': theme.syntax.variable,
+      'gitDecoration.stageModifiedResourceForeground': theme.syntax.type,
+      'gitDecoration.submoduleResourceForeground': theme.syntax.operator,
+      'gitDecoration.untrackedResourceForeground': theme.syntax.string,
     });
   });
 
-  it('uses Night Flat surfaces for badges and primary buttons', () => {
+  it('uses the approved surfaces and readable labels for badges and primary buttons', () => {
     const colors = document.colors as Record<string, string>;
     expect(colors['activityBarBadge.background']).toBe(theme.interaction.indicator);
-    expect(colors['activityBarBadge.foreground']).toBe(theme.content.foregroundOnAccent);
-    expect(colors['badge.background']).toBe(theme.surfaces.selected);
-    expect(colors['badge.foreground']).toBeUndefined();
-    expect(colors['button.background']).toBe(theme.interaction.primaryAction);
-    expect(colors['button.foreground']).toBeUndefined();
-    expect(colors['button.hoverBackground']).toBeUndefined();
+    expect(colors['activityBarBadge.foreground']).toBe(zincWorkbench.content.foregroundOnAccent);
+    expect(colors['badge.background']).toBe(zincWorkbench.surfaces.selected);
+    expect(colors['badge.foreground']).toBe('#ffffff');
+    expect(colors['button.background']).toBe(zincWorkbench.interaction.primaryAction);
+    expect(colors['button.foreground']).toBe('#ffffff');
+    expect(colors['button.hoverBackground']).toBe(zincWorkbench.interaction.primaryActionHover);
     expect(colors['statusBarItem.remoteBackground']).toBe(theme.interaction.indicator);
-    expect(colors['statusBarItem.remoteForeground']).toBe(theme.content.foregroundOnAccent);
+    expect(colors['statusBarItem.remoteForeground']).toBe(zincWorkbench.content.foregroundOnAccent);
   });
 
-  it('normalizes transient overlay surfaces to the elevated background', () => {
+  it('uses the elevated surface for ancillary overlays', () => {
     const colors = document.colors as Record<string, string>;
     const elevatedSurfaces = [
-      'input.background',
-      'dropdown.background',
-      'dropdown.listBackground',
-      'menu.background',
-      'editorWidget.background',
-      'editorHoverWidget.background',
       'editorHoverWidget.statusBarBackground',
-      'editorSuggestWidget.background',
-      'quickInput.background',
-      'quickInputTitle.background',
-      'notifications.background',
       'notificationCenterHeader.background',
       'chat.requestBackground',
-      'chat.requestBubbleBackground',
-      'chat.requestBubbleHoverBackground',
       'chat.slashCommandBackground',
-      'debugToolBar.background',
       'debugExceptionWidget.background',
       'keybindingLabel.background',
     ];
 
     for (const id of elevatedSurfaces) {
       expect(colors[id], `${id} must use the shared elevated surface`).toBe(
-        theme.surfaces.elevated,
+        zincWorkbench.surfaces.elevated,
+      );
+    }
+
+    for (const id of ['chat.requestBubbleBackground', 'chat.requestBubbleHoverBackground']) {
+      expect(colors[id]?.slice(0, 7), `${id} must tint with the elevated surface`).toBe(
+        zincWorkbench.surfaces.elevated,
       );
     }
   });

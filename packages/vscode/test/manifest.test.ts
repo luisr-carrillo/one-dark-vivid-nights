@@ -15,24 +15,31 @@ describe('extension manifest invariants', () => {
     expect(manifest.publisher).toBe('luisr-carrillo');
   });
 
+  it('records the current release version', () => {
+    expect(manifest.version).toBe('0.2.0');
+  });
+
   it('records the minimum supported VS Code version', () => {
     expect((manifest.engines as Record<string, string>).vscode).toBe('^1.85.0');
   });
 
-  it('contributes exactly one vs-dark theme', () => {
+  it('contributes only One Dark Vivid Nights as a vs-dark theme', () => {
     const contributes = manifest.contributes as { themes: Array<Record<string, unknown>> };
-    expect(contributes.themes).toHaveLength(1);
-    expect(contributes.themes[0]).toEqual({
-      label: 'One Dark Vivid Nights',
-      uiTheme: 'vs-dark',
-      path: './themes/one-dark-vivid-nights-color-theme.json',
-    });
+    expect(contributes.themes).toEqual([
+      {
+        label: 'One Dark Vivid Nights',
+        uiTheme: 'vs-dark',
+        path: './themes/one-dark-vivid-nights-color-theme.json',
+      },
+    ]);
   });
 
   it('points at a tracked theme file that exists', () => {
     const contributes = manifest.contributes as { themes: Array<{ path: string }> };
-    const themePath = join(PACKAGE_DIR, contributes.themes[0]!.path);
-    expect(() => readFileSync(themePath, 'utf8')).not.toThrow();
+    for (const theme of contributes.themes) {
+      const themePath = join(PACKAGE_DIR, theme.path);
+      expect(() => readFileSync(themePath, 'utf8')).not.toThrow();
+    }
   });
 
   it('has no activation code, commands, settings, or other contributions', () => {

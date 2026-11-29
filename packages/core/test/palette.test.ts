@@ -64,6 +64,8 @@ const EXPECTED_COLORS: Readonly<Record<string, string>> = {
   'versionControl.deleted': '#9a353d',
   'versionControl.renamed': '#528bff',
   'versionControl.ignored': '#636b78',
+  'versionControl.addedOverlay': '#10986844',
+  'versionControl.deletedOverlay': '#9a353d44',
 
   // Terminal surface and complete ANSI palette
   'terminal.foreground': '#abb2bf',

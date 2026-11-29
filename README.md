@@ -1,7 +1,9 @@
 # One Dark Vivid Nights
 
-One Dark Vivid Nights is a single static dark theme with a platform-neutral color core
-and generated VS Code, Zed, and OpenCode TUI adapters. It is private-use only in this
+One Dark Vivid Nights is a static dark theme with a platform-neutral color core
+and generated VS Code, Zed, and OpenCode TUI adapters. In VS Code, it uses pure black
+for the editor and terminal, Zinc workbench surfaces, and Vivid syntax colors.
+The project is private-use only in this
 repository: no command publishes to npm, the VS Code Marketplace, the Zed extension
 registry, or an OpenCode registry.
 
@@ -30,11 +32,11 @@ runtime allowlist.
 ### VS Code
 
 ```sh
-code --install-extension packages/vscode/one-dark-vivid-nights-0.1.0.vsix --force
+code --install-extension packages/vscode/one-dark-vivid-nights-0.2.0.vsix --force
 ```
 
-Reload VS Code, then select **One Dark Vivid Nights** from the Color Theme picker. To
-roll back, select another theme and run:
+Reload VS Code, then select **One Dark Vivid Nights** from the Color Theme picker.
+To uninstall, select another theme and run:
 
 ```sh
 code --uninstall-extension luisr-carrillo.one-dark-vivid-nights

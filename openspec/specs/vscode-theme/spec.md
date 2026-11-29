@@ -26,7 +26,7 @@ The VS Code source SHALL map values imported from `@one-dark-vivid-nights/core` 
 
 ### Requirement: Vivid Nights workbench behavior
 
-The generated theme SHALL apply the approved Vivid Nights surface hierarchy across the editor, activity bar, side bar, tabs, panels, menus, inputs, widgets, status bar, title bar, and integrated terminal. Generic focus SHALL use `#3e4452`, the active-tab background SHALL use `#16191d` with an invisible top border and `#d7dae0` bottom indicator, the editor cursor SHALL use `#528bff`, and editor selection SHALL use `#67769660`.
+The generated theme SHALL apply the approved Zinc workbench hierarchy and use `#000000` for the editor and integrated terminal. Generic focus SHALL use `#8c8c96`, the active-tab background SHALL use `#101013` with an invisible top border and `#74747e` bottom indicator, the editor cursor SHALL use `#528bff`, and editor selection SHALL use `#1c1f2ab8` without replacing syntax foregrounds. A bracket-match foreground MUST NOT be emitted so bracket-pair colors remain visible at the cursor.
 
 #### Scenario: Workbench theme is loaded
 
