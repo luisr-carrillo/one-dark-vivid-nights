@@ -96,9 +96,53 @@ cursor: only the match background and border are supplied, not a replacement for
    `dev: open highlights tree view`.
 5. Enable `colorize_brackets` in Zed settings to inspect the five-level purple, green, orange,
    cyan, yellow bracket cycle.
+6. Check panel and pane focus, drag targets, UI text selections, active scrollbar and minimap
+   thumbs, and panel overlays. Inspect CodeLens, breakpoints, and the current debugger line.
+7. Review added, modified, deleted, renamed, ignored, and conflicting files, word diffs, diff
+   hunks, and both sides of merge-conflict markers. Check the `COMMIT_EDITMSG` and
+   `operators.cpp` fixtures under `fixtures/vscode` with the highlights tree. Zed's Git query
+   gives change labels separate captures while paths share `string.special.path`. Both word
+   and symbolic C++ operators use `operator` and retain the approved neutral color.
+8. Check the pure-black editor and terminal against the Zinc title bar, sidebar, tabs, controls,
+   and elevated surfaces. Select syntax and move focus away from the editor. Check search and
+   diff overlays and all ANSI colors in the terminal. ANSI black and bright black have low
+   contrast against the black terminal background.
 
 If the dev extension does not load, regenerate the theme, confirm the staged JSON matches
 `packages/zed/themes/one-dark-vivid-nights.json`, then reinstall the staged directory.
+
+### Zed style inventory
+
+The offline coverage test uses `packages/zed/src/style-registry.ts`, pinned to
+[Zed 1.30.2, commit `610ea4b`](https://github.com/zed-industries/zed/blob/610ea4b8de1c6e887f03563f067278002f41256e/crates/settings_content/src/theme.rs).
+The inventory contains 193 top-level style keys, including the three accepted deprecated
+aliases. The generated theme defines 172 keys. The other 21 have individual reasons in
+`packages/zed/src/style-exceptions.ts`, covering the aliases and native modal-editing
+indicators. The first `players` entry sets the local cursor and selection; the local player
+background and collaborator colors use Zed defaults.
+
+Zed uses the local player selection for both the editor and the terminal. The shared selection
+uses the VS Code editor's active-selection color, and Zed halves its opacity when the editor is
+unfocused. Zed therefore controls the inactive opacity and uses the same selection color in
+the terminal. Search matches retain distinct current and other-match colors in Zed. Syntax,
+diagnostic, Git, and ANSI colors use the shared Vivid roles over the new surfaces.
+
+To refresh the inventory, extract the serialized names from `ThemeStyleContent` and its
+flattened `ThemeColorsContent` and `StatusColorsContent` in the pinned Zed source. Include
+`serde(rename)` values, unrenamed fields, and accepted deprecated aliases, and exclude the
+two flattened container field names. Compare the result with the generated style and classify
+every omission. The local tests also check normalized shared-core colors and syntax mappings.
+The published `v0.2.0` schema omits 30 currently emitted keys that the pinned runtime accepts.
+The theme retains that schema URL, and the runtime source is the coverage reference.
+
+Zed 1.23.2 and 1.30.2 have the same inventoried style fields. The original Zed 1.12.0 source
+lacks `editor.code_lens.foreground`; this does not establish a minimum supported version.
+The shared Git and C++ fixture captures were checked against the queries and pinned grammars
+in Zed 1.23.2 and 1.30.2. The Git commit grammar captures the change kind and path separately,
+and uses the same subject capture for the whole first line. The Zed 1.30.2 Rust query was
+checked with a lifetime declaration. Rust uses `lifetime` for both the apostrophe and name,
+and for its language-specific semantic-token rules. These parser checks do not establish the
+appearance of the theme in Zed. The visual checks above remain pending for this update.
 
 ## OpenCode TUI 1.18.9
 

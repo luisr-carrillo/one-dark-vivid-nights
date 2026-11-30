@@ -1,12 +1,9 @@
 import type { HexColor } from '@one-dark-vivid-nights/core';
-import { oneDarkVividNights as theme, palette } from '@one-dark-vivid-nights/core';
+import { oneDarkVividNights as theme, palette, zincWorkbench } from '@one-dark-vivid-nights/core';
 import type { MutableStyle } from './theme-contract.ts';
 import { toZedColor, transparentZedColor } from './serialize-color.ts';
 
-const content = theme.content;
-const interaction = theme.interaction;
-const surfaces = theme.surfaces;
-const boundaries = theme.boundaries;
+const { content, interaction, surfaces, boundaries } = zincWorkbench;
 const diagnostics = theme.diagnostics;
 const versionControl = theme.versionControl;
 const terminal = theme.terminal;
@@ -17,9 +14,7 @@ const explorerStatus = {
 };
 
 /**
- * Maps approved Vivid Nights surfaces, elements, and borders to Zed's native
- * semantic style keys. Optional keys with no sound approved relationship are
- * omitted rather than assigned an arbitrary color.
+ * Maps the shared Zinc workbench roles to Zed's native style keys.
  */
 export function applyWorkbenchStyle(style: MutableStyle): void {
   // Zed cycles these five accents for each nested bracket-pair depth.
@@ -30,81 +25,100 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
     toZedColor(theme.syntax.operator),
     toZedColor(theme.syntax.type),
   ];
+  // Zed merges this first entry with its defaults and keeps collaborator colors.
+  style.players = [
+    {
+      cursor: toZedColor(interaction.cursor),
+      selection: toZedColor(interaction.editorSelection),
+    },
+  ];
 
   // App chrome and grounded surfaces
   style.background = toZedColor(surfaces.chrome);
   style['background.appearance'] = 'opaque';
-  style['surface.background'] = toZedColor(surfaces.canvas);
+  style['surface.background'] = toZedColor(surfaces.workbench);
   style['elevated_surface.background'] = toZedColor(surfaces.elevated);
 
   // Element hierarchy on surfaces
-  style['element.background'] = toZedColor(surfaces.canvas);
-  style['element.hover'] = toZedColor(surfaces.selected);
-  style['element.active'] = toZedColor(surfaces.active);
+  style['element.background'] = toZedColor(surfaces.input);
+  style['element.hover'] = toZedColor(surfaces.controlHover);
+  style['element.active'] = toZedColor(surfaces.inactiveSelected);
   style['element.selected'] = toZedColor(surfaces.selected);
-  style['element.disabled'] = toZedColor(surfaces.canvas);
+  style['element.disabled'] = toZedColor(surfaces.workbench);
+  style['element.selection_background'] = toZedColor(interaction.selection);
 
   style['ghost_element.background'] = transparentZedColor;
-  style['ghost_element.hover'] = toZedColor(surfaces.selected);
-  style['ghost_element.active'] = toZedColor(surfaces.active);
+  style['ghost_element.hover'] = toZedColor(surfaces.hover);
+  style['ghost_element.active'] = toZedColor(surfaces.inactiveSelected);
   style['ghost_element.selected'] = toZedColor(surfaces.selected);
-  style['ghost_element.disabled'] = toZedColor(surfaces.canvas);
+  style['ghost_element.disabled'] = toZedColor(surfaces.workbench);
 
-  style['drop_target.background'] = toZedColor(palette.selectionHighlight);
+  style['drop_target.background'] = toZedColor(interaction.selection);
+  style['drop_target.border'] = toZedColor(interaction.accent);
 
   // Text and icon hierarchy
   style.text = toZedColor(content.foreground);
   style['text.muted'] = toZedColor(content.foregroundMuted);
   style['text.placeholder'] = toZedColor(content.foregroundMuted);
-  style['text.disabled'] = toZedColor(content.foregroundMuted);
+  style['text.disabled'] = toZedColor(content.foregroundDisabled);
   style['text.accent'] = toZedColor(interaction.accent);
 
   style.icon = toZedColor(content.foreground);
   style['icon.muted'] = toZedColor(content.foregroundMuted);
-  style['icon.disabled'] = toZedColor(content.foregroundMuted);
+  style['icon.disabled'] = toZedColor(content.foregroundDisabled);
   style['icon.placeholder'] = toZedColor(content.foregroundMuted);
   style['icon.accent'] = toZedColor(interaction.accent);
+  style['debugger.accent'] = toZedColor(theme.syntax.variable);
 
   // Borders
   style.border = toZedColor(boundaries.strong);
   style['border.variant'] = toZedColor(boundaries.subtle);
   style['border.focused'] = toZedColor(boundaries.focus);
-  style['border.selected'] = toZedColor(interaction.accent);
+  style['border.selected'] = toZedColor(boundaries.focus);
   style['border.transparent'] = transparentZedColor;
   style['border.disabled'] = toZedColor(boundaries.subtle);
 
   // Title, status, toolbar, tabs, panels
-  style['title_bar.background'] = toZedColor(surfaces.chrome);
-  style['title_bar.inactive_background'] = toZedColor(surfaces.canvas);
-  style['status_bar.background'] = toZedColor(surfaces.chrome);
-  style['toolbar.background'] = toZedColor(surfaces.chrome);
+  style['title_bar.background'] = toZedColor(surfaces.workbench);
+  style['title_bar.inactive_background'] = toZedColor(surfaces.workbench);
+  style['status_bar.background'] = toZedColor(surfaces.workbench);
+  style['toolbar.background'] = toZedColor(surfaces.workbench);
 
   style['tab_bar.background'] = toZedColor(surfaces.canvas);
   style['tab.inactive_background'] = toZedColor(surfaces.canvas);
   style['tab.active_background'] = toZedColor(surfaces.active);
 
-  style['panel.background'] = toZedColor(surfaces.canvas);
-  style['panel.focused_border'] = null;
+  style['panel.background'] = toZedColor(surfaces.workbench);
+  style['panel.focused_border'] = toZedColor(boundaries.focus);
   style['panel.indent_guide'] = toZedColor(boundaries.subtle);
   style['panel.indent_guide_active'] = toZedColor(boundaries.strong);
   style['panel.indent_guide_hover'] = toZedColor(boundaries.focus);
-  style['pane.focused_border'] = null;
+  style['panel.overlay_background'] = toZedColor(surfaces.workbench);
+  style['panel.overlay_hover'] = toZedColor(surfaces.hover);
+  style['pane.focused_border'] = toZedColor(boundaries.focus);
   style['pane_group.border'] = toZedColor(boundaries.subtle);
 
   // Scrollbars
   style['scrollbar.thumb.background'] = toZedColor(interaction.scrollbar);
   style['scrollbar.thumb.hover_background'] = toZedColor(interaction.scrollbarHover);
+  style['scrollbar.thumb.active_background'] = toZedColor(interaction.scrollbarActive);
   style['scrollbar.thumb.border'] = toZedColor(boundaries.subtle);
   style['scrollbar.track.background'] = transparentZedColor;
   style['scrollbar.track.border'] = toZedColor(boundaries.subtle);
+  style['minimap.thumb.background'] = toZedColor(interaction.scrollbar);
+  style['minimap.thumb.hover_background'] = toZedColor(interaction.scrollbarHover);
+  style['minimap.thumb.active_background'] = toZedColor(interaction.scrollbarActive);
+  style['minimap.thumb.border'] = transparentZedColor;
 
   // Editor surfaces
-  style['editor.foreground'] = toZedColor(content.foreground);
+  style['editor.foreground'] = toZedColor(theme.syntax.foreground);
+  style['editor.code_lens.foreground'] = toZedColor(content.foregroundMuted);
   style['editor.background'] = toZedColor(surfaces.canvas);
   style['editor.gutter.background'] = toZedColor(surfaces.canvas);
   style['editor.subheader.background'] = toZedColor(surfaces.elevated);
   style['editor.active_line.background'] = toZedColor(surfaces.active);
   style['editor.highlighted_line.background'] = toZedColor(surfaces.selected);
+  style['editor.debugger_active_line.background'] = toZedColor(interaction.findMatch);
   style['editor.line_number'] = toZedColor(content.foregroundMuted);
   style['editor.active_line_number'] = toZedColor(content.foregroundBright);
   style['editor.hover_line_number'] = toZedColor(content.foreground);
@@ -114,9 +128,17 @@ export function applyWorkbenchStyle(style: MutableStyle): void {
   style['editor.wrap_guide'] = toZedColor(boundaries.subtle);
   style['editor.active_wrap_guide'] = toZedColor(boundaries.strong);
 
-  style['editor.document_highlight.read_background'] = toZedColor(interaction.selection);
-  style['editor.document_highlight.write_background'] = toZedColor(interaction.selectionHighlight);
+  style['editor.document_highlight.read_background'] = toZedColor(content.foregroundFaint);
+  style['editor.document_highlight.write_background'] = toZedColor(content.foregroundFaint);
   style['editor.document_highlight.bracket_background'] = toZedColor(interaction.bracketMatch);
+
+  // Keep diff backgrounds translucent so syntax colors stay visible.
+  style['editor.diff_hunk.added.background'] = toZedColor(versionControl.addedOverlay);
+  style['editor.diff_hunk.added.hollow_background'] = toZedColor(palette.addedSubtleOverlay);
+  style['editor.diff_hunk.added.hollow_border'] = toZedColor(versionControl.addedOverlay);
+  style['editor.diff_hunk.deleted.background'] = toZedColor(versionControl.deletedOverlay);
+  style['editor.diff_hunk.deleted.hollow_background'] = toZedColor(palette.deletedSubtleOverlay);
+  style['editor.diff_hunk.deleted.hollow_border'] = toZedColor(versionControl.deletedOverlay);
 
   style['search.match_background'] = toZedColor(interaction.findMatch);
   style['search.active_match_background'] = toZedColor(interaction.selectionHighlight);
@@ -157,6 +179,13 @@ export function applyStatusAndTerminalStyle(style: MutableStyle): void {
   style['version_control.added'] = toZedColor(explorerStatus.added);
   style['version_control.modified'] = toZedColor(explorerStatus.modified);
   style['version_control.deleted'] = toZedColor(explorerStatus.deleted);
+  style['version_control.renamed'] = toZedColor(versionControl.renamed);
+  style['version_control.conflict'] = toZedColor(diagnostics.warning);
+  style['version_control.ignored'] = toZedColor(versionControl.ignored);
+  style['version_control.word_added'] = toZedColor(palette.addedTextOverlay);
+  style['version_control.word_deleted'] = toZedColor(palette.deletedTextOverlay);
+  style['version_control.conflict_marker.ours'] = toZedColor(versionControl.addedOverlay);
+  style['version_control.conflict_marker.theirs'] = toZedColor(palette.infoOverlay);
 
   style.conflict = toZedColor(diagnostics.warning);
   style['conflict.background'] = toZedColor(surfaces.elevated);
@@ -185,10 +214,10 @@ export function applyStatusAndTerminalStyle(style: MutableStyle): void {
 
   // Terminal
   style['terminal.foreground'] = toZedColor(terminal.foreground);
-  style['terminal.background'] = toZedColor(terminal.background);
-  style['terminal.ansi.background'] = toZedColor(terminal.background);
-  style['terminal.bright_foreground'] = toZedColor(content.foregroundBright);
-  style['terminal.dim_foreground'] = toZedColor(content.foregroundMuted);
+  style['terminal.background'] = toZedColor(surfaces.canvas);
+  style['terminal.ansi.background'] = toZedColor(surfaces.canvas);
+  style['terminal.bright_foreground'] = toZedColor(theme.content.foregroundBright);
+  style['terminal.dim_foreground'] = toZedColor(theme.content.foregroundMuted);
 
   const ansi = terminal.ansi;
   style['terminal.ansi.black'] = toZedColor(ansi.black);
@@ -214,7 +243,7 @@ export function applyStatusAndTerminalStyle(style: MutableStyle): void {
   style['terminal.ansi.dim_blue'] = toZedColor(ansi.blue);
   style['terminal.ansi.dim_magenta'] = toZedColor(ansi.magenta);
   style['terminal.ansi.dim_cyan'] = toZedColor(ansi.cyan);
-  style['terminal.ansi.dim_white'] = toZedColor(content.foregroundMuted);
+  style['terminal.ansi.dim_white'] = toZedColor(theme.content.foregroundMuted);
 }
 
 /** Adds a compact native Zed capture-to-core-role syntax map. */
@@ -240,6 +269,8 @@ export function applySyntaxStyle(style: MutableStyle): void {
 
   add('type', syntax.type);
   add('type.builtin', syntax.type);
+  // Rust uses one capture for both the apostrophe and the lifetime name.
+  add('lifetime', syntax.type);
   add('enum', syntax.type);
 
   add('function', syntax.function);
@@ -287,6 +318,8 @@ export function applySyntaxStyle(style: MutableStyle): void {
 
   add('diff.plus', syntax.string);
   add('diff.minus', syntax.variable);
+  add('diff.delta', syntax.type);
+  add('diff.delta.moved', syntax.type);
 
   add('hint', syntax.comment);
   add('emphasis', syntax.foreground);

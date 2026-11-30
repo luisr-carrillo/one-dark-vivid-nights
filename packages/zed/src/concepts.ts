@@ -68,8 +68,11 @@ export const builtInZedCaptures = Object.freeze([
   'selector.pseudo',
 ] as const);
 
-/** Exact captures emitted by the official JSON and Markdown grammar queries. */
+/** Exact captures emitted by official JSON, Markdown, Git commit, and Rust queries. */
 export const officialQueryZedCaptures = Object.freeze([
+  'diff.delta',
+  'diff.delta.moved',
+  'lifetime',
   'link_text.markup',
   'link_uri.markup',
   'property.json_key',
@@ -80,25 +83,40 @@ export const officialQueryZedCaptures = Object.freeze([
 ] as const);
 
 /**
- * Style names referenced by Zed's default semantic-token rules. Defining them
- * lets LSP semantic tokens resolve to the same palette as Tree-sitter captures
- * when `semantic_tokens` is "combined" or "full".
+ * All style names in Zed 1.30.2's default semantic-token rules, plus the
+ * existing keyword.operator compatibility style. This keeps LSP overlays on
+ * the same palette when `semantic_tokens` is "combined" or "full".
  */
 export const semanticTokenStyleNames = Object.freeze([
+  'attribute',
   'class',
+  'comment',
+  'comment.doc',
   'comment.documentation',
+  'constant',
+  'constant.builtin',
+  'enum',
+  'function',
   'function.annotation',
   'function.builtin',
   'function.decorator',
   'function.macro',
   'function.method',
   'interface',
+  'keyword',
   'keyword.modifier',
   'keyword.operator',
+  'label',
   'module',
+  'namespace',
+  'number',
+  'operator',
+  'property',
+  'string',
   'string.doc',
   'string.regexp',
   'struct',
+  'type',
   'type.class',
   'type.class.definition',
   'type.definition',
@@ -112,7 +130,10 @@ export const semanticTokenStyleNames = Object.freeze([
   'type.parameter.definition',
   'type.struct',
   'type.struct.definition',
+  'variable',
   'variable.builtin',
+  'variable.parameter',
+  'variant',
 ] as const);
 
 /**

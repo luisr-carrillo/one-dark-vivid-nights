@@ -96,9 +96,45 @@ describe('Zed fixture concept matrix', () => {
     expect(syntax['link_text.markup']?.color).toBe(`${theme.syntax.function}ff`);
     expect(syntax['link_uri.markup']?.color).toBe(`${theme.syntax.keyword}ff`);
   });
+
+  it('styles Git commit change captures and C++ operators with the approved roles', () => {
+    const fixtureDirectory = join(FIXTURES_DIR, '..', 'vscode');
+    const commit = readFileSync(join(fixtureDirectory, 'COMMIT_EDITMSG'), 'utf8');
+    const cpp = readFileSync(join(fixtureDirectory, 'operators.cpp'), 'utf8');
+    const syntax = createThemeFamily().themes[0]!.style.syntax ?? {};
+
+    for (const change of ['modified:', 'renamed:', 'new file:', 'deleted:']) {
+      expect(commit).toContain(change);
+    }
+    expect(syntax['diff.delta']?.color).toBe(`${theme.syntax.type}ff`);
+    expect(syntax['diff.delta.moved']?.color).toBe(`${theme.syntax.type}ff`);
+    expect(syntax['diff.plus']?.color).toBe(`${theme.syntax.string}ff`);
+    expect(syntax['diff.minus']?.color).toBe(`${theme.syntax.variable}ff`);
+
+    for (const operator of ['not', 'or', 'and', '&&', '!=']) {
+      expect(cpp).toContain(operator);
+    }
+    expect(syntax.operator?.color).toBe(`${theme.syntax.foreground}ff`);
+  });
+
+  it('covers Rust lifetime captures and semantic tokens', () => {
+    const syntax = createThemeFamily().themes[0]!.style.syntax ?? {};
+
+    expect(syntax.lifetime?.color).toBe(`${theme.syntax.type}ff`);
+  });
 });
 
 describe('Zed syntax styling invariants', () => {
+  it('covers the pinned default semantic-token styles', () => {
+    const syntax = createThemeFamily().themes[0]!.style.syntax ?? {};
+
+    // The 45 Zed 1.30.2 default names and keyword.operator for compatibility.
+    expect(semanticTokenStyleNames).toHaveLength(46);
+    for (const name of semanticTokenStyleNames) {
+      expect(syntax[name], name).toBeDefined();
+    }
+  });
+
   it('covers the documented capture vocabulary without unsupported captures', () => {
     const { style } = createThemeFamily().themes[0]!;
     const captures = new Set(Object.keys(style.syntax ?? {}));
