@@ -1,7 +1,7 @@
 # One Dark Vivid Nights
 
-A static dark theme with vivid One Dark Pro syntax colors on near-black Vivid Nights
-surfaces. No variants, no settings, no activation code — one carefully tuned theme.
+A static dark theme with vivid One Dark Pro syntax colors, pure-black editor and terminal
+canvases, and Zinc interface surfaces.
 
 ## Dev-extension installation on Windows with WSL
 
@@ -17,6 +17,10 @@ Because Zed creates a Windows junction to the dev-extension source, installing d
 5. Select **One Dark Vivid Nights** from the theme selector.
 
 To roll back, pick another theme and uninstall the dev extension.
+
+The Zed 1.30.2 style inventory and its reviewed defaults are documented in
+`docs/verification.md` at the repository root. The published `v0.2.0` schema does not list
+every property accepted by the Zed runtime.
 
 ## Local theme installation
 
@@ -35,6 +39,9 @@ Zed uses Tree-sitter captures by default because `semantic_tokens` defaults to `
 This theme defines every style name referenced by Zed's default semantic-token rules,
 so when `semantic_tokens` is `"combined"` or `"full"`, LSP overlays keep the same
 palette (types yellow, enum members cyan, parameters red, constants yellow, and so on).
+Rust lifetime captures and language-specific lifetime semantic tokens use the type color.
+In Git commit messages, change labels use the added, modified, and deleted colors. Zed's
+Git grammar assigns file paths one shared capture rather than a capture per change kind.
 
 One case a theme cannot control: JavaScript/TypeScript language servers report
 `const` declarations as `variable` tokens with the `readonly` modifier, and Zed's

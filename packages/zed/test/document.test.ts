@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { oneDarkVividNights as theme } from '@one-dark-vivid-nights/core';
+import { oneDarkVividNights as theme, zincWorkbench } from '@one-dark-vivid-nights/core';
 import { createThemeFamily } from '../src/theme-family.ts';
 import { renderThemeFamily } from '../src/render.ts';
 import { THEME_FILE_NAME, themeFilePath } from '../src/theme-file.ts';
@@ -62,7 +62,7 @@ describe('createThemeFamily', () => {
     expect(style['terminal.ansi.bright_magenta']).toBe(`${ansi.brightMagenta}ff`);
     expect(style['terminal.ansi.bright_cyan']).toBe(`${ansi.brightCyan}ff`);
     expect(style['terminal.ansi.bright_white']).toBe(`${ansi.brightWhite}ff`);
-    expect(style['terminal.ansi.background']).toBe(`${theme.terminal.background}ff`);
+    expect(style['terminal.ansi.background']).toBe(`${zincWorkbench.surfaces.canvas}ff`);
   });
 
   it('matches approved VS Code Explorer Git status colors', () => {
@@ -76,9 +76,9 @@ describe('createThemeFamily', () => {
     expect(style['version_control.deleted']).toBe(`${theme.syntax.variable}ff`);
     expect(style['search.active_match_background']).toBe(theme.interaction.selectionHighlight);
     expect(style['editor.document_highlight.bracket_background']).toBe(
-      `${theme.interaction.bracketMatch}ff`,
+      `${zincWorkbench.interaction.bracketMatch}ff`,
     );
-    expect(style['panel.indent_guide']).toBe(`${theme.boundaries.subtle}ff`);
+    expect(style['panel.indent_guide']).toBe(`${zincWorkbench.boundaries.subtle}ff`);
   });
 
   it('emits the approved five-level bracket colorization cycle', () => {

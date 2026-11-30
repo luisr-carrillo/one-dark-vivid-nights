@@ -3,7 +3,9 @@
 The canonical palette lives in `packages/core/src/palette.ts`. Adapters use named core
 roles, never copied hex values.
 
-## Surfaces
+## Core surfaces
+
+These roles remain available to adapters using the original Vivid Nights workbench.
 
 | Role            | Color     | Use                                      |
 | --------------- | --------- | ---------------------------------------- |
@@ -15,6 +17,22 @@ roles, never copied hex values.
 | Subtle boundary | `#181b20` | Persistent section separation            |
 | Strong boundary | `#30363f` | Control and floating-widget borders      |
 | Focus boundary  | `#3e4452` | Focus outlines                           |
+
+## Zinc workbench
+
+VS Code and Zed use the shared `zincWorkbench` roles for black canvases and neutral UI
+surfaces. Editor syntax and terminal ANSI colors retain the shared Vivid palette.
+
+| Role          | Color     | Use                              |
+| ------------- | --------- | -------------------------------- |
+| Canvas        | `#000000` | Editor and terminal              |
+| Chrome        | `#09090b` | Outer shell                      |
+| Workbench     | `#0c0c0e` | Sidebar and application bars     |
+| Active        | `#101013` | Active tab and editor line       |
+| Elevated      | `#151518` | Menus and floating surfaces      |
+| Input / hover | `#1c1c20` | Inputs and list hover            |
+| Selected      | `#242429` | Selected controls and list items |
+| Focus         | `#8c8c96` | Focus boundaries                 |
 
 ## Syntax
 

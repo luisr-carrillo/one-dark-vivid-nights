@@ -3,5 +3,5 @@ name = "One Dark Vivid Nights"
 version = "0.1.0"
 schema_version = 1
 authors = ["Luis R. Carrillo <luisr.carrillo@pm.me>"]
-description = "A static dark theme with vivid One Dark Pro syntax colors on near-black Vivid Nights surfaces."
+description = "A static dark theme with vivid One Dark Pro syntax colors on black and Zinc surfaces."
 repository = "https://github.com/luisr-carrillo/one-dark-vivid-nights"
