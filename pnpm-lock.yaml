@@ -240,11 +240,35 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/orca:
+    devDependencies:
+      '@one-dark-vivid-nights/core':
+        specifier: workspace:*
+        version: link:../core
+      '@one-dark-vivid-nights/textmate':
+        specifier: workspace:*
+        version: link:../textmate
+      '@shikijs/vscode-textmate':
+        specifier: 10.1.0
+        version: 10.1.0
+      vscode-oniguruma:
+        specifier: 2.0.1
+        version: 2.0.1
+
+  packages/textmate:
+    dependencies:
+      '@one-dark-vivid-nights/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/vscode:
     devDependencies:
       '@one-dark-vivid-nights/core':
         specifier: workspace:*
         version: link:../core
+      '@one-dark-vivid-nights/textmate':
+        specifier: workspace:*
+        version: link:../textmate
 
   packages/zed:
     devDependencies:
@@ -731,6 +755,9 @@ packages:
   '@secretlint/types@10.2.2':
     resolution: {integrity: sha512-Nqc90v4lWCXyakD6xNyNACBJNJ0tNCwj2WNk/7ivyacYHxiITVgmLUFXTBOeCdy79iz6HtN9Y31uw/jbLrdOAg==}
     engines: {node: '>=20.0.0'}
+
+  '@shikijs/vscode-textmate@10.1.0':
+    resolution: {integrity: sha512-cVBuhDQjBZaNMTwBquYfPydrUP+E3hE6oYGasx8h6ZrODIM7/r+gxLDXdd66oszbrggZHEntdE6j+5gYIVyMWQ==}
 
   '@sindresorhus/merge-streams@2.3.0':
     resolution: {integrity: sha512-LtoMMhxAlorcGhmFYI+LhPgbPZCkgP6ra1YL604EeF6U98pLlQ3iWIGMdWSC+vWmPBWBNgmDBAhnAobLROJmwg==}
@@ -1981,6 +2008,9 @@ packages:
       jsdom:
         optional: true
 
+  vscode-oniguruma@2.0.1:
+    resolution: {integrity: sha512-poJU8iHIWnC3vgphJnrLZyI3YdqRlR27xzqDmpPXYzA93R4Gk8z7T6oqDzDoHjoikA2aS82crdXFkjELCdJsjQ==}
+
   whatwg-encoding@3.1.1:
     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
     engines: {node: '>=18'}
@@ -2395,6 +2425,8 @@ snapshots:
       istextorbinary: 9.5.0
 
   '@secretlint/types@10.2.2': {}
+
+  '@shikijs/vscode-textmate@10.1.0': {}
 
   '@sindresorhus/merge-streams@2.3.0': {}
 
@@ -3685,6 +3717,8 @@ snapshots:
       '@types/node': 26.1.2
     transitivePeerDependencies:
       - msw
+
+  vscode-oniguruma@2.0.1: {}
 
   whatwg-encoding@3.1.1:
     dependencies:

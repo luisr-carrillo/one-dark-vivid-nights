@@ -16,3 +16,7 @@ export function formatUser(userName) {
 }
 
 export const JAVASCRIPT_NUMBER = 123
+
+const arrow = () => {
+  console.log("test")
+}

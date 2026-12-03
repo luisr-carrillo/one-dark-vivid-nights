@@ -1,0 +1,21 @@
+{
+  "name": "one-dark-vivid-nights-orca",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static dark theme for Orca ADE: One Dark Vivid Nights.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "check-generated": "node src/check-generated.ts",
+    "verify:orca": "node src/verify-orca.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@one-dark-vivid-nights/core": "workspace:*",
+    "@one-dark-vivid-nights/textmate": "workspace:*",
+    "@shikijs/vscode-textmate": "10.1.0",
+    "vscode-oniguruma": "2.0.1"
+  }
+}

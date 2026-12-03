@@ -3,5 +3,12 @@
   "semi": true,
   "trailingComma": "all",
   "printWidth": 100,
-  "ignorePatterns": ["pnpm-lock.yaml", "openspec/", ".opencode/", ".codex/", "fixtures/"]
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "openspec/",
+    ".opencode/",
+    ".codex/",
+    "fixtures/",
+    "packages/orca/plugin/themes/"
+  ]
 }
