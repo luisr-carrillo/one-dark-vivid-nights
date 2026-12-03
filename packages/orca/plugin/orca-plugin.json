@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/v1.4.281/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "one-dark-vivid-nights",
+  "name": "One Dark Vivid Nights",
+  "version": "0.1.0",
+  "execution": "data",
+  "description": "A dark Orca theme with Zinc surfaces and vivid One Dark syntax colors.",
+  "license": "MIT",
+  "repository": "https://github.com/luisr-carrillo/one-dark-vivid-nights",
+  "engines": {
+    "orca": ">=1.4.281"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "one-dark-vivid-nights",
+        "title": "One Dark Vivid Nights",
+        "path": "themes/one-dark-vivid-nights.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "one-dark-vivid-nights",
+        "title": "One Dark Vivid Nights",
+        "path": "terminal/one-dark-vivid-nights.json"
+      }
+    ],
+    "syntaxes": [
+      {
+        "id": "toml",
+        "title": "TOML",
+        "scopeName": "source.toml",
+        "path": "syntaxes/toml.tmLanguage.json",
+        "configuration": "syntaxes/toml.language-configuration.json",
+        "extensions": [".toml"],
+        "filenames": []
+      }
+    ]
+  }
+}

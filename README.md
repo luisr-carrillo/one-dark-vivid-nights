@@ -1,7 +1,7 @@
 # One Dark Vivid Nights
 
 One Dark Vivid Nights is a static dark theme with a platform-neutral color core
-and generated VS Code, Zed, and OpenCode TUI adapters. In VS Code, it uses pure black
+and generated VS Code, Zed, OpenCode TUI, and Orca ADE adapters. In VS Code, it uses pure black
 for the editor and terminal, Zinc workbench surfaces, and Vivid syntax colors.
 The project is private-use only in this
 repository: no command publishes to npm, the VS Code Marketplace, the Zed extension
@@ -17,6 +17,7 @@ pnpm package
 pnpm verify:vsix
 pnpm verify:zed
 pnpm verify:opencode
+pnpm verify:orca
 ```
 
 `pnpm check-generated` rejects missing, stale, malformed, or unexpected generated theme
@@ -24,6 +25,8 @@ files. `pnpm verify:zed` validates the Zed manifest, generated document, invento
 determinism without network access. `pnpm verify:opencode` performs the corresponding
 offline metadata, 50-key document, core-provenance, artifact, and determinism checks for
 the OpenCode 1.18.9 TUI theme.
+`pnpm verify:orca` checks the local Orca plugin, color inventory, contrast, and generated
+artifacts without network access.
 `pnpm verify:vsix` packages a temporary VSIX and inspects that exact archive against the
 runtime allowlist.
 
@@ -90,6 +93,13 @@ confirm the filename, selected `tui.json`, precedence, and byte identity with th
 canonical package artifact, then restart OpenCode. Update by regenerating and explicitly
 replacing the copied file. Roll back by selecting another theme and removing the copied
 file. These copy steps do not modify configuration automatically or publish anything.
+
+### Orca ADE
+
+Run `pnpm generate` and load `packages/orca/plugin` as a development plugin on the
+machine running Orca. Then select **One Dark Vivid Nights** for the app, editor, and
+terminal in Orca settings. The package README describes Windows installation from WSL,
+updates, and removal.
 
 ## Documentation
 

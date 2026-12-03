@@ -30,7 +30,8 @@
     "verify:vsix": "node src/verify-vsix.ts"
   },
   "devDependencies": {
-    "@one-dark-vivid-nights/core": "workspace:*"
+    "@one-dark-vivid-nights/core": "workspace:*",
+    "@one-dark-vivid-nights/textmate": "workspace:*"
   },
   "contributes": {
     "themes": [
